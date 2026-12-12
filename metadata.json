@@ -1,0 +1,8 @@
+{
+  "name": "Studio 25",
+  "description": "Studio 25 is an independent international music production company and label group. 145 releases since 2009, including the TWNTY5 Records catalogue on Beatport. Production, mixing, mastering, artwork and worldwide releases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

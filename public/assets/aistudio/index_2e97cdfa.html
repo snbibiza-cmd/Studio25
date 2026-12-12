@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio25 – Music from Koh Samui</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#fbf7f1;--ink:#1d2430;--mute:#6b7280;--sun:#f26b3a;--sea:#1b7f8c;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;position:sticky;top:0;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);z-index:5}
+header b{font:800 24px 'Bricolage Grotesque',sans-serif}
+nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--sun)}
+.hero{padding:7vh 5vw 4vh;max-width:900px}
+.hero h1{font-size:clamp(40px,8vw,88px);line-height:1;font-weight:800}
+.hero p{margin-top:18px;color:var(--mute);max-width:520px;font-size:18px}
+section{padding:5vh 5vw}
+h2{font-size:32px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
+.rel{cursor:pointer}
+.art{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px -12px rgba(29,36,48,.45)}
+.art img,.art .ph{width:100%;height:100%;object-fit:cover;display:block}
+.ph{display:flex;align-items:flex-end;padding:14px;color:#fff;font:800 22px/1.05 'Bricolage Grotesque',sans-serif}
+.play{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;background:var(--sun);color:#fff;border:0;font-size:18px;opacity:0;transform:translateY(6px);transition:.2s}
+.rel:hover .play,.rel.on .play,.rel:focus-within .play{opacity:1;transform:none}
+.rel h3{margin-top:10px;font-size:17px}
+.rel span{color:var(--mute);font-size:14px}
+.rel.on h3{color:var(--sun)}
+.st{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st a{font-size:13px;font-weight:500;color:var(--sea);border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 11px;text-decoration:none}
+.st a:hover{background:var(--sea);color:#fff}
+.div{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.div div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.div p{color:var(--mute);margin-top:6px;font-size:15px}
+.story{max-width:640px;font-size:18px}
+.btn{display:inline-block;margin-top:14px;background:var(--sea);color:#fff;padding:12px 24px;border-radius:99px;text-decoration:none;font-weight:600}
+footer{padding:4vh 5vw;color:var(--mute);font-size:14px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 5vw;z-index:9}
+#bar img,#bar .th{width:56px;height:56px;border-radius:4px;object-fit:cover;flex:none}
+#bar .meta{min-width:0;flex:1}
+#bar .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .meta small{color:#aab}
+#bar button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:6px 10px}
+#pp{background:var(--sun)!important;border-radius:50%;width:48px;height:48px}
+#seek{flex:2;accent-color:var(--sun);min-width:80px}
+#time{font-size:13px;color:#aab;min-width:84px;text-align:right}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+@media(max-width:600px){#seek,#time{display:none}nav a{margin-left:12px}}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}.chip.on2{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style></head><body>
+<header><b>Studio25</b><nav><a href="#releases">Releases</a><a href="#divisions">Divisions</a><a href="#about">Story</a><a href="#contact">Contact</a></nav></header>
+<div class="hero"><h1>Music made on the island.</h1><p>Artists, releases and events from Studio25 – Amsterdam to Ibiza to Koh Samui. Press play on any cover.</p></div>
+<section id="releases"><h2>All releases <small id="cnt" style="font:400 16px Inter;color:var(--mute)"></small></h2><input id="q" type="search" placeholder="Search title or artist" aria-label="Search releases" style="width:100%;max-width:380px;padding:11px 16px;border:1px solid var(--line);border-radius:99px;font:inherit;margin-bottom:22px;background:#fff"><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px"></div><div class="grid" id="grid"></div><p style="margin-top:28px"><button id="more" class="btn" style="border:0;cursor:pointer">Show more</button></p></section>
+<section id="divisions"><h2>What we do</h2><div class="div">
+<div><h3>Artists</h3><p>Artist development, production and releases.</p></div>
+<div><h3>Business</h3><p>Labels, licensing and brand partnerships.</p></div>
+<div><h3>Media</h3><p>Video, photo and campaign content.</p></div>
+<div><h3>Events</h3><p>Live music, venues and community shows.</p></div></div></section>
+<section id="about"><h2>The story</h2><p class="story">Over 25 years of music, from Amsterdam to Ibiza and now Koh Samui. Studio25 is where that experience goes into new artists and new records.</p></section>
+<section id="contact"><h2>Work with us</h2><a class="btn" href="mailto:info@studio25.com">Get in touch</a></section>
+<footer>© Studio25</footer>
+
+<div id="bar" hidden>
+ <div class="th" id="barart"></div>
+ <div class="meta"><b id="bt">–</b><small id="ba"></small></div>
+ <button id="prev" aria-label="Previous">⏮</button><button id="pp" aria-label="Play or pause">▶</button><button id="next" aria-label="Next">⏭</button>
+ <input type="range" id="seek" min="0" max="100" value="0" aria-label="Seek"><span id="time">0:00 / 0:00</span>
+</div>
+<audio id="au" preload="none"></audio>
+<script src="releases.js"></script>
+<script>
+const $=id=>document.getElementById(id),au=$('au');let cur=-1;
+const ph=r=>{const d=document.createElement('div');d.className='ph';d.style.background=`linear-gradient(135deg,${r.c[0]},${r.c[1]})`;d.textContent=r.title;return d};
+function cover(r,cls){const i=new Image();i.alt=r.title+' cover';i.src=r.art;i.onerror=()=>i.replaceWith(ph(r));return i}
+function card(r,n){const e=document.createElement('article');e.className='rel';
+ const a=document.createElement('div');a.className='art';a.append(cover(r));
+ const b=document.createElement('button');b.className='play';b.textContent='▶';b.setAttribute('aria-label','Play '+r.title);a.append(b);
+ e.append(a);e.insertAdjacentHTML('beforeend',`<h3>${r.title}</h3><span>${r.artist}</span><br><span>${[r.label,r.soon?'Coming soon':r.year].filter(Boolean).join(' · ')}</span>`);
+ const st=document.createElement('div');st.className='st';st.onclick=ev=>ev.stopPropagation();
+ [['spotify','Spotify'],['apple','Apple Music'],['beatport','Beatport'],['amazon','Amazon']].forEach(([k,n])=>{if(r.L[k]){const a=document.createElement('a');a.href=r.L[k];a.target='_blank';a.rel='noopener';a.textContent=n;st.append(a)}});
+ e.append(st);
+ e.onclick=()=>{const first=Object.values(r.L).find(Boolean);if(r.audio&&!r.noAudio){n===cur?toggle():load(n)}else if(first){window.open(first,'_blank','noopener')}};return e}
+let shown=24,term='',lab='';
+function chips(){$('chips').replaceChildren(...['All',...LABELS].map(n=>{const b=document.createElement('button');b.textContent=n;b.className='chip'+((n==='All'&&!lab)||n===lab?' on2':'');b.onclick=()=>{lab=n==='All'?'':n;shown=24;chips();render()};return b}))}
+function render(){const list=RELEASES.map((r,n)=>[r,n]).filter(([r])=>(r.title+' '+r.artist).toLowerCase().includes(term)&&(!lab||r.label===lab));
+ $('grid').replaceChildren(...list.slice(0,shown).map(([r,n])=>card(r,n)));
+ $('cnt').textContent='('+list.length+')';$('more').hidden=list.length<=shown;
+ if(cur>=0){const ix=list.slice(0,shown).findIndex(([,n])=>n===cur);if(ix>=0)$('grid').children[ix].classList.add('on')}}
+$('more').onclick=()=>{shown+=24;render()};
+$('q').oninput=e=>{term=e.target.value.toLowerCase().trim();shown=24;render()};
+chips();render();
+function load(n){cur=n;const r=RELEASES[n];au.src=r.audio;au.play().catch(()=>{});
+ $('bar').hidden=false;$('bt').textContent=r.title;$('ba').textContent=r.artist;
+ const t=$('barart');t.replaceChildren(cover(r));t.firstChild.style.cssText='width:56px;height:56px;border-radius:4px;object-fit:cover';
+ render()}
+function toggle(){au.paused?au.play():au.pause()}
+$('pp').onclick=toggle;
+$('next').onclick=()=>load((cur+1)%RELEASES.length);
+$('prev').onclick=()=>load((cur-1+RELEASES.length)%RELEASES.length);
+au.onplay=()=>$('pp').textContent='⏸';au.onpause=()=>$('pp').textContent='▶';
+au.onended=()=>$('next').click();
+const f=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+au.ontimeupdate=()=>{$('seek').value=au.duration?au.currentTime/au.duration*100:0;$('time').textContent=f(au.currentTime)+' / '+f(au.duration)};
+$('seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
+</script></body></html>
