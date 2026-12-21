@@ -147,8 +147,8 @@ export const COMPANY_DIVISIONS: CompanyDivision[] = [
 ];
 
 export const OFFER = {
-  code: 'FIRSTSTEP30',
-  rate: 0.3,
+  code: 'STUDIO25',
+  rate: 0.25,
   cap: null as number | null,
   advance: 0.5,
   standardPackage: 499,
@@ -1022,8 +1022,8 @@ export const PRODUCTION_FAQ: [string, string][] = [
     'Production, vocal editing where required, mixing and mastering, artwork, promotional visuals and release preparation. Two revision rounds are included in the standard package.',
   ],
   [
-    'How does the 30% Introductory Offer work?',
-    'New production clients receive 30% off their first approved production project, with no maximum discount amount. Apply code FIRSTSTEP30 when discussing scope; a 50% advance payment confirms studio booking.',
+    'How does the 25% Studio 25 discount work?',
+    'Because we are Studio 25, everyone gets 25% off all production, mixing, mastering, and artist services — with no maximum discount amount. Apply code STUDIO25 when discussing scope; a 50% advance payment confirms studio booking.',
   ],
   [
     'Do I need a finished demo to start?',
@@ -1062,7 +1062,7 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   },
   '/production': {
     title: 'Music Production — Studio 25',
-    desc: 'Your Music. Our Expertise. Full production, ghost production, vocal editing, mixing and mastering — 30% off your first project.',
+    desc: 'Your Music. Our Expertise. Full production, ghost production, vocal editing, mixing and mastering — 25% off everything because we are Studio 25.',
   },
   '/contact': {
     title: 'Work With Us — Studio 25',

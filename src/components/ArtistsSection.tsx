@@ -16,6 +16,49 @@ interface ArtistsSectionProps {
 
 type ArtistSectionTab = 'our-artists' | 'artists-releases' | 'new-artists';
 
+const ARTIST_TILES = [
+  {
+    bg: 'bg-[#063439]',
+    text: 'text-[#ffffff]',
+    meta: 'text-[#e18767]',
+    body: 'text-[#ffffff]/85',
+    btn: 'bg-[#e18767] text-[#060707] hover:bg-[#ffffff]',
+    link: 'text-[#ffffff] decoration-[#e18767] hover:text-[#e18767]',
+    subLink: 'text-[#ffffff]/80 hover:text-[#6394d0]',
+    ring: 'ring-2 ring-[#060707] ring-offset-2',
+  },
+  {
+    bg: 'bg-[#6394d0]',
+    text: 'text-[#060707]',
+    meta: 'text-[#060707]',
+    body: 'text-[#060707]/85',
+    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#060707]',
+    link: 'text-[#060707] decoration-[#060707] hover:opacity-70',
+    subLink: 'text-[#060707]/80 hover:text-[#060707]',
+    ring: 'ring-2 ring-[#060707] ring-offset-2',
+  },
+  {
+    bg: 'bg-[#1c7e81]',
+    text: 'text-[#ffffff]',
+    meta: 'text-[#ffffff]',
+    body: 'text-[#ffffff]/90',
+    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#e18767] hover:text-[#060707]',
+    link: 'text-[#ffffff] decoration-[#ffffff] hover:text-[#e18767]',
+    subLink: 'text-[#ffffff]/85 hover:text-[#e18767]',
+    ring: 'ring-2 ring-[#060707] ring-offset-2',
+  },
+  {
+    bg: 'bg-[#e18767]',
+    text: 'text-[#060707]',
+    meta: 'text-[#060707]',
+    body: 'text-[#060707]/85',
+    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#060707]',
+    link: 'text-[#060707] decoration-[#060707] hover:opacity-70',
+    subLink: 'text-[#060707]/80 hover:text-[#060707]',
+    ring: 'ring-2 ring-[#060707] ring-offset-2',
+  },
+];
+
 const ArtistPortrait: React.FC<{
   artist: StudioArtist;
   sizeClass?: string;
@@ -31,7 +74,7 @@ const ArtistPortrait: React.FC<{
   if (failed || !artist.avatar) {
     return (
       <div
-        className={`${sizeClass} bg-gradient-to-br from-[#25282B] to-[#3B3328] flex items-center justify-center text-[#B69A70] font-serif-disp font-semibold text-2xl select-none`}
+        className={`${sizeClass} bg-[#063439] flex items-center justify-center text-[#ffffff] font-display font-bold text-2xl select-none`}
       >
         {initials}
       </div>
@@ -61,7 +104,6 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
     const map = new Map<string, ReleaseItem[]>();
     for (const artist of STUDIO_ARTISTS) {
       const matched = ALL_RELEASES.filter((r) => matchesArtistFilter(r, artist));
-      // Deduplicate by lowercase title while keeping entries with catalog codes or Spotify links first
       const seen = new Map<string, ReleaseItem>();
       for (const rel of matched) {
         const key = rel.title.toLowerCase().trim();
@@ -108,30 +150,30 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
     <section
       id="artists"
       aria-labelledby="artists-heading"
-      className="py-16 sm:py-24 bg-[#FAF8F4] text-[#25282B] border-t border-[#25282B]/10"
+      className="py-16 sm:py-24 bg-[#ffffff] text-[#060707] border-t-2 border-[#060707]"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Header + Unified Section Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b-2 border-[#060707] mb-10">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#826842] m-0">
-              Our Artists · Artists Releases · New Artists
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
+              OUR ARTISTS · ARTISTS RELEASES · NEW ARTISTS
             </p>
             <h2
               id="artists-heading"
-              className="font-serif-disp font-semibold text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.04] tracking-[-0.015em] text-[#25282B] mt-2 mb-2 max-w-2xl text-balance"
+              className="font-display font-bold text-[clamp(2.4rem,4.8vw,4rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-2 mb-2"
             >
-              Our Artists &amp; Roster
+              Artists
             </h2>
-            <p className="text-[15.5px] text-[#4F5459] max-w-[58ch] m-0">
-              Producers, vocalists, and collectives across Studio 25 — preview featured tracks directly in your browser or visit every artist on Spotify and Beatport.
+            <p className="text-[15px] text-[#060707]/80 max-w-[58ch] m-0">
+              Producers, vocalists, and collectives across Studio 25. Preview featured tracks live
+              or open every artist profile directly on Spotify and Beatport.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Artist roster views"
-            className="inline-flex flex-wrap border border-[#25282B]/15 bg-[#F3F0E9] rounded-lg p-1 gap-1 shrink-0"
+            className="inline-flex flex-wrap border-2 border-[#060707] bg-[#ffffff] shrink-0"
           >
             {(
               [
@@ -148,10 +190,10 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(key)}
-                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 border-r last:border-r-0 border-[#060707]/20 font-mono-code text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#25282B] text-[#F3F0E9]'
-                      : 'text-[#4F5459] hover:text-[#25282B]'
+                      ? 'bg-[#060707] text-[#ffffff]'
+                      : 'text-[#060707] hover:bg-[#e18767]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -162,10 +204,11 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
           </div>
         </div>
 
-        {/* TAB 1: OUR ARTISTS */}
+        {/* TAB 1: OUR ARTISTS — Color-blocked portrait tiles */}
         {activeTab === 'our-artists' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {STUDIO_ARTISTS.map((artist) => {
+            {STUDIO_ARTISTS.map((artist, idx) => {
+              const t = ARTIST_TILES[idx % ARTIST_TILES.length];
               const releases = artistReleaseMap.get(artist.id) || [];
               const isCurrent = preview.currentId === artist.featuredReleaseId;
               const isPlaying = isCurrent && preview.playing;
@@ -173,72 +216,55 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
               return (
                 <article
                   key={artist.id}
-                  className="bg-[#F3F0E9]/85 border border-[#25282B]/12 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-[#826842] hover:-translate-y-0.5"
+                  className={`group flex flex-col justify-between ${t.bg} ${t.text} transition-transform duration-200 hover:-translate-y-0.5 ${
+                    isCurrent ? t.ring : ''
+                  }`}
                 >
                   <div>
-                    <div className="relative aspect-square bg-[#25282B] overflow-hidden group">
+                    <div className="relative aspect-square bg-[#060707] overflow-hidden">
                       <ArtistPortrait
                         artist={artist}
-                        sizeClass="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                        sizeClass="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#191B1E]/80 via-[#191B1E]/20 to-transparent" />
-                      <div className="absolute left-4 right-16 bottom-3.5 text-xs text-[#F3F0E9] min-w-0">
-                        <span className="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-[#B69A70]">
-                          Featured Track
-                        </span>
-                        <span className="block font-medium truncate mt-0.5">
-                          {artist.featuredTrackTitle}
-                        </span>
-                      </div>
                       <button
                         type="button"
                         onClick={() => onTogglePlay(artist.featuredReleaseId)}
                         aria-label={`${isPlaying ? 'Pause' : 'Play'} ${artist.featuredTrackTitle} by ${artist.name}`}
-                        className={`absolute right-3.5 bottom-3.5 w-11 h-11 rounded-full flex items-center justify-center border transition-all duration-150 cursor-pointer ${
-                          isCurrent
-                            ? 'bg-[#B69A70] border-[#B69A70] text-[#25282B]'
-                            : 'bg-[#25282B]/90 border-white/30 text-[#F3F0E9] hover:bg-[#B69A70] hover:border-[#B69A70] hover:text-[#25282B]'
-                        }`}
+                        className={`absolute right-0 bottom-0 w-11 h-11 flex items-center justify-center transition-colors cursor-pointer ${t.btn}`}
                       >
                         {isPlaying ? (
-                          <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
+                          <Pause className="w-4 h-4 fill-current" />
                         ) : (
-                          <Play
-                            className="w-4 h-4 fill-current translate-x-[1px]"
-                            aria-hidden="true"
-                          />
+                          <Play className="w-4 h-4 fill-current translate-x-[1px]" />
                         )}
                       </button>
                     </div>
 
-                    <div className="p-5">
-                      <div className="flex items-center gap-2 text-[11px] font-mono-code text-[#826842] tabular-nums">
-                        <span>{artist.isNew ? 'New Artist' : 'Founder'}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-[#4F5459]">
-                          {releases.length} {releases.length === 1 ? 'Release' : 'Releases'}
-                        </span>
-                      </div>
+                    <div className="p-4 sm:p-5">
+                      <span className={`block font-mono-code text-[10.5px] uppercase tracking-[0.12em] tabular-nums mb-1 ${t.meta}`}>
+                        {artist.isNew ? 'NEW ARTIST' : 'FOUNDER'} · {releases.length}{' '}
+                        {releases.length === 1 ? 'RELEASE' : 'RELEASES'}
+                      </span>
 
-                      <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] mt-1.5 mb-1">
+                      <h3 className={`font-display font-bold text-[1.45rem] leading-[1.02] tracking-[-0.02em] m-0 mb-1.5 ${t.text}`}>
                         {artist.name}
                       </h3>
 
-                      <p className="text-xs font-medium text-[#826842] m-0 mb-2 truncate">
+                      <p className={`font-mono-code text-[11px] m-0 mb-2 truncate ${t.body}`}>
                         {artist.genres}
                       </p>
 
-                      <p className="text-[13px] leading-relaxed text-[#4F5459] m-0 line-clamp-2">
+                      <p className={`text-[13px] leading-relaxed m-0 line-clamp-2 ${t.body}`}>
                         {artist.bio}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-5 py-3.5 border-t border-[#25282B]/10 bg-[#FAF8F4]/70 flex items-center justify-between gap-2 flex-wrap">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-current/20 flex items-center justify-between gap-2 flex-wrap font-mono-code text-[11px] uppercase tracking-[0.06em]">
                     <button
                       type="button"
                       onClick={() => openArtistReleases(artist.id)}
-                      className="text-xs font-semibold text-[#25282B] hover:text-[#826842] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className={`font-semibold underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${t.link}`}
                     >
                       Releases ({releases.length})
                     </button>
@@ -248,20 +274,20 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                         href={artist.spotifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#25282B] hover:text-[#826842] transition-colors whitespace-nowrap shrink-0"
+                        className={`inline-flex items-center gap-0.5 font-semibold transition-colors whitespace-nowrap shrink-0 ${t.link}`}
                       >
                         <span>Spotify</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#826842]" aria-hidden="true" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                       {artist.beatportUrl && (
                         <a
                           href={artist.beatportUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#4F5459] hover:text-[#25282B] transition-colors whitespace-nowrap shrink-0"
+                          className={`inline-flex items-center gap-0.5 font-medium transition-colors whitespace-nowrap shrink-0 ${t.subLink}`}
                         >
                           <span>Beatport</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
                     </div>
@@ -276,14 +302,14 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
         {activeTab === 'artists-releases' && (
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-              <div className="inline-flex flex-wrap border border-[#25282B]/15 bg-[#F3F0E9] rounded-lg p-1 gap-0.5">
+              <div className="inline-flex flex-wrap border-2 border-[#060707] bg-[#ffffff]">
                 <button
                   type="button"
                   onClick={() => setSelectedArtistId('all')}
-                  className={`text-xs font-medium px-3 py-1.5 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`font-mono-code text-[11px] font-semibold uppercase px-3 py-2 border-r border-[#060707]/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedArtistId === 'all'
-                      ? 'bg-[#25282B] text-[#F3F0E9]'
-                      : 'text-[#4F5459] hover:text-[#25282B]'
+                      ? 'bg-[#063439] text-[#ffffff]'
+                      : 'text-[#060707] hover:bg-[#e18767]'
                   }`}
                 >
                   All Artists ({allRosterReleases.length})
@@ -296,10 +322,10 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                       key={artist.id}
                       type="button"
                       onClick={() => setSelectedArtistId(artist.id)}
-                      className={`text-xs font-medium px-3 py-1.5 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`font-mono-code text-[11px] font-semibold uppercase px-3 py-2 border-r last:border-r-0 border-[#060707]/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-[#25282B] text-[#F3F0E9]'
-                          : 'text-[#4F5459] hover:text-[#25282B]'
+                          ? 'bg-[#063439] text-[#ffffff]'
+                          : 'text-[#060707] hover:bg-[#e18767]'
                       }`}
                     >
                       {artist.name} ({count})
@@ -316,32 +342,32 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                     href={chosen.spotifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 bg-[#e18767] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Open {chosen.name} on Spotify</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 );
               })()}
             </div>
 
-            <div className="bg-[#F3F0E9]/85 border border-[#25282B]/12 rounded-xl overflow-hidden">
+            <div className="border-2 border-[#060707] bg-[#ffffff]">
               {filteredReleases.map((rel, idx) => {
                 const isRowCurrent = preview.currentId === rel.id;
                 const isRowPlaying = isRowCurrent && preview.playing;
                 return (
                   <div
                     key={rel.id}
-                    className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-4 sm:px-6 py-3.5 border-b last:border-b-0 border-[#25282B]/10 transition-colors ${
-                      isRowCurrent ? 'bg-[#B69A70]/18' : 'hover:bg-[#FAF8F4]'
+                    className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-3.5 sm:px-5 py-3.5 border-b last:border-b-0 border-[#060707]/15 transition-colors ${
+                      isRowCurrent ? 'bg-[#e18767] text-[#060707]' : 'hover:bg-[#f4f7fa]'
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                      <span className="font-mono-code text-xs text-[#826842] w-6 shrink-0 tabular-nums">
+                      <span className="font-mono-code text-xs font-semibold text-[#060707] w-6 shrink-0 tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
 
-                      <div className="w-11 h-11 rounded overflow-hidden shrink-0 border border-[#25282B]/15 bg-[#25282B]">
+                      <div className="w-11 h-11 overflow-hidden shrink-0 border border-[#060707] bg-[#060707]">
                         <ReleaseCoverSVG
                           title={rel.title}
                           artist={rel.artist}
@@ -358,11 +384,11 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => onTogglePlay(rel.id)}
-                          className="text-left font-serif-disp font-semibold text-lg leading-tight text-[#25282B] hover:text-[#826842] m-0 truncate block w-full cursor-pointer"
+                          className="text-left font-display font-bold text-base leading-tight text-[#060707] hover:underline m-0 truncate block w-full cursor-pointer"
                         >
                           {rel.title}
                         </button>
-                        <p className="text-xs text-[#4F5459] m-0 mt-0.5 truncate tabular-nums">
+                        <p className="text-xs text-[#060707]/75 m-0 mt-0.5 truncate tabular-nums">
                           {rel.artist} · {rel.label}
                           {rel.cat ? ` · ${rel.cat}` : ''}
                           {rel.duration ? ` · ${rel.duration}` : ` · ${rel.bpm} BPM`}
@@ -370,25 +396,25 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => onTogglePlay(rel.id)}
                         aria-label={`${isRowPlaying ? 'Pause' : 'Play'} ${rel.title}`}
-                        className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-md border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 border-2 border-[#060707] font-mono-code text-[11px] font-semibold uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           isRowCurrent
-                            ? 'bg-[#25282B] border-[#25282B] text-[#F3F0E9]'
-                            : 'border-[#25282B]/25 text-[#25282B] hover:bg-[#25282B] hover:text-[#F3F0E9]'
+                            ? 'bg-[#060707] text-[#ffffff]'
+                            : 'bg-[#ffffff] text-[#060707] hover:bg-[#060707] hover:text-[#ffffff]'
                         }`}
                       >
                         {isRowPlaying ? (
                           <>
-                            <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                            <Pause className="w-3.5 h-3.5 fill-current" />
                             <span>Pause</span>
                           </>
                         ) : (
                           <>
-                            <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                            <Play className="w-3.5 h-3.5 fill-current" />
                             <span>Play</span>
                           </>
                         )}
@@ -399,10 +425,10 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                           href={rel.spotify}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-md border border-[#25282B]/20 bg-[#FAF8F4] hover:border-[#826842] text-xs font-medium text-[#25282B] transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#6394d0] font-mono-code text-[11px] font-semibold uppercase text-[#060707] transition-colors whitespace-nowrap shrink-0"
                         >
                           <span>Spotify</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#826842]" aria-hidden="true" />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
 
@@ -411,10 +437,10 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                           href={rel.beatport}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-md border border-[#25282B]/20 bg-[#FAF8F4] hover:border-[#826842] text-xs font-medium text-[#4F5459] hover:text-[#25282B] transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#1c7e81] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase text-[#060707] transition-colors whitespace-nowrap shrink-0"
                         >
                           <span>Beatport</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
                     </div>
@@ -428,27 +454,28 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
         {/* TAB 3: NEW ARTISTS */}
         {activeTab === 'new-artists' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {newArtists.map((artist) => {
+            {newArtists.map((artist, idx) => {
+              const t = ARTIST_TILES[idx % ARTIST_TILES.length];
               const releases = (artistReleaseMap.get(artist.id) || []).slice(0, 4);
               return (
                 <article
                   key={artist.id}
-                  className="bg-[#F3F0E9]/85 border border-[#25282B]/12 rounded-xl p-6 flex flex-col justify-between gap-5"
+                  className={`${t.bg} ${t.text} p-6 flex flex-col justify-between gap-5`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4 flex-wrap">
                       <div className="flex items-center gap-4 min-w-0">
-                        <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#25282B]/15 bg-[#25282B] shrink-0">
+                        <div className="w-20 h-20 overflow-hidden border-2 border-[#060707] bg-[#060707] shrink-0">
                           <ArtistPortrait artist={artist} />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#826842] m-0">
-                            New Artist · {artist.role}
+                          <p className={`font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] m-0 ${t.meta}`}>
+                            NEW ARTIST · {artist.role}
                           </p>
-                          <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] mt-1 mb-0.5 truncate">
+                          <h3 className={`font-display font-bold text-2xl mt-1 mb-0.5 truncate ${t.text}`}>
                             {artist.name}
                           </h3>
-                          <p className="text-xs text-[#4F5459] m-0 truncate">
+                          <p className={`font-mono-code text-[11px] m-0 truncate ${t.body}`}>
                             {artist.genres}
                           </p>
                         </div>
@@ -459,38 +486,37 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                           href={artist.spotifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                          className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 font-mono-code text-[11px] font-semibold uppercase transition-colors whitespace-nowrap shrink-0 ${t.btn}`}
                         >
-                          <span>Spotify Artist</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Spotify</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                         {artist.beatportUrl && (
                           <a
                             href={artist.beatportUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#25282B]/20 bg-[#FAF8F4] hover:border-[#826842] text-xs font-medium text-[#25282B] transition-colors whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase transition-colors whitespace-nowrap shrink-0"
                           >
                             <span>Beatport</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[#826842]" aria-hidden="true" />
+                            <ArrowUpRight className="w-3.5 h-3.5" />
                           </a>
                         )}
                       </div>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#4F5459] mt-4 mb-0">
+                    <p className={`text-sm leading-relaxed mt-4 mb-0 ${t.body}`}>
                       {artist.bio}
                     </p>
                   </div>
 
-                  {/* Artist's Playable Releases List */}
-                  <div className="border-t border-[#25282B]/12 pt-4 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono-code uppercase tracking-[0.12em] text-[#826842] mb-2">
+                  <div className="border-t border-current/20 pt-4 space-y-2">
+                    <div className={`flex items-center justify-between font-mono-code text-[11px] uppercase tracking-[0.12em] mb-2 ${t.text}`}>
                       <span>Releases &amp; Tracks</span>
                       <button
                         type="button"
                         onClick={() => openArtistReleases(artist.id)}
-                        className="text-[#25282B] hover:text-[#826842] underline underline-offset-4 cursor-pointer"
+                        className={`font-semibold underline underline-offset-4 cursor-pointer ${t.link}`}
                       >
                         View all ({(artistReleaseMap.get(artist.id) || []).length})
                       </button>
@@ -505,10 +531,10 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                       return (
                         <div
                           key={rel.id}
-                          className={`flex items-center justify-between gap-3 px-3 py-2 rounded-lg border transition-colors ${
+                          className={`flex items-center justify-between gap-3 px-3 py-2 border-2 border-[#060707] transition-colors ${
                             isRowCurrent
-                              ? 'bg-[#B69A70]/20 border-[#826842]'
-                              : 'bg-[#FAF8F4] border-[#25282B]/10 hover:border-[#25282B]/25'
+                              ? 'bg-[#060707] text-[#ffffff]'
+                              : 'bg-[#ffffff] text-[#060707]'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -516,19 +542,16 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                               type="button"
                               onClick={() => onTogglePlay(rel.id)}
                               aria-label={`${isRowPlaying ? 'Pause' : 'Play'} ${rel.title}`}
-                              className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-colors cursor-pointer ${
+                              className={`w-8 h-8 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                                 isRowCurrent
-                                  ? 'bg-[#25282B] border-[#25282B] text-[#F3F0E9]'
-                                  : 'border-[#25282B]/25 text-[#25282B] hover:bg-[#25282B] hover:text-[#F3F0E9]'
+                                  ? 'bg-[#e18767] text-[#060707]'
+                                  : 'bg-[#060707] text-[#ffffff] hover:bg-[#1c7e81]'
                               }`}
                             >
                               {isRowPlaying ? (
-                                <Pause className="w-3 h-3 fill-current" aria-hidden="true" />
+                                <Pause className="w-3 h-3 fill-current" />
                               ) : (
-                                <Play
-                                  className="w-3 h-3 fill-current translate-x-[0.5px]"
-                                  aria-hidden="true"
-                                />
+                                <Play className="w-3 h-3 fill-current translate-x-[0.5px]" />
                               )}
                             </button>
 
@@ -536,11 +559,17 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onTogglePlay(rel.id)}
-                                className="text-left text-sm font-semibold text-[#25282B] hover:text-[#826842] truncate block w-full cursor-pointer"
+                                className={`text-left text-sm font-display font-bold truncate block w-full cursor-pointer ${
+                                  isRowCurrent ? 'text-[#ffffff]' : 'text-[#060707]'
+                                }`}
                               >
                                 {rel.title}
                               </button>
-                              <p className="text-[11px] text-[#4F5459] m-0 truncate tabular-nums">
+                              <p
+                                className={`font-mono-code text-[10.5px] m-0 truncate tabular-nums ${
+                                  isRowCurrent ? 'text-[#ffffff]/80' : 'text-[#060707]/70'
+                                }`}
+                              >
                                 {rel.label}
                                 {rel.cat ? ` · ${rel.cat}` : ''}
                                 {rel.duration ? ` · ${rel.duration}` : ` · ${rel.bpm} BPM`}
@@ -552,10 +581,12 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                             href={linkHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#826842] hover:text-[#25282B] transition-colors whitespace-nowrap shrink-0"
+                            className={`inline-flex items-center gap-0.5 font-mono-code text-[11px] font-semibold uppercase whitespace-nowrap shrink-0 ${
+                              isRowCurrent ? 'text-[#e18767] hover:text-[#ffffff]' : 'text-[#060707] hover:text-[#1c7e81]'
+                            }`}
                           >
                             <span>{linkLabel}</span>
-                            <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                            <ArrowUpRight className="w-3 h-3" />
                           </a>
                         </div>
                       );
@@ -567,22 +598,22 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
           </div>
         )}
 
-        {/* Quiet Direct Spotify Artist Directory */}
-        <div className="mt-10 pt-6 border-t border-[#25282B]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span className="font-mono-code text-xs uppercase tracking-[0.14em] text-[#826842] shrink-0">
-            Official Spotify Profiles
+        {/* Official Spotify Profiles Strip */}
+        <div className="mt-12 pt-6 border-t-2 border-[#060707] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#063439] shrink-0">
+            OFFICIAL SPOTIFY PROFILES
           </span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {STUDIO_ARTISTS.map((artist) => (
               <a
                 key={artist.id}
                 href={artist.spotifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#25282B] hover:text-[#826842] underline underline-offset-4 decoration-[#B69A70]/60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 font-mono-code text-xs font-semibold uppercase text-[#060707] hover:text-[#1c7e81] underline underline-offset-4 decoration-[#e18767] transition-colors whitespace-nowrap"
               >
                 <span>{artist.name}</span>
-                <ArrowUpRight className="w-3 h-3 text-[#826842]" aria-hidden="true" />
+                <ArrowUpRight className="w-3 h-3" />
               </a>
             ))}
           </div>

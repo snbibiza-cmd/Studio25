@@ -1,20 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #F3F0E9;
-  --bg-ivory-soft: #FAF8F4;
-  --bg-bluegrey: #DCE5E8;
-  --bg-sand: #E9E3D7;
-  --text-charcoal: #25282B;
-  --text-slate: #4F5459;
-  --text-muted: #6C7176;
-  --accent-champagne: #B69A70;
-  --accent-champagne-deep: #826842;
-  --line-subtle: rgba(37, 40, 43, 0.11);
-  --line-strong: rgba(37, 40, 43, 0.24);
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Dead Oceans Sampled Colour Palette */
+  --do-white: #ffffff;
+  --do-deep-teal: #063439;
+  --do-cornflower: #6394d0;
+  --do-teal: #1c7e81;
+  --do-salmon: #e18767;
+  --do-black: #060707;
+
+  /* Typography — Fraunces (Headlines, Logo, Release Titles) + Inter (Menu, Body, Labels) */
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Compatibility Semantic Aliases */
+  --bg-ivory: #ffffff;
+  --bg-ivory-soft: #f5f6f7;
+  --bg-bluegrey: #e8f0f8;
+  --bg-sand: #faeae4;
+  --text-charcoal: #060707;
+  --text-slate: #2b3438;
+  --text-muted: #063439;
+  --accent-champagne: #1c7e81;
+  --accent-champagne-deep: #063439;
+  --line-subtle: rgba(6, 7, 7, 0.14);
+  --line-strong: rgba(6, 7, 7, 0.85);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -27,33 +38,36 @@
 
   body {
     margin: 0;
-    background-color: var(--bg-ivory);
-    color: var(--text-charcoal);
+    background-color: var(--do-white);
+    color: var(--do-black);
     font-family: var(--sans);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: var(--accent-champagne);
-    color: #25282B;
+    background-color: var(--do-salmon);
+    color: var(--do-black);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-champagne-deep);
-    outline-offset: 3px;
+    outline: 2px solid var(--do-black);
+    outline-offset: 2px;
   }
 }
 
-.font-serif-disp {
-  font-family: var(--serif);
+.font-serif-disp,
+.font-display {
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 70, "WONK" 0;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .font-mono-code {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-variant-numeric: tabular-nums;
 }
 
@@ -61,33 +75,32 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial Range Slider */
+/* Sharp Editorial Range Slider */
 input[type="range"].s25-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 3px;
-  border-radius: 2px;
+  height: 2px;
+  border-radius: 0;
   cursor: pointer;
 }
 
 input[type="range"].s25-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--text-charcoal);
-  border: 2px solid var(--accent-champagne);
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--do-black);
+  border: 2px solid var(--do-salmon);
   cursor: grab;
-  box-shadow: 0 2px 6px rgba(37, 40, 43, 0.2);
 }
 
 input[type="range"].s25-range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--text-charcoal);
-  border: 2px solid var(--accent-champagne);
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--do-black);
+  border: 2px solid var(--do-salmon);
   cursor: grab;
 }
 

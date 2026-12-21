@@ -9,11 +9,51 @@ interface ReleaseCardProps {
   isCurrent: boolean;
   progress: number;
   onTogglePlay: (id: string) => void;
+  colorIndex?: number;
 }
 
-const WAVE_BARS = Array.from({ length: 24 }).map((_, i) =>
-  5 + Math.round(Math.abs(Math.sin(i * 0.7)) * 16)
-);
+const TILE_THEMES = [
+  {
+    bg: 'bg-[#063439]',
+    text: 'text-[#ffffff]',
+    meta: 'text-[#e8f0f8]',
+    btn: 'bg-[#e18767] text-[#060707] hover:bg-[#ffffff]',
+    link: 'text-[#ffffff] decoration-[#e18767] hover:text-[#e18767]',
+    subLink: 'text-[#e8f0f8]/80 hover:text-[#ffffff]',
+    price: 'text-[#e18767]',
+    border: 'border-[#063439]',
+  },
+  {
+    bg: 'bg-[#6394d0]',
+    text: 'text-[#060707]',
+    meta: 'text-[#060707]/80',
+    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#060707]',
+    link: 'text-[#060707] decoration-[#060707] hover:opacity-75',
+    subLink: 'text-[#060707]/80 hover:text-[#060707]',
+    price: 'text-[#060707]',
+    border: 'border-[#6394d0]',
+  },
+  {
+    bg: 'bg-[#1c7e81]',
+    text: 'text-[#ffffff]',
+    meta: 'text-[#ffffff]/90',
+    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#e18767] hover:text-[#060707]',
+    link: 'text-[#ffffff] decoration-[#ffffff] hover:text-[#e18767]',
+    subLink: 'text-[#ffffff]/85 hover:text-[#e18767]',
+    price: 'text-[#ffffff]',
+    border: 'border-[#1c7e81]',
+  },
+  {
+    bg: 'bg-[#e18767]',
+    text: 'text-[#060707]',
+    meta: 'text-[#060707]/80',
+    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#060707]',
+    link: 'text-[#060707] decoration-[#060707] hover:opacity-75',
+    subLink: 'text-[#060707]/80 hover:text-[#060707]',
+    price: 'text-[#060707]',
+    border: 'border-[#e18767]',
+  },
+];
 
 export const ReleaseCard: React.FC<ReleaseCardProps> = ({
   release,
@@ -21,15 +61,16 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
   isCurrent,
   progress,
   onTogglePlay,
+  colorIndex = 0,
 }) => {
-  const activeBars = isCurrent ? Math.floor(WAVE_BARS.length * progress) : -1;
-  const statusLabel = release.soon
-    ? 'Coming soon'
-    : release.preorder
-      ? 'Preorder'
-      : release.labelId && release.labelId !== 'twnty5'
-        ? release.label
-        : 'Out now';
+  const theme = TILE_THEMES[Math.abs(colorIndex) % TILE_THEMES.length];
+  const dateLabel = release.date
+    ? shortDate(release.date).toUpperCase()
+    : release.soon
+      ? 'COMING 2027'
+      : release.year
+        ? String(release.year)
+        : 'NEW RELEASE';
 
   const storeLinks: { label: string; url: string }[] = [];
   if (release.spotify) {
@@ -54,14 +95,15 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
 
   return (
     <article
-      className={`group flex flex-col border rounded-lg overflow-hidden bg-[#FAF8F4] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(37,40,43,0.08)] ${
-        isCurrent ? 'border-[#826842]' : 'border-[#25282B]/12 hover:border-[#25282B]/30'
+      className={`group flex flex-col ${theme.bg} ${theme.text} transition-transform duration-200 hover:-translate-y-0.5 ${
+        isCurrent ? 'ring-2 ring-[#060707] ring-offset-2' : ''
       }`}
     >
-      <div className="relative aspect-square overflow-hidden bg-[#25282B]">
+      {/* Flush Square Cover Art */}
+      <div className="relative aspect-square overflow-hidden bg-[#060707]">
         <div
           onClick={() => onTogglePlay(release.id)}
-          className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03] cursor-pointer"
+          className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03] cursor-pointer"
         >
           <ReleaseCoverSVG
             title={release.title}
@@ -79,11 +121,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
           type="button"
           onClick={() => onTogglePlay(release.id)}
           aria-label={`${isCurrent && isPlaying ? 'Pause' : 'Play'} preview of ${release.title}`}
-          className={`absolute right-3 bottom-3 z-10 w-11 h-11 rounded-full flex items-center justify-center border transition-all duration-200 cursor-pointer ${
-            isCurrent
-              ? 'bg-[#B69A70] border-[#B69A70] text-[#25282B] scale-105'
-              : 'bg-[#F3F0E9]/92 border-[#25282B]/20 text-[#25282B] hover:bg-[#B69A70] hover:border-[#B69A70]'
-          }`}
+          className={`absolute right-0 bottom-0 z-10 w-11 h-11 flex items-center justify-center transition-colors duration-150 cursor-pointer ${theme.btn}`}
         >
           {isCurrent && isPlaying ? (
             <Pause className="w-4 h-4 fill-current" />
@@ -93,77 +131,50 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         </button>
       </div>
 
-      <div className="p-5 flex flex-col gap-2 flex-1">
-        <div className="flex items-center gap-1.5 flex-wrap text-xs text-[#6C7176] tabular-nums">
-          <span
-            className={
-              release.preorder || release.soon ? 'text-[#826842] font-medium' : 'text-[#4F5459]'
-            }
-          >
-            {statusLabel}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{release.genre}</span>
-          {release.cat && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono-code text-[11px] text-[#826842]">{release.cat}</span>
-            </>
-          )}
+      {/* Repeating Monospaced Date + Bold Uppercase Headline */}
+      <div className="p-4 sm:p-5 flex flex-col gap-1.5 flex-1">
+        <div
+          className={`flex items-center justify-between gap-2 font-mono-code text-[10.5px] uppercase tracking-[0.12em] tabular-nums ${theme.meta}`}
+        >
+          <span>{dateLabel}</span>
+          <span className="truncate">{release.cat || release.genre}</span>
         </div>
 
-        <h3 className="font-serif-disp font-semibold text-xl leading-snug text-[#25282B] m-0">
+        <button
+          type="button"
+          onClick={() => onTogglePlay(release.id)}
+          className={`text-left font-display font-semibold text-[1.35rem] leading-[1.14] tracking-[-0.015em] m-0 cursor-pointer hover:underline underline-offset-4 ${theme.text}`}
+        >
           {release.title}
-        </h3>
+        </button>
 
-        <p className="text-xs text-[#4F5459] m-0 tabular-nums">
+        <p className={`text-[13px] font-medium m-0 ${theme.meta}`}>
           {release.artist}
-          {release.date
-            ? ` · ${shortDate(release.date)}`
-            : release.soon
-              ? ' · Coming soon'
-              : release.year
-                ? ` · ${release.year}`
-                : ''}
         </p>
 
-        <div className="flex items-end gap-[2px] h-5 my-1" aria-hidden="true">
-          {WAVE_BARS.map((h, idx) => {
-            const lit = isCurrent && idx <= activeBars;
-            return (
-              <span
-                key={idx}
-                style={{ height: `${h}px` }}
-                className={`flex-1 transition-colors duration-150 ${
-                  lit
-                    ? 'bg-[#826842]'
-                    : isCurrent
-                      ? 'bg-[#B69A70]/55'
-                      : 'bg-[#25282B]/12'
-                }`}
-              />
-            );
-          })}
-        </div>
+        {isCurrent && (
+          <div className="h-[3px] w-full bg-black/20 mt-2 overflow-hidden">
+            <div
+              className="h-full bg-[#ffffff] transition-[width] duration-150"
+              style={{ width: `${Math.min(100, Math.max(0, progress * 100)).toFixed(2)}%` }}
+            />
+          </div>
+        )}
 
-        <p className="text-[13px] leading-relaxed text-[#4F5459] m-0">{release.note}</p>
-
-        <div className="flex flex-wrap items-center justify-between gap-2.5 mt-auto pt-3 border-t border-[#25282B]/10 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-4 text-[11px] font-mono-code uppercase tracking-[0.08em]">
           {storeLinks.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-3">
-              {storeLinks.map((store, sIdx) => (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {storeLinks.slice(0, 2).map((store, sIdx) => (
                 <a
                   key={store.label}
                   href={store.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`font-medium transition-colors inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
-                    sIdx === 0
-                      ? 'text-[#25282B] hover:text-[#826842]'
-                      : 'text-[#4F5459] hover:text-[#25282B]'
+                  className={`font-semibold transition-colors inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 ${
+                    sIdx === 0 ? `underline underline-offset-4 ${theme.link}` : theme.subLink
                   }`}
                 >
-                  {store.label} <ArrowUpRight className="w-3.5 h-3.5" />
+                  {store.label} <ArrowUpRight className="w-3 h-3" />
                 </a>
               ))}
             </div>
@@ -171,14 +182,14 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
             <button
               type="button"
               onClick={() => onTogglePlay(release.id)}
-              className="font-medium text-[#25282B] hover:text-[#826842] transition-colors inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+              className={`font-semibold underline underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${theme.link}`}
             >
-              {isCurrent && isPlaying ? 'Pause preview' : 'Play preview'}
+              {isCurrent && isPlaying ? 'Pause' : 'Listen'}
             </button>
           )}
 
           {(release.price || release.duration || release.bpm) && (
-            <span className="font-mono-code text-[11px] font-medium text-[#826842] tabular-nums ml-auto">
+            <span className={`font-semibold tabular-nums ml-auto ${theme.price}`}>
               {release.price || release.duration || `${release.bpm} BPM`}
             </span>
           )}

@@ -30,12 +30,12 @@ function resolveArtworkSrc(
 }
 
 const PALETTES: [string, string, string][] = [
-  ['#25282B', '#DCE5E8', '#B69A70'],
-  ['#2B3338', '#E9E3D7', '#B69A70'],
+  ['#063439', '#6394d0', '#e18767'],
+  ['#2B3338', '#ffffff', '#e18767'],
   ['#1E2428', '#D3DDE1', '#C8AF88'],
-  ['#2C3034', '#F3F0E9', '#B69A70'],
-  ['#33393E', '#DCE5E8', '#DFCEB2'],
-  ['#23282D', '#E4DDD0', '#B69A70'],
+  ['#2C3034', '#ffffff', '#e18767'],
+  ['#33393E', '#6394d0', '#DFCEB2'],
+  ['#23282D', '#E4DDD0', '#e18767'],
 ];
 
 function rngFrom(seed: number) {
@@ -219,8 +219,8 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
       <defs>
         <linearGradient id={gA} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={pal[0]} />
-          <stop offset="55%" stopColor="#1D2023" />
-          <stop offset="100%" stopColor="#17191C" />
+          <stop offset="55%" stopColor="#060707" />
+          <stop offset="100%" stopColor="#161E25" />
         </linearGradient>
         <radialGradient id={gB} cx="50%" cy="45%" r="58%">
           <stop offset="0%" stopColor={accentPrimary} stopOpacity="0.46" />
@@ -236,11 +236,11 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
         <text
           x="36"
           y="46"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Inter, sans-serif"
           fontSize="11"
           letterSpacing="3.2"
           fontWeight="600"
-          fill="#DCE5E8"
+          fill="#6394d0"
         >
           {(label || 'STUDIO 25').toUpperCase()}
         </text>
@@ -249,11 +249,11 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
             x="564"
             y="46"
             textAnchor="end"
-            fontFamily="JetBrains Mono, monospace"
+            fontFamily="Inter, sans-serif"
             fontSize="11"
             letterSpacing="1.6"
             fontWeight="500"
-            fill="#B69A70"
+            fill="#e18767"
           >
             {cat}
           </text>
@@ -267,7 +267,7 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
         width="564"
         height="604"
         fill="none"
-        stroke="#F3F0E9"
+        stroke="#ffffff"
         strokeWidth="0.9"
         opacity="0.18"
       />
@@ -277,10 +277,10 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
           key={idx}
           x="36"
           y={(baseY + idx * lh).toFixed(1)}
-          fontFamily="Cormorant Garamond, Georgia, serif"
+          fontFamily="Fraunces, Georgia, serif"
           fontWeight="600"
           fontSize={fs}
-          fill="#F3F0E9"
+          fill="#ffffff"
         >
           {ln}
         </text>
@@ -288,7 +288,7 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
       <text
         x="36"
         y="588"
-        fontFamily="Plus Jakarta Sans, sans-serif"
+        fontFamily="Inter, sans-serif"
         fontSize="13"
         letterSpacing="1.2"
         fontWeight="500"
@@ -314,45 +314,45 @@ export const LabelMarkSVG: React.FC<{ mark: 'twnty5' | 'funky' | 'relex' | 'pepp
             height="22"
             rx="2"
             fill="none"
-            stroke="#B69A70"
+            stroke="#e18767"
             strokeWidth="1.6"
           />
           <path
             d="M9 12h8l-8 8h10"
             fill="none"
-            stroke="#25282B"
+            stroke="#063439"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
-          <path d="M21 10v10" stroke="#B69A70" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M21 10v10" stroke="#e18767" strokeWidth="1.6" strokeLinecap="round" />
         </>
       )}
       {mark === 'funky' && (
         <>
-          <circle cx="15" cy="15" r="10" fill="none" stroke="#B69A70" strokeWidth="1.6" />
+          <circle cx="15" cy="15" r="10" fill="none" stroke="#e18767" strokeWidth="1.6" />
           <path
             d="M8 18c3-6 5 4 8-2s4 3 6-1"
             fill="none"
-            stroke="#25282B"
+            stroke="#063439"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
-          <circle cx="15" cy="9" r="1.8" fill="#B69A70" />
+          <circle cx="15" cy="9" r="1.8" fill="#e18767" />
         </>
       )}
       {mark === 'relex' && (
         <>
-          <circle cx="15" cy="15" r="11" fill="none" stroke="#25282B" strokeWidth="1.4" />
-          <circle cx="15" cy="15" r="6.5" fill="none" stroke="#B69A70" strokeWidth="1.5" />
-          <circle cx="15" cy="15" r="2" fill="#25282B" />
+          <circle cx="15" cy="15" r="11" fill="none" stroke="#063439" strokeWidth="1.4" />
+          <circle cx="15" cy="15" r="6.5" fill="none" stroke="#e18767" strokeWidth="1.5" />
+          <circle cx="15" cy="15" r="2" fill="#063439" />
         </>
       )}
       {mark === 'peppermint' && (
         <>
-          <circle cx="15" cy="15" r="10.5" fill="none" stroke="#25282B" strokeWidth="1.5" />
+          <circle cx="15" cy="15" r="10.5" fill="none" stroke="#063439" strokeWidth="1.5" />
           <path
             d="M15 4.5a10.5 10.5 0 0 1 0 21 5.25 5.25 0 0 1 0-10.5 5.25 5.25 0 0 0 0-10.5z"
-            fill="#B69A70"
+            fill="#e18767"
             opacity="0.85"
           />
         </>
@@ -366,11 +366,11 @@ export const LabelMarkSVG: React.FC<{ mark: 'twnty5' | 'funky' | 'relex' | 'pepp
             height="24"
             rx="4"
             fill="none"
-            stroke="#25282B"
+            stroke="#063439"
             strokeWidth="1.6"
           />
-          <circle cx="15" cy="11" r="4.2" fill="none" stroke="#B69A70" strokeWidth="1.5" />
-          <circle cx="15" cy="20" r="5" fill="none" stroke="#25282B" strokeWidth="1.5" />
+          <circle cx="15" cy="11" r="4.2" fill="none" stroke="#e18767" strokeWidth="1.5" />
+          <circle cx="15" cy="20" r="5" fill="none" stroke="#063439" strokeWidth="1.5" />
         </>
       )}
     </svg>
