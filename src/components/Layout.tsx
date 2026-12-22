@@ -334,7 +334,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <BrandLogo variant="dark" size="footer" />
               </a>
               <p className="text-sm font-medium text-[#ffffff] m-0">
-                STUDIO 25 — Independent Music &amp; Creative Entertainment Company
+                STUDIO25 — Independent Music &amp; Creative Entertainment Company
               </p>
               <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#6394d0] mt-2 mb-3">
                 Amsterdam · Ibiza · Beyond
@@ -398,10 +398,10 @@ export const Layout: React.FC<LayoutProps> = ({
               </h4>
               <div className="flex flex-col gap-2.5 text-sm text-[#ffffff]/85">
                 <a
-                  href="mailto:info@studio25.com"
-                  className="font-mono-code text-xs text-[#e18767] hover:text-[#ffffff] transition-colors"
+                  href={`mailto:${CONFIG.emails.general}`}
+                  className="font-mono-code text-xs text-[#e18767] hover:text-[#ffffff] transition-colors break-all"
                 >
-                  info@studio25.com
+                  {CONFIG.emails.general}
                 </a>
                 <a
                   href={CONFIG.youtubeChannel}

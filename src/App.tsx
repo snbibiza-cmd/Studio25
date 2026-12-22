@@ -122,10 +122,10 @@ export default function App() {
     ld.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Studio 25',
+      name: 'STUDIO25',
       alternateName: 'TWNTY5 Records',
       description:
-        'Independent Music Company connecting artists, producers, labels and audiences worldwide.',
+        'Independent Music & Creative Entertainment Company connecting artists, producers, labels and audiences worldwide.',
       foundingDate: '2009',
       sameAs: [
         CONFIG.beatportLabel,

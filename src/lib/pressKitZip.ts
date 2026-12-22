@@ -232,7 +232,7 @@ export async function downloadPressPackZip(
       name: 'Studio25_Press_Biography.txt',
       data: enc.encode(
         [
-          'STUDIO 25 — INDEPENDENT MUSIC COMPANY (EST. 2009)',
+          'STUDIO25 — Independent Music & Creative Entertainment Company (EST. 2009)',
           'Tagline: Music. Creativity. Opportunity.',
           '',
           '--- SHORT BIO (EVENT LISTINGS & FLYERS) ---',

@@ -99,9 +99,9 @@ export type RoutePath =
 export const CONFIG = {
   showPendingNotices: true,
   emails: {
-    general: 'info@studio25.com' as string | null,
-    demos: 'info@studio25.com' as string | null,
-    business: 'info@studio25.com' as string | null,
+    general: 'soundsbystudio25@gmail.com' as string | null,
+    demos: 'soundsbystudio25@gmail.com' as string | null,
+    business: 'soundsbystudio25@gmail.com' as string | null,
   },
   payhip: {
     store: '',
@@ -1066,7 +1066,7 @@ export const PRODUCTION_FAQ: [string, string][] = [
 
 export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   '/': {
-    title: 'Studio 25 — Independent Music & Creative Entertainment Company',
+    title: 'STUDIO25 — Independent Music & Creative Entertainment Company',
     desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
   },
   '/about': {
@@ -1091,7 +1091,7 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   },
   '/contact': {
     title: 'Work With Us — Studio 25',
-    desc: 'Get in touch with Studio 25 at info@studio25.com for production enquiries, demos, licensing and hospitality events.',
+    desc: 'Get in touch with Studio 25 at soundsbystudio25@gmail.com for production enquiries, demos, licensing and hospitality events.',
   },
   '/demos': {
     title: 'Send Us Your Demo — Studio 25',
