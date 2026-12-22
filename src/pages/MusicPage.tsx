@@ -155,6 +155,17 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                       </>
                     )}
                   </button>
+                  {waitingRel.storeUrl && (
+                    <a
+                      href={waitingRel.storeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 bg-[#e18767] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                    >
+                      <span>{waitingRel.storeName || 'Download'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => jumpTo('videos')}
@@ -203,14 +214,27 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   )}
                 </button>
               </div>
-              <div className="p-4">
-                <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#ffffff]/90 block">
-                  {regenerateRel.date ? shortDate(regenerateRel.date).toUpperCase() : 'FEATURED'}
-                </span>
-                <h3 className="font-display font-bold text-xl leading-tight m-0 mt-1">
-                  {regenerateRel.title}
-                </h3>
-                <p className="text-xs text-[#ffffff]/90 m-0 mt-1">{regenerateRel.artist}</p>
+              <div className="p-4 flex flex-col gap-2">
+                <div>
+                  <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#ffffff]/90 block">
+                    {regenerateRel.date ? shortDate(regenerateRel.date).toUpperCase() : 'FEATURED'}
+                  </span>
+                  <h3 className="font-display font-bold text-xl leading-tight m-0 mt-1">
+                    {regenerateRel.title}
+                  </h3>
+                  <p className="text-xs text-[#ffffff]/90 m-0 mt-1">{regenerateRel.artist}</p>
+                </div>
+                {regenerateRel.storeUrl && (
+                  <a
+                    href={regenerateRel.storeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#ffffff] hover:text-[#e18767] transition-colors mt-1 w-fit"
+                  >
+                    <span>{regenerateRel.storeName || 'Download'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </article>
 

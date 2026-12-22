@@ -72,8 +72,11 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         ? String(release.year)
         : 'NEW RELEASE';
 
+  const isWebshopTrack = Boolean(release.storeUrl?.includes('payhip.com'));
   const storeLinks: { label: string; url: string }[] = [];
-  if (release.beatport) {
+  if (isWebshopTrack && release.storeUrl) {
+    storeLinks.push({ label: release.storeName || 'Download', url: release.storeUrl });
+  } else if (release.beatport) {
     storeLinks.push({ label: 'Beatport', url: release.beatport });
   }
   if (release.spotify) {
@@ -86,6 +89,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
     storeLinks.push({ label: 'Amazon', url: release.amazon });
   }
   if (
+    !isWebshopTrack &&
     release.storeUrl &&
     release.storeName &&
     !storeLinks.some((s) => s.url === release.storeUrl)

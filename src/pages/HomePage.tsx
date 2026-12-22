@@ -59,6 +59,7 @@ function cleanVideoTitle(raw: string): string {
 }
 
 function getStoreHref(item: ReleaseItem): string {
+  if (item.storeUrl?.includes('payhip.com')) return item.storeUrl;
   return (
     item.beatport ||
     item.storeUrl ||
@@ -70,6 +71,7 @@ function getStoreHref(item: ReleaseItem): string {
 }
 
 function getStoreName(item: ReleaseItem): string {
+  if (item.storeUrl?.includes('payhip.com')) return 'Download';
   if (item.beatport) return 'Beatport';
   if (item.spotify) return 'Spotify';
   if (item.apple) return 'Apple Music';
