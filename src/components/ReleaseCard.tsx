@@ -73,14 +73,14 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         : 'NEW RELEASE';
 
   const storeLinks: { label: string; url: string }[] = [];
+  if (release.beatport) {
+    storeLinks.push({ label: 'Beatport', url: release.beatport });
+  }
   if (release.spotify) {
     storeLinks.push({ label: 'Spotify', url: release.spotify });
   }
   if (release.apple) {
     storeLinks.push({ label: 'Apple Music', url: release.apple });
-  }
-  if (release.beatport) {
-    storeLinks.push({ label: 'Beatport', url: release.beatport });
   }
   if (release.amazon) {
     storeLinks.push({ label: 'Amazon', url: release.amazon });
@@ -164,7 +164,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-4 text-[11px] font-mono-code uppercase tracking-[0.08em]">
           {storeLinks.length > 0 ? (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {storeLinks.slice(0, 2).map((store, sIdx) => (
+              {storeLinks.slice(0, 3).map((store, sIdx) => (
                 <a
                   key={store.label}
                   href={store.url}

@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SERVICE_DIVISIONS } from '../data/studioData';
 
 interface ServicesPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
 }
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
@@ -25,20 +25,20 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             </p>
             <div className="flex flex-wrap gap-3 mt-7">
               <a
-                href="#/production"
+                href="/production"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/production');
+                  onNavigate('/production');
                 }}
                 className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-6 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap"
               >
                 Start Your Project <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
-                href="#/contact"
+                href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/contact');
+                  onNavigate('/contact');
                 }}
                 className="inline-flex items-center gap-2 border border-[#060707]/25 text-[#060707] text-sm font-medium px-6 py-3.5 rounded-none hover:border-[#060707] transition-colors whitespace-nowrap"
               >
@@ -72,8 +72,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                   href={div.ctaHref}
                   onClick={(e) => {
                     e.preventDefault();
-                    if (div.ctaHref === '#/services#entertainment') {
-                      onNavigate('#/contact?type=Entertainment%20%26%20hospitality');
+                    if (div.ctaHref === '/services#entertainment') {
+                      onNavigate('/contact?type=Entertainment%20%26%20hospitality');
                     } else {
                       onNavigate(div.ctaHref);
                     }
@@ -124,10 +124,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
           </div>
           <div className="shrink-0">
             <a
-              href="#/contact?type=Entertainment%20%26%20hospitality"
+              href="/contact?type=Entertainment%20%26%20hospitality"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('#/contact?type=Entertainment%20%26%20hospitality');
+                onNavigate('/contact?type=Entertainment%20%26%20hospitality');
               }}
               className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-6 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap"
             >

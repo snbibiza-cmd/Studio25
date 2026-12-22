@@ -207,7 +207,7 @@ export async function downloadVectorLogosZip(): Promise<void> {
       [
         'STUDIO 25 — OFFICIAL BRAND & LABEL ASSETS',
         'Palette: Ivory (#ffffff) | Charcoal (#063439) | Champagne (#e18767) | Blue-Grey (#6394d0)',
-        'Labels: TWNTY5 Records · Funky Gorilla Records · Relex Music · Peppermint Clubbing Records · B8 Records',
+        'Labels: TWNTY5 Records · Funky Gorilla Records · RE-LEX Records · Peppermint Clubbing Records · B8 Records',
         'Website: studio25.com',
       ].join('\n')
     ),
@@ -244,6 +244,9 @@ export async function downloadPressPackZip(
           '--- OFFICIAL CHANNELS ---',
           'TWNTY5 Records (Beatport #25645): https://www.beatport.com/label/twnty5-records/25645',
           'Funky Gorilla Records (Beatport #21116): https://www.beatport.com/label/funky-gorilla-records/21116',
+          'RE-LEX Records (Beatport #19240): https://www.beatport.com/label/relex-music/19240',
+          'Peppermint Clubbing Records (Beatport #31887): https://www.beatport.com/label/peppermint-clubbing-records/31887',
+          'B8 Records (Beatport #19223): https://www.beatport.com/label/b8-records/19223',
           'Just Dennis (Spotify Artist): https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst',
           'YouTube: https://www.youtube.com/@Studio25music',
         ].join('\n')

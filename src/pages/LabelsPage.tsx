@@ -17,7 +17,7 @@ import { LabelMarkSVG, ReleaseCoverSVG } from '../components/Artwork';
 import { ReleaseCard } from '../components/ReleaseCard';
 
 interface LabelsPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   preview: PreviewState;
   onTogglePlay: (id: string) => void;
 }
@@ -144,10 +144,10 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       </>
                     ) : (
                       <a
-                        href={`#/demos?label=${encodeURIComponent(lab.id)}`}
+                        href={`/demos?label=${encodeURIComponent(lab.id)}`}
                         onClick={(e) => {
                           e.preventDefault();
-                          onNavigate(`#/demos?label=${encodeURIComponent(lab.id)}`);
+                          onNavigate(`/demos?label=${encodeURIComponent(lab.id)}`);
                         }}
                         className="text-xs font-medium text-[#060707] hover:text-[#1c7e81] inline-flex items-center gap-1"
                       >
@@ -176,11 +176,11 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             <div className="flex flex-wrap border border-white/15 bg-[#060707] rounded-none p-1 gap-1">
               {(
                 [
-                  ['twnty5', `TWNTY5 (${RELEASES.length})`],
-                  ['funky-gorilla', `Funky Gorilla (${FUNKY_GORILLA_RELEASES.length})`],
-                  ['relex', `RE-LEX (${RELEX_RELEASES.length})`],
-                  ['peppermint', `Peppermint (${PEPPERMINT_RELEASES.length})`],
-                  ['b8', `B8 Records (${B8_RELEASES.length})`],
+                  ['twnty5', 'TWNTY5'],
+                  ['funky-gorilla', 'Funky Gorilla'],
+                  ['relex', 'RE-LEX'],
+                  ['peppermint', 'Peppermint'],
+                  ['b8', 'B8 Records'],
                 ] as [ActiveImprint, string][]
               ).map(([key, label]) => (
                 <button
@@ -216,15 +216,8 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       TWNTY5 Records
                     </h2>
                     <p className="text-sm sm:text-base text-[#ffffff]/90 max-w-[56ch] mt-2.5 mb-0">
-                      Electronic music with character, energy and a forward-thinking sound.{' '}
-                      <strong className="text-[#ffffff] font-medium">
-                        {TWNTY5.releases} official releases
-                      </strong>{' '}
-                      and{' '}
-                      <strong className="text-[#ffffff] font-medium">
-                        {TWNTY5.tracks} tracks
-                      </strong>{' '}
-                      available on Beatport since 2009.
+                      Electronic music with character, energy and a forward-thinking sound —
+                      releasing on Beatport since 2009.
                     </p>
                   </div>
                 </div>
@@ -239,10 +232,10 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                     Open on Beatport <ArrowUpRight className="w-4 h-4" />
                   </a>
                   <a
-                    href="#/demos?label=twnty5"
+                    href="/demos?label=twnty5"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('#/demos?label=twnty5');
+                      onNavigate('/demos?label=twnty5');
                     }}
                     className="inline-flex items-center gap-2 border border-white/25 text-[#ffffff] text-sm font-medium px-6 py-3 rounded-none hover:border-[#e18767] transition-colors whitespace-nowrap"
                   >
@@ -430,10 +423,10 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                     </a>
                   )}
                   <a
-                    href={`#/demos?label=${encodeURIComponent(activeLabelMeta.id)}`}
+                    href={`/demos?label=${encodeURIComponent(activeLabelMeta.id)}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(`#/demos?label=${encodeURIComponent(activeLabelMeta.id)}`);
+                      onNavigate(`/demos?label=${encodeURIComponent(activeLabelMeta.id)}`);
                     }}
                     className="inline-flex items-center gap-2 border border-white/25 text-[#ffffff] text-sm font-medium px-6 py-3 rounded-none hover:border-[#e18767] transition-colors whitespace-nowrap"
                   >
@@ -446,7 +439,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                 <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#e18767] m-0">
-                      Catalogue Releases ({imprintReleases.length})
+                      Catalogue Releases
                     </p>
                     <h3 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#ffffff] mt-1.5 mb-0">
                       {activeLabelMeta.name} Discography
@@ -573,20 +566,20 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                 >
                   All Artists
                 </button>
-                {TWNTY5.artists.map(([name, count]) => {
+                {TWNTY5.artists.map(([name]) => {
                   const active = selectedArtist === name;
                   return (
                     <button
                       key={name}
                       type="button"
                       onClick={() => setSelectedArtist(active ? '' : name)}
-                      className={`border rounded-none px-3 py-1.5 text-xs transition-colors tabular-nums cursor-pointer ${
+                      className={`border rounded-none px-3 py-1.5 text-xs transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#063439] text-[#ffffff] border-[#060707]'
                           : 'border-[#060707]/15 bg-[#ffffff] text-[#060707] hover:border-[#063439] hover:text-[#1c7e81]'
                       }`}
                     >
-                      {name} · {count}
+                      {name}
                     </button>
                   );
                 })}
@@ -621,7 +614,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       key={genre}
                       type="button"
                       onClick={() => setSelectedGenre(active ? '' : genre)}
-                      className={`w-full text-left grid grid-cols-[minmax(140px,1fr)_minmax(0,2fr)_38px] gap-4 items-center py-3 px-2 border-t border-[#060707]/12 text-xs transition-colors cursor-pointer ${
+                      className={`w-full text-left grid grid-cols-[minmax(140px,1fr)_minmax(0,2fr)] gap-4 items-center py-3 px-2 border-t border-[#060707]/12 text-xs transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#e18767]/15 text-[#060707] font-medium'
                           : 'text-[#060707]/80 hover:bg-[#ffffff]'
@@ -633,9 +626,6 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                           className={`block h-full ${active ? 'bg-[#063439]' : 'bg-[#e18767]'}`}
                           style={{ width: `${Math.round((count / maxGenre) * 100)}%` }}
                         />
-                      </span>
-                      <span className="text-right font-mono-code text-[#060707] tabular-nums">
-                        {count}
                       </span>
                     </button>
                   );
@@ -652,7 +642,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   Beatport Label Catalogue
                 </p>
                 <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] mt-2 mb-0">
-                  TWNTY5 Releases ({filteredCatalogue.length})
+                  TWNTY5 Releases
                 </h2>
               </div>
 
@@ -820,10 +810,10 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             </div>
             <div className="shrink-0">
               <a
-                href="#/demos"
+                href="/demos"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/demos');
+                  onNavigate('/demos');
                 }}
                 className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-6 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap"
               >

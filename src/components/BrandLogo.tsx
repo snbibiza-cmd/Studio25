@@ -6,37 +6,36 @@ interface BrandLogoProps {
   className?: string;
 }
 
-export const STUDIO25_LOGO_SRC = '/assets/aistudio/1000022591_42b128b4.jpg';
+export const STUDIO25_LOGO_SRC = '/assets/aistudio/STUDIO-25-LOGO-BANNER_0ecb3cb0.png';
 
 /**
- * Displays the official Studio25 — CONCEPT | DESIGN | AUDIO | RELEASE mark.
- * - variant="light": for light backgrounds (white header, cards) -> stark black ink, transparent bg
- * - variant="dark": for dark/teal backgrounds (black footer, #063439 cards) -> crisp white ink, transparent bg
+ * Displays the official Studio25 — Independent Music logo banner.
+ * The source PNG is 1000x1000 with transparent background and black ink
+ * spanning roughly x: 160..839, y: 443..582, so we frame to x: 150..850, y: 430..595.
+ * - variant="light": stark black ink for light backgrounds (header, white cards)
+ * - variant="dark": crisp white ink via invert for dark/teal backgrounds (footer, press kit)
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'dark',
   size = 'header',
   className = '',
 }) => {
-  const dimensions =
+  const heightClass =
     size === 'footer'
-      ? 'w-[196px] sm:w-[228px] h-[60px] sm:h-[70px]'
-      : 'w-[148px] sm:w-[174px] h-[46px] sm:h-[54px]';
+      ? 'h-[50px] sm:h-[60px]'
+      : 'h-[38px] sm:h-[44px]';
 
-  const blendStyle =
-    variant === 'light'
-      ? 'invert brightness-125 contrast-200 mix-blend-multiply'
-      : 'brightness-110 contrast-200 mix-blend-screen';
+  const toneClass = variant === 'dark' ? 'invert' : '';
 
   return (
     <span
-      className={`relative inline-block overflow-hidden shrink-0 max-w-full select-none ${dimensions} ${blendStyle} ${className}`}
+      className={`relative inline-block aspect-[700/165] overflow-hidden shrink-0 max-w-full select-none ${heightClass} ${className}`}
     >
       <img
         src={STUDIO25_LOGO_SRC}
-        alt="Studio25 — Concept | Design | Audio | Release"
+        alt="Studio25 — Independent Music"
         draggable={false}
-        className="w-full h-full object-cover object-center scale-[1.06] block pointer-events-none"
+        className={`absolute -left-[21.43%] -top-[260.61%] w-[142.86%] h-auto max-w-none block pointer-events-none ${toneClass}`}
       />
     </span>
   );

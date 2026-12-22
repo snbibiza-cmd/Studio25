@@ -7,7 +7,7 @@ import { BrandLogo } from './BrandLogo';
 
 interface LayoutProps {
   currentPath: RoutePath;
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   preview: PreviewState;
   onToggleDock: () => void;
   onNextDock: () => void;
@@ -20,11 +20,12 @@ interface LayoutProps {
 }
 
 const SECTION_NAV: { id: string; label: string; href: string }[] = [
-  { id: 'news', label: 'Feed', href: '#news' },
-  { id: 'sound', label: 'Releases', href: '#/releases' },
-  { id: 'artists', label: 'Artists', href: '#artists' },
-  { id: 'youtube', label: 'Videos', href: '#youtube' },
-  { id: 'labels', label: 'Labels', href: '#/labels' },
+  { id: 'music', label: 'Music', href: '/music' },
+  { id: 'shop', label: 'Shop', href: '/music#shop' },
+  { id: 'artists', label: 'Artists', href: '/music#artists' },
+  { id: 'labels', label: 'Labels', href: '/music#labels' },
+  { id: 'work-with-us', label: 'Work With Us', href: '/work-with-us' },
+  { id: 'contact', label: 'Contact', href: '/work-with-us#contact' },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -108,7 +109,7 @@ export const Layout: React.FC<LayoutProps> = ({
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
-    onNavigate(`#/?section=${encodeURIComponent(sectionId)}`);
+    onNavigate(`/?section=${encodeURIComponent(sectionId)}`);
   };
 
   const dockVisible = Boolean(preview.track);
@@ -152,33 +153,38 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-8">
           {/* Zone 1: Bold Black Display Wordmark */}
           <a
-            href="#top"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               setMenuOpen(false);
               if (currentPath !== '/') {
-                onNavigate('#/');
+                onNavigate('/');
               } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
             className="inline-flex items-center shrink-0 hover:opacity-80 transition-opacity"
-            aria-label="Studio25 — Concept | Design | Audio | Release home"
+            aria-label="Studio25 — Independent Music home"
           >
             <BrandLogo variant="light" size="header" />
           </a>
 
-          {/* Zone 2: 5 concise single-line uppercase links */}
+          {/* Zone 2: Exact single-line uppercase navigation */}
           <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
             {SECTION_NAV.map((item) => {
-              const active = activeSection === item.id;
+              const active =
+                (item.id === 'music' && currentPath === '/music' && activeSection !== 'shop') ||
+                (item.id === 'shop' && (currentPath === '/shop' || activeSection === 'shop')) ||
+                (item.id === 'work-with-us' && currentPath === '/work-with-us') ||
+                activeSection === item.id;
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection(item.id, item.href);
+                    setMenuOpen(false);
+                    onNavigate(item.href);
                   }}
                   aria-current={active ? 'location' : undefined}
                   className={`relative py-1.5 font-mono-code text-[12px] font-medium uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-colors ${
@@ -197,15 +203,8 @@ export const Layout: React.FC<LayoutProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Single sharp black uppercase action */}
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => scrollToSection('subscribe', '#subscribe')}
-              className="hidden md:inline-flex items-center justify-center font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] px-5 py-2.5 bg-[#060707] text-[#ffffff] hover:bg-[#1c7e81] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Subscribe
-            </button>
+          {/* Zone 3: Mobile menu trigger */}
+          <div className="flex items-center gap-3 shrink-0 md:hidden">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -237,10 +236,11 @@ export const Layout: React.FC<LayoutProps> = ({
               {SECTION_NAV.map((item) => (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection(item.id, item.href);
+                    setMenuOpen(false);
+                    onNavigate(item.href);
                   }}
                   className="flex items-center justify-between min-h-[46px] px-2 font-sans font-semibold text-base uppercase tracking-[0.04em] text-[#060707] hover:text-[#1c7e81] border-b border-[#060707]/15 transition-colors"
                 >
@@ -252,20 +252,28 @@ export const Layout: React.FC<LayoutProps> = ({
               ))}
             </nav>
             <div className="pt-3 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => scrollToSection('subscribe', '#subscribe')}
+              <a
+                href="/work-with-us"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  onNavigate('/work-with-us');
+                }}
                 className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#ffffff] bg-[#060707] hover:bg-[#1c7e81] transition-colors cursor-pointer"
               >
-                Subscribe
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact', '#/contact')}
+                Work With Us
+              </a>
+              <a
+                href="/work-with-us#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  onNavigate('/work-with-us#contact');
+                }}
                 className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#060707] border border-[#060707] hover:bg-[#e18767] transition-colors cursor-pointer"
               >
-                Send Demo / Contact
-              </button>
+                Contact
+              </a>
             </div>
           </div>
         )}
@@ -300,7 +308,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   <button
                     key={lab.id}
                     type="button"
-                    onClick={() => scrollToSection('labels', '#/labels')}
+                    onClick={() => scrollToSection('labels', '/labels')}
                     className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#ffffff]/90 hover:text-[#e18767] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     {lab.name}
@@ -313,164 +321,95 @@ export const Layout: React.FC<LayoutProps> = ({
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
-            <div className="md:col-span-4">
+            <div className="md:col-span-6">
               <a
-                href="#top"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  onNavigate('/');
                 }}
                 className="inline-flex items-center hover:opacity-85 transition-opacity mb-3"
-                aria-label="Studio25 top"
+                aria-label="Studio25 home"
               >
                 <BrandLogo variant="dark" size="footer" />
               </a>
-              <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#6394d0] mt-1 mb-3">
-                Amsterdam · Ibiza · Koh Samui
+              <p className="text-sm font-medium text-[#ffffff] m-0">
+                STUDIO 25 — Independent Music &amp; Creative Entertainment Company
               </p>
-              <p className="text-sm text-[#ffffff]/80 max-w-[34ch] m-0">
-                Independent record label family spotlighting electronic releases, artists, and
-                videos since 2009.
+              <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#6394d0] mt-2 mb-3">
+                Amsterdam · Ibiza · Beyond
+              </p>
+              <p className="text-sm text-[#ffffff]/80 max-w-[46ch] m-0">
+                Five labels: TWNTY5 · Funky Gorilla · RE-LEX · Peppermint Clubbing · B8
               </p>
             </div>
 
-            <div className="md:col-span-2">
+            <div className="md:col-span-3">
               <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767] mb-4">
-                Site
+                Navigate
               </h4>
               <nav className="flex flex-col gap-2.5 text-sm text-[#ffffff]/85" aria-label="Footer navigation">
                 <a
-                  href="#news"
+                  href="/music"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection('news', '#news');
+                    onNavigate('/music');
                   }}
                   className="hover:text-[#6394d0] transition-colors"
                 >
-                  Featured Feed
+                  Music
                 </a>
                 <a
-                  href="#sound"
+                  href="/work-with-us"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection('sound', '#/releases');
+                    onNavigate('/work-with-us');
                   }}
                   className="hover:text-[#6394d0] transition-colors"
                 >
-                  Releases
+                  Work With Us
                 </a>
                 <a
-                  href="#artists"
+                  href="/work-with-us#press-kit"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection('artists', '#artists');
+                    onNavigate('/work-with-us#press-kit');
                   }}
                   className="hover:text-[#6394d0] transition-colors"
                 >
-                  Artists
+                  Press Kit
                 </a>
                 <a
-                  href="#youtube"
+                  href="/work-with-us#contact"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection('youtube', '#youtube');
+                    onNavigate('/work-with-us#contact');
                   }}
                   className="hover:text-[#6394d0] transition-colors"
                 >
-                  Videos
-                </a>
-                <a
-                  href="#labels"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('labels', '#/labels');
-                  }}
-                  className="hover:text-[#6394d0] transition-colors"
-                >
-                  Labels
+                  Contact
                 </a>
               </nav>
             </div>
 
             <div className="md:col-span-3">
               <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767] mb-4">
-                Studio &amp; A&amp;R
-              </h4>
-              <nav className="flex flex-col gap-2.5 text-sm text-[#ffffff]/85" aria-label="Company navigation">
-                <a
-                  href="#production"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('production', '#/production');
-                  }}
-                  className="hover:text-[#6394d0] transition-colors"
-                >
-                  Production &amp; 25% Off
-                </a>
-                <a
-                  href="#press-kit"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('press-kit', '#/about');
-                  }}
-                  className="hover:text-[#6394d0] transition-colors"
-                >
-                  Press Kit &amp; Logos
-                </a>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('contact', '#/demos');
-                  }}
-                  className="hover:text-[#6394d0] transition-colors"
-                >
-                  Send Demo / Work With Us
-                </a>
-                <a
-                  href="#/shop"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('#/shop');
-                  }}
-                  className="hover:text-[#6394d0] transition-colors"
-                >
-                  Full Catalogue &amp; Store
-                </a>
-                <a
-                  href="#/releases"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('#/releases');
-                  }}
-                  className="hover:text-[#6394d0] transition-colors"
-                >
-                  Catalogue Table View
-                </a>
-              </nav>
-            </div>
-
-            <div className="md:col-span-3">
-              <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767] mb-4">
-                Listen &amp; Follow
+                Connect
               </h4>
               <div className="flex flex-col gap-2.5 text-sm text-[#ffffff]/85">
                 <a
-                  href={CONFIG.beatportLabel}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  href="mailto:info@studio25.com"
+                  className="font-mono-code text-xs text-[#e18767] hover:text-[#ffffff] transition-colors"
                 >
-                  <span>Beatport · TWNTY5</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  info@studio25.com
                 </a>
                 <a
-                  href={CONFIG.beatportFunkyGorilla}
+                  href={CONFIG.youtubeChannel}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
                 >
-                  <span>Beatport · Funky Gorilla</span>
+                  <span>@Studio25music</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
                 </a>
                 <a
@@ -479,62 +418,44 @@ export const Layout: React.FC<LayoutProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
                 >
-                  <span>Spotify · Just Dennis</span>
+                  <span>Spotify</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
                 </a>
                 <a
-                  href={CONFIG.youtubeChannel}
+                  href={CONFIG.beatportLabel}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
                 >
-                  <span>YouTube · @Studio25music</span>
+                  <span>Beatport</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
                 </a>
-                {CONFIG.emails.general && (
-                  <a
-                    href={`mailto:${CONFIG.emails.general}`}
-                    className="font-mono-code text-xs text-[#e18767] hover:text-[#ffffff] transition-colors pt-2"
-                  >
-                    {CONFIG.emails.general}
-                  </a>
-                )}
               </div>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-6 font-mono-code text-[11px] uppercase tracking-[0.08em] text-[#ffffff]/65">
-            <span>© 2026 Studio 25. All Rights Reserved.</span>
+            <span>© 2026 Studio 25.</span>
             <div className="flex items-center gap-5 flex-wrap">
               <a
-                href="#/contact?legal=privacy"
+                href="/contact?legal=privacy"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/contact?legal=privacy');
+                  onNavigate('/contact?legal=privacy');
                 }}
                 className="hover:text-[#ffffff] transition-colors"
               >
                 Privacy Policy
               </a>
               <a
-                href="#/contact?legal=terms"
+                href="/contact?legal=terms"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/contact?legal=terms');
+                  onNavigate('/contact?legal=terms');
                 }}
                 className="hover:text-[#ffffff] transition-colors"
               >
                 Terms
-              </a>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('contact', '#/contact');
-                }}
-                className="hover:text-[#ffffff] transition-colors"
-              >
-                Contact
               </a>
             </div>
           </div>

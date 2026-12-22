@@ -5,7 +5,7 @@ import { PreviewState } from '../lib/audioPreview';
 import { ReleaseCoverSVG } from '../components/Artwork';
 
 interface ShopPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   preview: PreviewState;
   onTogglePlay: (id: string) => void;
   onToast: (msg: string) => void;
@@ -107,10 +107,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 </a>
               )}
               <a
-                href="#/releases"
+                href="/releases"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/releases');
+                  onNavigate('/releases');
                 }}
                 className="inline-flex items-center gap-2 text-sm font-medium text-[#1c7e81] hover:text-[#060707] px-2 py-3"
               >

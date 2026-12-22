@@ -161,7 +161,7 @@ export const STUDIO_ARTISTS: StudioArtist[] = [
     beatportUrl: TWNTY5_BEATPORT_URL,
     featuredReleaseId: 'sahara',
     featuredTrackTitle: 'Sahara',
-    bio: 'Studio 25 founder and producer shaping melodic, Afro, and club house releases between Amsterdam, Ibiza, and Koh Samui.',
+    bio: 'Studio 25 founder and producer shaping melodic, Afro, and club house releases from Amsterdam, through Ibiza, to beyond.',
   },
   {
     id: 'brendan-and-dennis',
@@ -236,7 +236,7 @@ export const STUDIO_ARTISTS: StudioArtist[] = [
     beatportUrl: TWNTY5_BEATPORT_URL,
     featuredReleaseId: 'unwind',
     featuredTrackTitle: 'UNWIND',
-    bio: 'Sunlit Koh Samui dance project debuting on TWNTY5 Records with the high-energy 128 BPM single UNWIND.',
+    bio: 'Sunlit island dance project debuting on TWNTY5 Records with the high-energy 128 BPM single UNWIND.',
   },
   {
     id: 'james-blu',

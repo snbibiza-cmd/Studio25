@@ -6,12 +6,11 @@ import {
   PRODUCTION_PROCESS,
   SERVICES,
   money,
-  quote,
 } from '../data/studioData';
 import { ProductionBriefForm } from '../components/Forms';
 
 interface ProductionPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
   prefillCode?: string;
   initialStage?: string;
@@ -51,7 +50,6 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
   initialStage = '',
 }) => {
   const [selectedStage, setSelectedStage] = useState(initialStage);
-  const std = quote(OFFER.standardPackage);
 
   useEffect(() => {
     if (initialStage) {
@@ -95,10 +93,10 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
                 Get Started <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
-                href="#/releases"
+                href="/releases"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('#/releases');
+                  onNavigate('/releases');
                 }}
                 className="inline-flex items-center gap-2 border border-[#060707]/25 text-[#060707] text-sm font-medium px-6 py-3.5 rounded-none hover:border-[#060707] transition-colors whitespace-nowrap shrink-0"
               >
@@ -238,7 +236,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
             <div className="lg:col-span-5 bg-[#063439] text-[#ffffff] p-7 sm:p-11 flex flex-col justify-between gap-7">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#e18767] m-0">
-                  Studio 25 Discount
+                  Standard Rate
                 </p>
                 <div className="flex items-start gap-1.5 mt-4">
                   <span className="font-mono-code text-base text-[#ffffff]/90 pt-2">€</span>
@@ -246,19 +244,8 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
                     499
                   </span>
                 </div>
-                <p className="text-xs uppercase tracking-[0.14em] text-[#ffffff]/90 mt-5 mb-1">
-                  25% Off Everything (STUDIO25)
-                </p>
-                <div className="flex items-baseline gap-3 flex-wrap">
-                  <span className="font-serif-disp font-semibold text-4xl text-[#e18767] tabular-nums">
-                    {money(std.pay)}
-                  </span>
-                  <span className="text-xs text-[#ffffff]/90 tabular-nums">
-                    Save {money(std.disc)} · No cap
-                  </span>
-                </div>
-                <p className="text-xs text-[#ffffff]/90/80 mt-2 mb-0 tabular-nums">
-                  50% advance to begin studio work: {money(std.adv)}
+                <p className="text-xs text-[#ffffff]/90 mt-4 mb-0 tabular-nums">
+                  50% advance to confirm studio booking: {money(Math.round(OFFER.standardPackage * 0.5))}
                 </p>
               </div>
 
@@ -271,8 +258,19 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
                   Get Started <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <p className="text-xs leading-relaxed text-[#ffffff]/90/75 mt-4 mb-0">
-                  Because we are Studio 25, enjoy 25% off all projects with no cap. Agreed project
-                  scope and price confirmed in writing before commencing.
+                  Agreed project scope and price confirmed in writing before commencing. See our
+                  current offer and calculator on{' '}
+                  <a
+                    href="/work-with-us#introductory-offer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/work-with-us#introductory-offer');
+                    }}
+                    className="underline text-[#e18767] hover:text-[#ffffff]"
+                  >
+                    Work With Us
+                  </a>
+                  .
                 </p>
               </div>
             </div>

@@ -54,7 +54,7 @@ const GENRE_OPTIONS = [
 ];
 
 interface FormProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
   prefillCode?: string;
   initialStage?: string;
@@ -168,20 +168,20 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           <a
-            href="#/releases"
+            href="/releases"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('#/releases');
+              onNavigate('/releases');
             }}
             className="inline-flex items-center gap-1.5 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors"
           >
             Explore Our Catalogue <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <a
-            href="#/"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('#/');
+              onNavigate('/');
             }}
             className="inline-flex items-center gap-1.5 border border-[#060707]/25 text-[#060707] text-xs font-medium px-6 py-3 rounded-none hover:border-[#060707] transition-colors"
           >
@@ -542,7 +542,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
 };
 
 interface DemoFormProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
   preselectedLabel?: string;
 }
@@ -619,10 +619,10 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
         </div>
         <div className="flex flex-wrap gap-3 mt-6">
           <a
-            href="#/labels"
+            href="/labels"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('#/labels');
+              onNavigate('/labels');
             }}
             className="inline-flex items-center gap-1.5 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors"
           >
@@ -902,10 +902,10 @@ export const ContactForm: React.FC<FormProps> = ({
         </div>
         <div className="flex flex-wrap gap-3 mt-6">
           <a
-            href="#/"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('#/');
+              onNavigate('/');
             }}
             className="inline-flex items-center gap-1.5 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors"
           >

@@ -5,7 +5,6 @@ import {
   YOUTUBE_VIDEOS,
   YouTubeVideoItem,
   formatYouTubeDate,
-  formatYouTubeViews,
 } from '../data/youtubeData';
 import { previewEngine } from '../lib/audioPreview';
 
@@ -34,11 +33,6 @@ export const YouTubeSection: React.FC = () => {
       YOUTUBE_VIDEOS[0]
     );
   }, [selectedId, filteredVideos]);
-
-  const totalViews = useMemo(
-    () => YOUTUBE_VIDEOS.reduce((sum, v) => sum + (v.views || 0), 0),
-    []
-  );
 
   const handleSelectVideo = (video: YouTubeVideoItem, autoplay: boolean) => {
     setSelectedId(video.id);
@@ -88,9 +82,8 @@ export const YouTubeSection: React.FC = () => {
               >
                 Videos
               </h2>
-              <p className="font-mono-code text-xs uppercase tracking-[0.08em] text-[#6394d0] m-0 tabular-nums">
-                {YOUTUBE_CHANNEL.subscribersText} · {YOUTUBE_VIDEOS.length} UPLOADS ·{' '}
-                {totalViews.toLocaleString()} VIEWS
+              <p className="font-mono-code text-xs uppercase tracking-[0.08em] text-[#6394d0] m-0">
+                OFFICIAL VIDEOS &amp; DJ MIXES · {YOUTUBE_CHANNEL.handle}
               </p>
             </div>
           </div>
@@ -168,10 +161,6 @@ export const YouTubeSection: React.FC = () => {
                 <span className="text-[#e18767]">
                   {formatYouTubeDate(activeVideo.publishedAt).toUpperCase()}
                 </span>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#ffffff]/85">
-                  {formatYouTubeViews(activeVideo.views).toUpperCase()}
-                </span>
               </div>
 
               <h3 className="font-display font-bold text-2xl sm:text-[1.85rem] leading-[1.04] tracking-[-0.02em] text-[#ffffff] mt-3 mb-3">
@@ -221,9 +210,9 @@ export const YouTubeSection: React.FC = () => {
           <div className="inline-flex flex-wrap border-2 border-white/30 bg-[#060707]">
             {(
               [
-                ['all', `All Videos (${YOUTUBE_VIDEOS.length})`, Tv],
-                ['videos', `Videos & Mixes (${fullVideos.length})`, Film],
-                ['shorts', `Shorts (${shortsVideos.length})`, Youtube],
+                ['all', 'All Videos', Tv],
+                ['videos', 'Videos & Mixes', Film],
+                ['shorts', 'Shorts', Youtube],
               ] as [VideoFilter, string, typeof Tv][]
             ).map(([key, label, Icon]) => {
               const active = filter === key;
@@ -244,15 +233,11 @@ export const YouTubeSection: React.FC = () => {
               );
             })}
           </div>
-
-          <p className="font-mono-code text-xs uppercase tracking-[0.08em] text-[#6394d0] m-0 tabular-nums">
-            SHOWING ALL {filteredVideos.length} UPLOADS
-          </p>
         </div>
 
         {/* Color-Accented Video Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {filteredVideos.map((video, idx) => {
+          {filteredVideos.map((video) => {
             const isSelected = activeVideo.id === video.id;
             return (
               <article
@@ -287,11 +272,7 @@ export const YouTubeSection: React.FC = () => {
                 <div className="p-4 flex flex-col justify-between gap-2.5 flex-1">
                   <div>
                     <div className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#6394d0] tabular-nums mb-1.5">
-                      <span>{String(idx + 1).padStart(2, '0')}</span>
-                      <span aria-hidden="true"> · </span>
                       <span>{video.isShort ? 'SHORT' : 'VIDEO'}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span className="text-[#e18767]">{formatYouTubeViews(video.views).toUpperCase()}</span>
                     </div>
 
                     <button

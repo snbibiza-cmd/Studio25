@@ -29,7 +29,7 @@ const DESK_MODES: { id: DeskMode; label: string; subtitle: string }[] = [
 
 const BUDGET_OPTIONS = [
   'Standard Production Package (€499)',
-  'With STUDIO25 Discount (25% Off All Services)',
+  'Custom Production Scope (With Promo Code)',
   'Label Demo Submission (Royalty / Release Agreement)',
   'Club / Beach Club DJ Set (€1,500 – €3,000)',
   'Festival / Hospitality Residency (Custom Proposal)',
@@ -38,10 +38,11 @@ const BUDGET_OPTIONS = [
 const VERIFIED_CHANNELS = [
   { name: 'Beatport · TWNTY5', url: CONFIG.beatportLabel },
   { name: 'Beatport · Funky Gorilla', url: CONFIG.beatportFunkyGorilla },
+  { name: 'Beatport · RE-LEX', url: CONFIG.beatportRelex },
+  { name: 'Beatport · Peppermint', url: CONFIG.beatportPeppermint },
+  { name: 'Beatport · B8 Records', url: CONFIG.beatportB8 },
   { name: 'Spotify · Just Dennis', url: CONFIG.spotifyArtist },
   { name: 'YouTube · @Studio25music', url: CONFIG.youtubeChannel },
-  { name: 'Volumo · Peppermint', url: LABELS.find((l) => l.id === 'peppermint')?.url || '#' },
-  { name: 'Volumo · B8 Records', url: LABELS.find((l) => l.id === 'b8')?.url || '#' },
 ];
 
 export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
@@ -59,7 +60,6 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
   const [error, setError] = useState('');
   const [generatedBrief, setGeneratedBrief] = useState<string | null>(null);
   const [briefCopied, setBriefCopied] = useState(false);
-  const [codeCopied, setCodeCopied] = useState(false);
 
   useEffect(() => {
     if (prefillOfferCode) {
@@ -68,17 +68,6 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
       setBudget(BUDGET_OPTIONS[1]);
     }
   }, [prefillOfferCode]);
-
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(OFFER.code);
-      setCodeCopied(true);
-      onToast(`Promo code ${OFFER.code} copied`);
-      window.setTimeout(() => setCodeCopied(false), 2400);
-    } catch {
-      onToast(`Use code: ${OFFER.code}`);
-    }
-  };
 
   const handleGenerateBrief = (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,7 +108,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
       mode === 'demo'
         ? `Private Link: ${linkOrLocation.trim()}`
         : `Venue / Reference: ${linkOrLocation.trim()}`,
-      offerCode.trim() ? `Promo Code: ${offerCode.trim().toUpperCase()} (25% Studio 25 Discount)` : '',
+      offerCode.trim() ? `Promo Code: ${offerCode.trim().toUpperCase()}` : '',
       `Notes: ${notes.trim()}`,
     ].filter(Boolean);
 
@@ -175,55 +164,10 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
-          {/* Left Column: Direct Channels & Introductory Code */}
+          {/* Left Column: Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-none border border-white/15 bg-[#060707] p-6 sm:p-7 space-y-5 shadow-lg">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e18767] m-0">
-                  Because We Are Studio 25
-                </p>
-                <p className="font-serif-disp font-semibold text-2xl text-[#ffffff] mt-1.5 mb-1">
-                  25% Off Everything
-                </p>
-                <p className="text-xs leading-relaxed text-[#ffffff]/90/85 m-0">
-                  Apply code{' '}
-                  <span className="font-mono-code text-[#e18767] font-semibold">{OFFER.code}</span>{' '}
-                  when submitting your scope — standard package drops from €499 to €374.25.
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleCopyCode}
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-none bg-[#e18767] hover:bg-[#ffffff] text-[#060707] text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    {codeCopied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Code Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Copy {OFFER.code}</span>
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMode('production');
-                      setOfferCode(OFFER.code);
-                      setBudget(BUDGET_OPTIONS[1]);
-                      setGeneratedBrief(null);
-                    }}
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-none border border-white/25 hover:border-[#e18767] text-xs font-medium text-[#ffffff] transition-colors cursor-pointer"
-                  >
-                    <span>Prefill Production Desk</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-white/12">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e18767] m-0 mb-3">
                   Verified Labels &amp; Channels
                 </p>
@@ -248,7 +192,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                 </div>
                 {CONFIG.emails.general && (
                   <div className="mt-4 pt-4 border-t border-white/12 flex items-center justify-between gap-3 flex-wrap">
-                    <span className="text-xs text-[#ffffff]/90/80">Direct Desk · Koh Samui</span>
+                    <span className="text-xs text-[#ffffff]/90/80">Direct Desk</span>
                     <a
                       href={`mailto:${CONFIG.emails.general}`}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e18767] hover:text-[#ffffff] transition-colors"

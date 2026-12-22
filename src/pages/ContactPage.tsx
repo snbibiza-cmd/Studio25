@@ -4,7 +4,7 @@ import { CONFIG } from '../data/studioData';
 import { ContactForm, DemoSubmissionForm } from '../components/Forms';
 
 interface ContactPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
   legalSection?: string | null;
   initialEnquiryType?: string;
@@ -85,14 +85,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   {
                     num: '01',
                     title: 'Music Production',
-                    body: 'Full production, ghost production, vocal editing, mixing and mastering. 25% off all services because we are Studio 25.',
-                    action: () => onNavigate('#/production'),
+                    body: 'Full production, ghost production, vocal editing, mixing and mastering under one roof.',
+                    action: () => onNavigate('/work-with-us'),
                   },
                   {
                     num: '02',
                     title: 'Record Labels & Releases',
-                    body: 'TWNTY5 Records, Funky Gorilla Records, Relex Music, Peppermint Clubbing Records and B8 Records.',
-                    action: () => onNavigate('#/labels'),
+                    body: 'TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records.',
+                    action: () => onNavigate('/music#labels'),
                   },
                   {
                     num: '03',
@@ -107,7 +107,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     num: '04',
                     title: 'Website & Catalogue',
                     body: `${CONFIG.domain} — Explore releases on Spotify, Beatport and YouTube (@Studio25music).`,
-                    action: () => onNavigate('#/releases'),
+                    action: () => onNavigate('/releases'),
                   },
                 ].map((row) => (
                   <button

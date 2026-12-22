@@ -1,5 +1,6 @@
 import { ROSTER_SPOTIFY_TRACKS } from './artistsData';
 import { CATALOG_EXPORT, CatalogExportEntry } from './catalogData';
+import { VERIFIED_CATALOG_MEDIA } from './verifiedCatalogMedia';
 
 export type LabelId = 'twnty5' | 'funky-gorilla' | 'relex' | 'peppermint' | 'b8' | 'spotify';
 
@@ -82,6 +83,10 @@ export interface QuoteBreakdown {
 
 export type RoutePath =
   | '/'
+  | '/music'
+  | '/artists/just-dennis'
+  | '/artists/dead-as-disko'
+  | '/work-with-us'
   | '/about'
   | '/services'
   | '/labels'
@@ -105,6 +110,9 @@ export const CONFIG = {
   },
   beatportLabel: 'https://www.beatport.com/label/twnty5-records/25645',
   beatportFunkyGorilla: 'https://www.beatport.com/label/funky-gorilla-records/21116',
+  beatportRelex: 'https://www.beatport.com/label/relex-music/19240',
+  beatportPeppermint: 'https://www.beatport.com/label/peppermint-clubbing-records/31887',
+  beatportB8: 'https://www.beatport.com/label/b8-records/19223',
   spotifyArtist: 'https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst?si=cxlarFYNS7KsL6oeHokTzQ',
   spotifyTrack: 'https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst?si=cxlarFYNS7KsL6oeHokTzQ',
   youtubeChannel: 'https://www.youtube.com/@Studio25music',
@@ -112,11 +120,11 @@ export const CONFIG = {
 };
 
 export const STUDIO_STORY = {
-  eyebrow: 'Amsterdam · Ibiza · Koh Samui',
-  headline: 'Music made on the island.',
+  eyebrow: 'Amsterdam · Ibiza · Beyond',
+  headline: 'From Amsterdam, through Ibiza, to beyond.',
   subheadline:
-    'Artists, releases and events from Studio 25 — Amsterdam to Ibiza to Koh Samui. Press play on any cover.',
-  body: 'Over 25 years of music, from Amsterdam to Ibiza and now Koh Samui. Studio 25 is where that experience goes into new artists and new records.',
+    'Artists, releases and events from Studio 25 — from Amsterdam, through Ibiza, to beyond.',
+  body: 'Studio 25 draws on more than 25 years of music production, DJ culture and label work. The independent label family has been running since 2009 — from Amsterdam, through Ibiza, to beyond.',
 };
 
 export const COMPANY_DIVISIONS: CompanyDivision[] = [
@@ -198,7 +206,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Track development and revisions',
     ],
     ctaLabel: 'Start Your Project',
-    ctaHref: '#/production',
+    ctaHref: '/production',
   },
   {
     id: 'labels',
@@ -216,7 +224,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Digital promotion',
     ],
     ctaLabel: 'Explore Our Labels',
-    ctaHref: '#/labels',
+    ctaHref: '/labels',
   },
   {
     id: 'artist-services',
@@ -234,7 +242,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'ISRC and EAN registration',
     ],
     ctaLabel: 'Work With Us',
-    ctaHref: '#/contact?type=Artist%20services',
+    ctaHref: '/contact?type=Artist%20services',
   },
   {
     id: 'entertainment',
@@ -251,7 +259,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Hospitality & venue concepts',
     ],
     ctaLabel: 'Discover Entertainment',
-    ctaHref: '#/services#entertainment',
+    ctaHref: '/services#entertainment',
   },
 ];
 
@@ -279,7 +287,7 @@ export const PRODUCTION_PROCESS: [string, string, string][] = [
 ];
 
 export const WHY_STUDIO_25: string[] = [
-  'Over 25 years of music, from Amsterdam to Ibiza and now Koh Samui.',
+  'From Amsterdam, through Ibiza, to beyond.',
   'Complete Royal Class / Studio 25 catalog across 5 independent imprints.',
   'Independent record label portfolio.',
   'Professional music production services.',
@@ -539,14 +547,28 @@ function defaultBpmForGenre(genre: string, idx: number): number {
   return 124 + (idx % 5);
 }
 
+function labelBeatportUrl(id: Exclude<LabelId, 'spotify'>): string {
+  if (id === 'twnty5') return CONFIG.beatportLabel;
+  if (id === 'funky-gorilla') return CONFIG.beatportFunkyGorilla;
+  if (id === 'relex') return CONFIG.beatportRelex;
+  if (id === 'peppermint') return CONFIG.beatportPeppermint;
+  return CONFIG.beatportB8;
+}
+
 function mapCatalogEntry(entry: CatalogExportEntry, idx: number): ReleaseItem {
   const lId = labelIdFromName(entry.label);
   const ov = CATALOG_ENRICHMENTS[entry.cat] || {};
+  const verified = VERIFIED_CATALOG_MEDIA[entry.cat] || {};
   const baseId = `${lId}-${entry.cat.toLowerCase()}`;
-  const spotify = (ov.spotify !== undefined ? ov.spotify : entry.L.spotify) || null;
-  const apple = (ov.apple !== undefined ? ov.apple : entry.L.apple) || null;
-  const beatport = (ov.beatport !== undefined ? ov.beatport : entry.L.beatport) || null;
+  const spotify = (ov.spotify !== undefined ? ov.spotify : verified.spotify || entry.L.spotify) || null;
+  const apple = (ov.apple !== undefined ? ov.apple : verified.apple || entry.L.apple) || null;
+  const beatport =
+    (ov.beatport !== undefined ? ov.beatport : entry.L.beatport) || labelBeatportUrl(lId);
   const amazon = (ov.amazon !== undefined ? ov.amazon : entry.L.amazon) || null;
+  const keepLocalArt = entry.cat === 'TWNTY010' || entry.cat === 'TWNTY011';
+  const artwork = keepLocalArt
+    ? entry.art || studioArtworkPath(folderFromLabelId(lId), entry.title)
+    : verified.artwork || entry.art || studioArtworkPath(folderFromLabelId(lId), entry.title);
 
   return {
     id: ov.id || baseId,
@@ -564,13 +586,13 @@ function mapCatalogEntry(entry: CatalogExportEntry, idx: number): ReleaseItem {
     price: ov.price || '',
     topRank: ov.topRank,
     preorder: ov.preorder,
-    artwork: entry.art || studioArtworkPath(folderFromLabelId(lId), entry.title),
-    fallbackArtwork: studioArtworkPath(folderFromLabelId(lId), entry.title),
+    artwork,
+    fallbackArtwork: entry.art || studioArtworkPath(folderFromLabelId(lId), entry.title),
     colors: entry.c,
-    audioUrl: ov.audioUrl || null,
+    audioUrl: ov.audioUrl || verified.audioUrl || null,
     beatport,
-    storeUrl: ov.storeUrl || null,
-    storeName: ov.storeName,
+    storeUrl: ov.storeUrl || beatport,
+    storeName: ov.storeName || 'Beatport',
     spotify,
     apple,
     amazon,
@@ -959,7 +981,8 @@ export const LABELS: LabelItem[] = [
     id: 'relex',
     name: 'RE-LEX Records',
     mark: 'relex',
-    url: null,
+    url: 'https://www.beatport.com/label/relex-music/19240',
+    beatportId: '19240',
     focus: 'Deep House · Tech House · Progressive · Techno',
     sound: 'Underground house, tech groove and deeper club textures.',
   },
@@ -967,7 +990,8 @@ export const LABELS: LabelItem[] = [
     id: 'peppermint',
     name: 'Peppermint Clubbing Records',
     mark: 'peppermint',
-    url: 'https://volumo.com/album/5052653595018-love-me-right',
+    url: 'https://www.beatport.com/label/peppermint-clubbing-records/31887',
+    beatportId: '31887',
     focus: 'Tech House · Funky / Club House · Progressive House',
     sound: 'Club-focused electronic music and contemporary dancefloor sounds.',
   },
@@ -975,7 +999,8 @@ export const LABELS: LabelItem[] = [
     id: 'b8',
     name: 'B8 Records',
     mark: 'b8',
-    url: 'https://volumo.com/label/920109-b8-records',
+    url: 'https://www.beatport.com/label/b8-records/19223',
+    beatportId: '19223',
     focus: 'Electro · Progressive House · Tech House · Vocal House',
     sound: 'An independent platform for high-energy house and electronic releases.',
   },
@@ -1041,12 +1066,12 @@ export const PRODUCTION_FAQ: [string, string][] = [
 
 export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   '/': {
-    title: 'Studio 25 — Music from Koh Samui | Independent Music Company',
-    desc: 'Over 25 years of music, from Amsterdam to Ibiza and now Koh Samui. Artists, releases and events from the Studio 25 independent label family.',
+    title: 'Studio 25 — Independent Music & Creative Entertainment Company',
+    desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
   },
   '/about': {
-    title: 'About Studio 25 — Amsterdam to Ibiza to Koh Samui',
-    desc: 'Over 25 years of music, from Amsterdam to Ibiza and now Koh Samui. Studio 25 develops artists and releases across five independent imprints.',
+    title: 'About Studio 25 — Amsterdam · Ibiza · Beyond',
+    desc: 'From Amsterdam, through Ibiza, to beyond. Studio 25 develops artists and releases across five independent imprints.',
   },
   '/services': {
     title: 'Our Services — Studio 25',
@@ -1058,11 +1083,11 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   },
   '/releases': {
     title: 'All Releases — Studio 25',
-    desc: 'Search and listen to the complete 86+ release catalogue across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing and B8 Records.',
+    desc: 'Search and listen to the complete release catalogue across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing and B8 Records.',
   },
   '/production': {
     title: 'Music Production — Studio 25',
-    desc: 'Your Music. Our Expertise. Full production, ghost production, vocal editing, mixing and mastering — 25% off everything because we are Studio 25.',
+    desc: 'Your Music. Our Expertise. Full production, ghost production, vocal editing, mixing and mastering.',
   },
   '/contact': {
     title: 'Work With Us — Studio 25',
@@ -1071,6 +1096,22 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   '/demos': {
     title: 'Send Us Your Demo — Studio 25',
     desc: 'Share your track with the Studio 25 A&R and production team for release or production collaboration.',
+  },
+  '/music': {
+    title: 'Music — Studio 25 | Complete Release Catalogue',
+    desc: 'Listen to every release across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing, B8 Records, and the Studio 25 Spotify roster.',
+  },
+  '/artists/just-dennis': {
+    title: 'Just Dennis — Studio 25 Artist Profile',
+    desc: 'Listen to Just Dennis releases and Spotify tracks on TWNTY5 Records and Funky Gorilla Records.',
+  },
+  '/artists/dead-as-disko': {
+    title: 'Dead As Disko — Studio 25 Artist Profile',
+    desc: 'Listen to Dead As Disko disco and funky club house reworks streaming on Spotify.',
+  },
+  '/work-with-us': {
+    title: 'Work With Us — Studio 25',
+    desc: 'Production, mixing, mastering, demos, and bookings with 25% off everything using code STUDIO25.',
   },
   '/shop': {
     title: 'Catalogue & Releases — Studio 25',

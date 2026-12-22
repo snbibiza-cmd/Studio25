@@ -141,7 +141,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onToast })
                       type="text"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      placeholder="Koh Samui / Amsterdam"
+                      placeholder="City / Country"
                       className="w-full min-h-[46px] px-3.5 py-2.5 bg-[#ffffff] border-2 border-[#060707] text-sm text-[#060707] placeholder:text-[#063439]/60 focus:outline-none focus:bg-[#063439] focus:text-[#ffffff] focus:placeholder:text-white/60"
                     />
                   </div>

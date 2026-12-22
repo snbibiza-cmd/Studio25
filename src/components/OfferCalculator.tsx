@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { OFFER, money, quote } from '../data/studioData';
 
 interface OfferCalculatorProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
   onCopyOffer?: (code: string) => void;
 }
@@ -99,21 +99,21 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
 
         <div className="flex flex-wrap gap-3 mt-7">
           <a
-            href="#/production"
+            href="/production"
             onClick={(e) => {
               e.preventDefault();
               onCopyOffer?.(OFFER.code);
-              onNavigate('#/production');
+              onNavigate('/production');
             }}
             className="inline-flex items-center gap-2 bg-[#060707] text-[#ffffff] font-mono-code text-xs font-semibold uppercase px-7 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap shrink-0"
           >
             Get Started <ArrowUpRight className="w-4 h-4" />
           </a>
           <a
-            href="#/contact"
+            href="/contact"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('#/contact');
+              onNavigate('/contact');
             }}
             className="inline-flex items-center gap-2 border-2 border-[#060707] bg-[#ffffff] text-[#060707] font-mono-code text-xs font-semibold uppercase px-7 py-3.5 rounded-none hover:bg-[#060707] hover:text-[#ffffff] transition-colors whitespace-nowrap shrink-0"
           >

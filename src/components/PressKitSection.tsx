@@ -8,11 +8,11 @@ interface PressKitSectionProps {
   onToast: (msg: string) => void;
 }
 
-const SHORT_BIO = `With over 25 years of music spanning Amsterdam, Ibiza, and now Koh Samui, Studio 25 is an independent music company connecting artists, producers, labels, and venues worldwide. Operating five imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—Studio 25 bridges House, Deep House, Tech House, and Dance-Pop.`;
+const SHORT_BIO = `With over 25 years of music spanning Amsterdam, Ibiza and beyond, Studio 25 is an independent music company connecting artists, producers, labels, and venues worldwide. Operating five imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—Studio 25 bridges House, Deep House, Tech House, and Dance-Pop.`;
 
-const FULL_BIO = `Over 25 years of music, from Amsterdam to Ibiza and now Koh Samui, Studio 25 channels decades of studio and dancefloor experience into new artists and new records. Operating across Artists, Business, Media, and Events, Studio 25 provides producers with a cohesive pathway from initial concept to worldwide release.
+const FULL_BIO = `Over 25 years of music, from Amsterdam, through Ibiza, to beyond, Studio 25 channels decades of studio and dancefloor experience into new artists and new records. Operating across Artists, Business, Media, and Events, Studio 25 provides producers with a cohesive pathway from initial concept to worldwide release.
 
-Across its five independent imprints—TWNTY5 Records (Beatport #25645), Funky Gorilla Records (Beatport #21116), RE-LEX Records, Peppermint Clubbing Records, and B8 Records—the company carries over 85 catalog releases spanning House, Progressive House, Tech House, Afro House, Nu Disco, and Trance.
+Across its five independent imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—the company releases House, Progressive House, Tech House, Afro House, Nu Disco, and Trance.
 
 With roster artists including Just Dennis, Oliver Drift, Brendan Kinsella, Dan Z, Axel Doorman, Pete Rose, ST☰VE LOWE, and Chris Peter's, Studio 25 combines precision studio engineering, visual direction, and global release administration.`;
 

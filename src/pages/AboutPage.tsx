@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { WHY_STUDIO_25 } from '../data/studioData';
 
 interface AboutPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
 }
 
 const TIMELINE = [
@@ -24,7 +24,7 @@ const TIMELINE = [
   },
   {
     year: '2026',
-    title: '145 Releases & Counting',
+    title: 'Five Independent Imprints',
     desc: 'Production, artist services, record labels and entertainment under one roof.',
   },
   {
@@ -66,19 +66,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </p>
             </div>
             <p className="font-serif-disp font-semibold text-2xl text-[#060707] mt-6 mb-0">
-              145 Releases and Counting.
+              Amsterdam · Ibiza · Beyond.
             </p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#063439]/12 border border-[#060707]/12 rounded-none overflow-hidden mt-12">
             {[
-              { value: '145', label: 'Releases and counting' },
-              { value: '2009', label: 'Established' },
-              { value: '5', label: 'Independent record labels' },
-              { value: '15+', label: 'Years industry experience' },
+              { value: '2009', label: 'Independent since' },
+              { value: 'Five', label: 'Independent record labels' },
+              { value: 'Global', label: 'Digital distribution' },
+              { value: 'One Roof', label: 'Production, labels & events' },
             ].map((s) => (
               <div key={s.label} className="bg-[#FFFFFF] p-6 sm:p-7">
-                <span className="block font-serif-disp font-semibold text-4xl sm:text-5xl text-[#060707] tabular-nums leading-none">
+                <span className="block font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] leading-none">
                   {s.value}
                 </span>
                 <span className="block text-xs text-[#063439] mt-2.5">{s.label}</span>
@@ -156,20 +156,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href="#/production"
+              href="/production"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('#/production');
+                onNavigate('/production');
               }}
               className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-6 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap"
             >
               Start Your Project <ArrowUpRight className="w-4 h-4" />
             </a>
             <a
-              href="#/contact"
+              href="/contact"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('#/contact');
+                onNavigate('/contact');
               }}
               className="inline-flex items-center gap-2 border border-[#060707]/25 text-[#060707] text-sm font-medium px-6 py-3.5 rounded-none hover:border-[#060707] transition-colors whitespace-nowrap"
             >

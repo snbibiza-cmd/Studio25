@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { CONFIG, PAGES, RELEASES, RoutePath } from './data/studioData';
 import { PreviewState, previewEngine } from './lib/audioPreview';
 import { Layout } from './components/Layout';
@@ -11,32 +12,29 @@ import { DemosPage } from './pages/DemosPage';
 import { ShopPage } from './pages/ShopPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { MusicPage } from './pages/MusicPage';
+import { JustDennisPage } from './pages/artists/JustDennisPage';
+import { DeadAsDiskoPage } from './pages/artists/DeadAsDiskoPage';
+import { WorkWithUsPage } from './pages/WorkWithUsPage';
 
-interface ParsedRoute {
-  path: RoutePath;
-  query: Record<string, string>;
+function normalizeTarget(to: string): string {
+  if (!to) return '/';
+  const stripped = to.startsWith('#/') ? to.slice(1) : to;
+  return stripped.startsWith('/') ? stripped : `/${stripped}`;
 }
 
-function parseHash(): ParsedRoute {
-  const raw = (window.location.hash || '#/').replace(/^#/, '');
-  if (!raw || raw === '/') return { path: '/', query: {} };
-  const [pathPart, queryPart] = raw.split('?');
-  const query: Record<string, string> = {};
-  if (queryPart) {
-    queryPart.split('&').forEach((kv) => {
-      const [k, v] = kv.split('=');
-      if (k) query[decodeURIComponent(k)] = decodeURIComponent(v || '');
-    });
-  }
-  const normalized = (pathPart.replace(/\/$/, '') || '/') as RoutePath;
-  return {
-    path: PAGES[normalized] ? normalized : '/',
-    query,
-  };
+function resolveRoutePath(pathname: string): RoutePath {
+  const normalized = (pathname.replace(/\/+$/, '') || '/') as RoutePath;
+  return PAGES[normalized] ? normalized : '/';
 }
 
 export default function App() {
-  const [route, setRoute] = useState<ParsedRoute>(() => parseHash());
+  const location = useLocation();
+  const routerNavigate = useNavigate();
+
+  const currentPath = useMemo(() => resolveRoutePath(location.pathname), [location.pathname]);
+  const query = useMemo(() => new URLSearchParams(location.search), [location.search]);
+
   const [preview, setPreview] = useState<PreviewState>(() => previewEngine.getState());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedOfferCode, setCopiedOfferCode] = useState<string>('');
@@ -52,27 +50,41 @@ export default function App() {
     }, 3200);
   }, []);
 
+  // Backward compatibility: redirect legacy hash-based links (e.g. /#/about) to clean URLs (/about)
   useEffect(() => {
-    if (!window.location.hash) {
-      window.history.replaceState(null, '', '#/');
-    }
-    const onHashChange = () => {
-      const next = parseHash();
-      setRoute(next);
-      if (next.query.section) {
-        window.requestAnimationFrame(() => {
-          const el = document.getElementById(next.query.section);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      } else if (!next.query.legal) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+    const convertLegacyHash = () => {
+      const rawHash = window.location.hash;
+      if (rawHash && rawHash.startsWith('#/')) {
+        const cleanTarget = normalizeTarget(rawHash);
+        routerNavigate(cleanTarget, { replace: true });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    convertLegacyHash();
+    window.addEventListener('hashchange', convertLegacyHash);
+    return () => window.removeEventListener('hashchange', convertLegacyHash);
+  }, [routerNavigate]);
+
+  // Handle section scrolling (?section=, #section) and scroll-to-top on route change
+  useEffect(() => {
+    const sectionParam = query.get('section');
+    const hashId =
+      location.hash && !location.hash.startsWith('#/') ? location.hash.slice(1) : null;
+    const targetId = sectionParam || hashId;
+
+    if (targetId) {
+      const timer = window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return () => window.cancelAnimationFrame(timer);
+    }
+
+    if (!query.get('legal')) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [location.pathname, location.search, location.hash, query]);
 
   useEffect(() => {
     const unsubscribe = previewEngine.subscribe(setPreview);
@@ -83,7 +95,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const meta = PAGES[route.path] || PAGES['/'];
+    const meta = PAGES[currentPath] || PAGES['/'];
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', meta.desc);
@@ -91,7 +103,15 @@ export default function App() {
     if (ogTitle) ogTitle.setAttribute('content', meta.title);
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', meta.desc);
-  }, [route.path]);
+    const canonicalHref = `${window.location.origin}${currentPath === '/' ? '/' : currentPath}`;
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalHref);
+  }, [currentPath]);
 
   useEffect(() => {
     const scriptId = 'studio25-jsonld';
@@ -123,13 +143,18 @@ export default function App() {
     document.head.appendChild(ld);
   }, []);
 
-  const navigate = useCallback((hash: string) => {
-    if (window.location.hash === hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    window.location.hash = hash;
-  }, []);
+  const navigate = useCallback(
+    (to: string) => {
+      const target = normalizeTarget(to);
+      const currentFull = `${location.pathname}${location.search}${location.hash}`;
+      if (currentFull === target) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      routerNavigate(target);
+    },
+    [location.pathname, location.search, location.hash, routerNavigate]
+  );
 
   const handleTogglePlay = useCallback(
     (id: string) => {
@@ -166,81 +191,9 @@ export default function App() {
     previewEngine.seek(ratio);
   }, []);
 
-  const renderPage = () => {
-    switch (route.path) {
-      case '/services':
-        return <ServicesPage onNavigate={navigate} />;
-      case '/production':
-        return (
-          <ProductionPage
-            onNavigate={navigate}
-            onToast={showToast}
-            prefillCode={copiedOfferCode}
-            initialStage={route.query.stage || ''}
-          />
-        );
-      case '/releases':
-        return (
-          <ReleasesPage
-            onNavigate={navigate}
-            preview={preview}
-            onTogglePlay={handleTogglePlay}
-            initialArtist={route.query.artist || ''}
-          />
-        );
-      case '/labels':
-        return (
-          <LabelsPage
-            onNavigate={navigate}
-            preview={preview}
-            onTogglePlay={handleTogglePlay}
-          />
-        );
-      case '/demos':
-        return (
-          <DemosPage
-            onNavigate={navigate}
-            onToast={showToast}
-            preselectedLabel={route.query.label}
-          />
-        );
-      case '/shop':
-        return (
-          <ShopPage
-            onNavigate={navigate}
-            preview={preview}
-            onTogglePlay={handleTogglePlay}
-            onToast={showToast}
-          />
-        );
-      case '/about':
-        return <AboutPage onNavigate={navigate} />;
-      case '/contact':
-        return (
-          <ContactPage
-            onNavigate={navigate}
-            onToast={showToast}
-            legalSection={route.query.legal || null}
-            initialEnquiryType={route.query.type || ''}
-          />
-        );
-      default:
-        return (
-          <HomePage
-            onNavigate={navigate}
-            preview={preview}
-            onTogglePlay={handleTogglePlay}
-            onToast={showToast}
-            onCopyOffer={setCopiedOfferCode}
-            copiedOfferCode={copiedOfferCode}
-          />
-        );
-    }
-  };
-
   return (
     <Layout
-      currentPath={route.path}
+      currentPath={currentPath}
       onNavigate={navigate}
       preview={preview}
       onToggleDock={handleToggleDock}
@@ -251,7 +204,127 @@ export default function App() {
       toastMessage={toastMessage}
       onToast={showToast}
     >
-      {renderPage()}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+            />
+          }
+        />
+        <Route
+          path="/music"
+          element={
+            <MusicPage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+            />
+          }
+        />
+        <Route
+          path="/artists/just-dennis"
+          element={
+            <JustDennisPage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+            />
+          }
+        />
+        <Route
+          path="/artists/dead-as-disko"
+          element={
+            <DeadAsDiskoPage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+            />
+          }
+        />
+        <Route
+          path="/work-with-us"
+          element={
+            <WorkWithUsPage
+              onNavigate={navigate}
+              onToast={showToast}
+              onCopyOffer={setCopiedOfferCode}
+              copiedOfferCode={copiedOfferCode}
+              legalSection={query.get('legal') || null}
+            />
+          }
+        />
+        <Route path="/services" element={<ServicesPage onNavigate={navigate} />} />
+        <Route
+          path="/production"
+          element={
+            <ProductionPage
+              onNavigate={navigate}
+              onToast={showToast}
+              prefillCode={copiedOfferCode}
+              initialStage={query.get('stage') || ''}
+            />
+          }
+        />
+        <Route
+          path="/releases"
+          element={
+            <ReleasesPage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+              initialArtist={query.get('artist') || ''}
+            />
+          }
+        />
+        <Route
+          path="/labels"
+          element={
+            <LabelsPage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+            />
+          }
+        />
+        <Route
+          path="/demos"
+          element={
+            <DemosPage
+              onNavigate={navigate}
+              onToast={showToast}
+              preselectedLabel={query.get('label') || undefined}
+            />
+          }
+        />
+        <Route
+          path="/shop"
+          element={
+            <ShopPage
+              onNavigate={navigate}
+              preview={preview}
+              onTogglePlay={handleTogglePlay}
+              onToast={showToast}
+            />
+          }
+        />
+        <Route path="/about" element={<AboutPage onNavigate={navigate} />} />
+        <Route
+          path="/contact"
+          element={
+            <ContactPage
+              onNavigate={navigate}
+              onToast={showToast}
+              legalSection={query.get('legal') || null}
+              initialEnquiryType={query.get('type') || ''}
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </Layout>
   );
 }

@@ -108,6 +108,7 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
         src={resolvedArtwork}
         alt={`Cover artwork for ${title}${artist ? ` by ${artist}` : ''}`}
         loading="lazy"
+        referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
         className={`${className} object-cover block`}
       />

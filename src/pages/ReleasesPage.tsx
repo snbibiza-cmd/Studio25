@@ -22,7 +22,7 @@ import { ReleaseCoverSVG } from '../components/Artwork';
 import { ReleaseCard } from '../components/ReleaseCard';
 
 interface ReleasesPageProps {
-  onNavigate: (hash: string) => void;
+  onNavigate: (to: string) => void;
   preview: PreviewState;
   onTogglePlay: (id: string) => void;
   initialArtist?: string;
@@ -88,11 +88,9 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
   const labelSections = useMemo<LabelSectionMeta[]>(() => {
     const fgUrl =
       LABELS.find((l) => l.id === 'funky-gorilla')?.url || CONFIG.beatportFunkyGorilla;
-    const pepUrl =
-      LABELS.find((l) => l.id === 'peppermint')?.url ||
-      'https://volumo.com/album/5052653595018-love-me-right';
-    const b8Url =
-      LABELS.find((l) => l.id === 'b8')?.url || 'https://volumo.com/label/920109-b8-records';
+    const relexUrl = LABELS.find((l) => l.id === 'relex')?.url || CONFIG.beatportRelex;
+    const pepUrl = LABELS.find((l) => l.id === 'peppermint')?.url || CONFIG.beatportPeppermint;
+    const b8Url = LABELS.find((l) => l.id === 'b8')?.url || CONFIG.beatportB8;
 
     return [
       {
@@ -110,19 +108,19 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
       {
         id: 'relex',
         heading: 'RE-LEX Records',
-        catalogueLabel: 'RE-LEX Archive',
-        catalogueUrl: null,
+        catalogueLabel: 'View Full Catalogue (Beatport #19240)',
+        catalogueUrl: relexUrl,
       },
       {
         id: 'peppermint',
         heading: 'Peppermint Clubbing Records',
-        catalogueLabel: 'Explore Releases (Volumo)',
+        catalogueLabel: 'View Full Catalogue (Beatport #31887)',
         catalogueUrl: pepUrl,
       },
       {
         id: 'b8',
         heading: 'B8 Records',
-        catalogueLabel: 'Explore Releases (Volumo)',
+        catalogueLabel: 'View Full Catalogue (Beatport #19223)',
         catalogueUrl: b8Url,
       },
       {
@@ -290,10 +288,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
             <div className="max-w-[50ch]">
               <p className="text-base leading-relaxed text-[#060707]/80 m-0">
                 Discover music from the Studio 25 independent label family across TWNTY5 Records,
-                Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records.{' '}
-                <strong className="font-medium text-[#060707]">
-                  {ALL_RELEASES.length} Releases &amp; Tracks.
-                </strong>
+                Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records.
               </p>
             </div>
           </div>
@@ -306,13 +301,13 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
           >
             {(
               [
-                ['all', `All Labels (${ALL_RELEASES.length})`],
-                ['twnty5', `TWNTY5 (${RELEASES.length})`],
-                ['funky-gorilla', `Funky Gorilla (${FUNKY_GORILLA_RELEASES.length})`],
-                ['relex', `RE-LEX (${RELEX_RELEASES.length})`],
-                ['peppermint', `Peppermint (${PEPPERMINT_RELEASES.length})`],
-                ['b8', `B8 Records (${B8_RELEASES.length})`],
-                ['spotify', `Just Dennis · Spotify (${JUST_DENNIS_SPOTIFY_TRACKS.length})`],
+                ['all', 'All Labels'],
+                ['twnty5', 'TWNTY5'],
+                ['funky-gorilla', 'Funky Gorilla'],
+                ['relex', 'RE-LEX'],
+                ['peppermint', 'Peppermint'],
+                ['b8', 'B8 Records'],
+                ['spotify', 'Just Dennis · Spotify'],
               ] as [LabelFilter, string][]
             ).map(([key, label]) => (
               <button
@@ -525,9 +520,6 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 <div key={section.id} data-label={section.id}>
                   <div className="flex items-end justify-between gap-4 flex-wrap pb-4 mb-6 border-b border-[#e18767]">
                     <div>
-                      <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#1c7e81] m-0">
-                        {items.length} {items.length === 1 ? 'Release' : 'Releases'}
-                      </p>
                       <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl tracking-[0.02em] text-[#060707] mt-1 mb-0">
                         {section.heading}
                       </h2>
@@ -612,10 +604,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               </h2>
             </div>
             <a
-              href="#/labels"
+              href="/labels"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('#/labels');
+                onNavigate('/labels');
               }}
               className="text-sm font-medium text-[#060707] hover:text-[#1c7e81] inline-flex items-center gap-1"
             >

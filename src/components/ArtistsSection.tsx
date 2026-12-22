@@ -12,9 +12,17 @@ import { ReleaseCoverSVG } from './Artwork';
 interface ArtistsSectionProps {
   preview: PreviewState;
   onTogglePlay: (id: string) => void;
+  onNavigate?: (to: string) => void;
 }
 
-type ArtistSectionTab = 'our-artists' | 'artists-releases' | 'new-artists';
+const ARTIST_PROFILE_ROUTES: Record<string, string> = {
+  'just-dennis': '/artists/just-dennis',
+  'dead-as-disko': '/artists/dead-as-disko',
+};
+
+type ArtistSectionTab = 'main-artists' | 'full-roster' | 'artists-releases';
+
+const MAIN_ARTIST_IDS = new Set(['just-dennis', 'dead-as-disko']);
 
 const ARTIST_TILES = [
   {
@@ -96,8 +104,9 @@ const ArtistPortrait: React.FC<{
 export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
   preview,
   onTogglePlay,
+  onNavigate,
 }) => {
-  const [activeTab, setActiveTab] = useState<ArtistSectionTab>('our-artists');
+  const [activeTab, setActiveTab] = useState<ArtistSectionTab>('main-artists');
   const [selectedArtistId, setSelectedArtistId] = useState<string>('all');
 
   const artistReleaseMap = useMemo(() => {
@@ -136,8 +145,13 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
     return artistReleaseMap.get(selectedArtistId) || [];
   }, [selectedArtistId, allRosterReleases, artistReleaseMap]);
 
-  const newArtists = useMemo(
-    () => STUDIO_ARTISTS.filter((artist) => artist.isNew),
+  const mainArtists = useMemo(
+    () => STUDIO_ARTISTS.filter((artist) => MAIN_ARTIST_IDS.has(artist.id)),
+    []
+  );
+
+  const rosterArtists = useMemo(
+    () => STUDIO_ARTISTS.filter((artist) => !MAIN_ARTIST_IDS.has(artist.id)),
     []
   );
 
@@ -156,7 +170,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b-2 border-[#060707] mb-10">
           <div>
             <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
-              OUR ARTISTS · ARTISTS RELEASES · NEW ARTISTS
+              MAIN ARTISTS · FULL ROSTER · RELEASES
             </p>
             <h2
               id="artists-heading"
@@ -177,9 +191,9 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
           >
             {(
               [
-                ['our-artists', `Our Artists (${STUDIO_ARTISTS.length})`, Users],
-                ['artists-releases', `Artists Releases (${allRosterReleases.length})`, Disc3],
-                ['new-artists', `New Artists (${newArtists.length})`, Sparkles],
+                ['main-artists', 'Main Artists', Sparkles],
+                ['full-roster', 'Full Roster', Users],
+                ['artists-releases', 'Artists Releases', Disc3],
               ] as [ArtistSectionTab, string, typeof Users][]
             ).map(([key, label, Icon]) => {
               const active = activeTab === key;
@@ -204,14 +218,19 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
           </div>
         </div>
 
-        {/* TAB 1: OUR ARTISTS — Color-blocked portrait tiles */}
-        {activeTab === 'our-artists' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {STUDIO_ARTISTS.map((artist, idx) => {
+        {/* TAB 1: MAIN ARTISTS & TAB 2: FULL ROSTER — Color-blocked portrait tiles */}
+        {(activeTab === 'main-artists' || activeTab === 'full-roster') && (
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${activeTab === 'main-artists' ? 'lg:grid-cols-2' : 'lg:grid-cols-3'} gap-5`}>
+            {(activeTab === 'main-artists' ? mainArtists : rosterArtists).map((artist, idx) => {
               const t = ARTIST_TILES[idx % ARTIST_TILES.length];
-              const releases = artistReleaseMap.get(artist.id) || [];
               const isCurrent = preview.currentId === artist.featuredReleaseId;
               const isPlaying = isCurrent && preview.playing;
+              const roleBadge =
+                artist.id === 'just-dennis'
+                  ? 'FOUNDER · MAIN ARTIST'
+                  : artist.id === 'dead-as-disko'
+                    ? 'MAIN ARTIST'
+                    : 'ROSTER ARTIST';
 
               return (
                 <article
@@ -241,13 +260,25 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                     </div>
 
                     <div className="p-4 sm:p-5">
-                      <span className={`block font-mono-code text-[10.5px] uppercase tracking-[0.12em] tabular-nums mb-1 ${t.meta}`}>
-                        {artist.isNew ? 'NEW ARTIST' : 'FOUNDER'} · {releases.length}{' '}
-                        {releases.length === 1 ? 'RELEASE' : 'RELEASES'}
+                      <span className={`block font-mono-code text-[10.5px] uppercase tracking-[0.12em] mb-1 ${t.meta}`}>
+                        {roleBadge}
                       </span>
 
                       <h3 className={`font-display font-bold text-[1.45rem] leading-[1.02] tracking-[-0.02em] m-0 mb-1.5 ${t.text}`}>
-                        {artist.name}
+                        {ARTIST_PROFILE_ROUTES[artist.id] && onNavigate ? (
+                          <a
+                            href={ARTIST_PROFILE_ROUTES[artist.id]}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(ARTIST_PROFILE_ROUTES[artist.id]);
+                            }}
+                            className="hover:underline underline-offset-4"
+                          >
+                            {artist.name}
+                          </a>
+                        ) : (
+                          artist.name
+                        )}
                       </h3>
 
                       <p className={`font-mono-code text-[11px] m-0 mb-2 truncate ${t.body}`}>
@@ -266,7 +297,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                       onClick={() => openArtistReleases(artist.id)}
                       className={`font-semibold underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${t.link}`}
                     >
-                      Releases ({releases.length})
+                      Releases
                     </button>
 
                     <div className="flex items-center gap-3 shrink-0">
@@ -312,10 +343,9 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                       : 'text-[#060707] hover:bg-[#e18767]'
                   }`}
                 >
-                  All Artists ({allRosterReleases.length})
+                  All Artists
                 </button>
                 {STUDIO_ARTISTS.map((artist) => {
-                  const count = (artistReleaseMap.get(artist.id) || []).length;
                   const active = selectedArtistId === artist.id;
                   return (
                     <button
@@ -328,7 +358,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                           : 'text-[#060707] hover:bg-[#e18767]'
                       }`}
                     >
-                      {artist.name} ({count})
+                      {artist.name}
                     </button>
                   );
                 })}
@@ -448,153 +478,6 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                 );
               })}
             </div>
-          </div>
-        )}
-
-        {/* TAB 3: NEW ARTISTS */}
-        {activeTab === 'new-artists' && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {newArtists.map((artist, idx) => {
-              const t = ARTIST_TILES[idx % ARTIST_TILES.length];
-              const releases = (artistReleaseMap.get(artist.id) || []).slice(0, 4);
-              return (
-                <article
-                  key={artist.id}
-                  className={`${t.bg} ${t.text} p-6 flex flex-col justify-between gap-5`}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-4 flex-wrap">
-                      <div className="flex items-center gap-4 min-w-0">
-                        <div className="w-20 h-20 overflow-hidden border-2 border-[#060707] bg-[#060707] shrink-0">
-                          <ArtistPortrait artist={artist} />
-                        </div>
-                        <div className="min-w-0">
-                          <p className={`font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] m-0 ${t.meta}`}>
-                            NEW ARTIST · {artist.role}
-                          </p>
-                          <h3 className={`font-display font-bold text-2xl mt-1 mb-0.5 truncate ${t.text}`}>
-                            {artist.name}
-                          </h3>
-                          <p className={`font-mono-code text-[11px] m-0 truncate ${t.body}`}>
-                            {artist.genres}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <a
-                          href={artist.spotifyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 font-mono-code text-[11px] font-semibold uppercase transition-colors whitespace-nowrap shrink-0 ${t.btn}`}
-                        >
-                          <span>Spotify</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                        {artist.beatportUrl && (
-                          <a
-                            href={artist.beatportUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase transition-colors whitespace-nowrap shrink-0"
-                          >
-                            <span>Beatport</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className={`text-sm leading-relaxed mt-4 mb-0 ${t.body}`}>
-                      {artist.bio}
-                    </p>
-                  </div>
-
-                  <div className="border-t border-current/20 pt-4 space-y-2">
-                    <div className={`flex items-center justify-between font-mono-code text-[11px] uppercase tracking-[0.12em] mb-2 ${t.text}`}>
-                      <span>Releases &amp; Tracks</span>
-                      <button
-                        type="button"
-                        onClick={() => openArtistReleases(artist.id)}
-                        className={`font-semibold underline underline-offset-4 cursor-pointer ${t.link}`}
-                      >
-                        View all ({(artistReleaseMap.get(artist.id) || []).length})
-                      </button>
-                    </div>
-
-                    {releases.map((rel) => {
-                      const isRowCurrent = preview.currentId === rel.id;
-                      const isRowPlaying = isRowCurrent && preview.playing;
-                      const linkHref = rel.spotify || rel.beatport || artist.spotifyUrl;
-                      const linkLabel = rel.spotify ? 'Spotify' : rel.beatport ? 'Beatport' : 'Artist';
-
-                      return (
-                        <div
-                          key={rel.id}
-                          className={`flex items-center justify-between gap-3 px-3 py-2 border-2 border-[#060707] transition-colors ${
-                            isRowCurrent
-                              ? 'bg-[#060707] text-[#ffffff]'
-                              : 'bg-[#ffffff] text-[#060707]'
-                          }`}
-                        >
-                          <div className="flex items-center gap-3 min-w-0 flex-1">
-                            <button
-                              type="button"
-                              onClick={() => onTogglePlay(rel.id)}
-                              aria-label={`${isRowPlaying ? 'Pause' : 'Play'} ${rel.title}`}
-                              className={`w-8 h-8 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                                isRowCurrent
-                                  ? 'bg-[#e18767] text-[#060707]'
-                                  : 'bg-[#060707] text-[#ffffff] hover:bg-[#1c7e81]'
-                              }`}
-                            >
-                              {isRowPlaying ? (
-                                <Pause className="w-3 h-3 fill-current" />
-                              ) : (
-                                <Play className="w-3 h-3 fill-current translate-x-[0.5px]" />
-                              )}
-                            </button>
-
-                            <div className="min-w-0">
-                              <button
-                                type="button"
-                                onClick={() => onTogglePlay(rel.id)}
-                                className={`text-left text-sm font-display font-bold truncate block w-full cursor-pointer ${
-                                  isRowCurrent ? 'text-[#ffffff]' : 'text-[#060707]'
-                                }`}
-                              >
-                                {rel.title}
-                              </button>
-                              <p
-                                className={`font-mono-code text-[10.5px] m-0 truncate tabular-nums ${
-                                  isRowCurrent ? 'text-[#ffffff]/80' : 'text-[#060707]/70'
-                                }`}
-                              >
-                                {rel.label}
-                                {rel.cat ? ` · ${rel.cat}` : ''}
-                                {rel.duration ? ` · ${rel.duration}` : ` · ${rel.bpm} BPM`}
-                              </p>
-                            </div>
-                          </div>
-
-                          <a
-                            href={linkHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-0.5 font-mono-code text-[11px] font-semibold uppercase whitespace-nowrap shrink-0 ${
-                              isRowCurrent ? 'text-[#e18767] hover:text-[#ffffff]' : 'text-[#060707] hover:text-[#1c7e81]'
-                            }`}
-                          >
-                            <span>{linkLabel}</span>
-                            <ArrowUpRight className="w-3 h-3" />
-                          </a>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </article>
-              );
-            })}
           </div>
         )}
 
