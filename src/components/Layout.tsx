@@ -434,8 +434,8 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-6 font-mono-code text-[11px] uppercase tracking-[0.08em] text-[#ffffff]/65">
-            <span>© 2026 Studio 25.</span>
+          <div className="flex flex-wrap items-center justify-start gap-x-6 gap-y-3 pt-6 font-mono-code text-[11px] uppercase tracking-[0.08em] text-[#ffffff]/65">
+            <span>© 2026 Studio25.</span>
             <div className="flex items-center gap-5 flex-wrap">
               <a
                 href="/contact?legal=privacy"
@@ -476,8 +476,8 @@ export const Layout: React.FC<LayoutProps> = ({
             />
           </div>
 
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-2.5 flex items-center justify-between gap-3 sm:gap-5">
-            <div className="flex items-center gap-3 min-w-0 flex-1 max-w-[320px]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-2.5 flex items-center justify-start gap-3 sm:gap-5">
+            <div className="flex items-center gap-3 min-w-0 flex-1 max-w-[300px]">
               <div className="w-10 h-10 overflow-hidden border border-white/25 bg-[#063439] shrink-0">
                 <ReleaseCoverSVG
                   title={preview.track.title}
@@ -499,22 +499,6 @@ export const Layout: React.FC<LayoutProps> = ({
                   {preview.track.cat ? ` · ${preview.track.cat}` : ''}
                 </p>
               </div>
-            </div>
-
-            <div className="hidden md:flex items-center gap-3 flex-1 max-w-[420px]">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={0.5}
-                value={Math.min(100, Math.max(0, preview.progress * 100))}
-                onChange={(e) => onSeekDock(Number(e.target.value) / 100)}
-                aria-label="Seek audio preview"
-                className="w-full accent-[#e18767] cursor-pointer h-1.5"
-              />
-              <span className="font-mono-code text-[11px] text-[#ffffff]/85 tabular-nums whitespace-nowrap shrink-0">
-                {formatAudioTime(preview.currentTimeSec)} / {formatAudioTime(preview.durationSec)}
-              </span>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -574,6 +558,22 @@ export const Layout: React.FC<LayoutProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            <div className="hidden md:flex items-center gap-3 flex-1 max-w-[380px]">
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={0.5}
+                value={Math.min(100, Math.max(0, preview.progress * 100))}
+                onChange={(e) => onSeekDock(Number(e.target.value) / 100)}
+                aria-label="Seek audio preview"
+                className="w-full accent-[#e18767] cursor-pointer h-1.5"
+              />
+              <span className="font-mono-code text-[11px] text-[#ffffff]/85 tabular-nums whitespace-nowrap shrink-0">
+                {formatAudioTime(preview.currentTimeSec)} / {formatAudioTime(preview.durationSec)}
+              </span>
+            </div>
           </div>
         </div>
       )}
@@ -598,8 +598,8 @@ export const Layout: React.FC<LayoutProps> = ({
           style={{ bottom: dockVisible ? '66px' : '0px' }}
           className="fixed left-0 right-0 z-[250] bg-[#ffffff] border-t-2 border-[#060707] px-4 sm:px-6 lg:px-10 py-3 shadow-lg"
         >
-          <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 flex-wrap">
-            <p className="text-xs leading-relaxed text-[#060707] max-w-[70ch] m-0">
+          <div className="max-w-[1440px] mx-auto flex items-center justify-start gap-x-6 gap-y-3 flex-wrap">
+            <p className="text-xs leading-relaxed text-[#060707] max-w-[60ch] m-0">
               <strong>Privacy &amp; cookies.</strong> Essential storage keeps your forms and audio
               player working.
             </p>
