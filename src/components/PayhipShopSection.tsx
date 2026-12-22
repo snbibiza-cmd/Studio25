@@ -81,15 +81,16 @@ export const PayhipShopSection: React.FC = () => {
             id="shop-heading"
             className="font-display font-bold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-1.5 mb-3"
           >
-            Shop
+            Music Store
           </h2>
           <p className="text-[15.5px] leading-relaxed text-[#2b3438] max-w-[60ch] m-0">
-            Download our tracks directly from us. Every download includes the WAV and the MP3. Pay
-            what you want above the minimum to support independent music.
+            Discover and purchase music directly from Studio25 and our artists. High-quality
+            downloads, exclusive releases and special bonus tracks you won&apos;t find on streaming
+            platforms. Every purchase directly supports independent music.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           <ShopProductCard
             title="New Beginnings"
             artist="Oliver Drift"
@@ -98,6 +99,16 @@ export const PayhipShopSection: React.FC = () => {
             artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/03/c5/c403c536-5f7b-f826-5e92-46848865a1ad/cover.jpg/600x600bb.jpg"
             colors={['#063439', '#6394d0']}
             payhipUrl="https://payhip.com/b/VoyMv"
+          />
+
+          <ShopProductCard
+            title="Carousel"
+            artist="Oliver Drift"
+            label="TWNTY5 Records"
+            cat="TWNTY007"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/79/fb/9279fb05-33dc-0db8-1ea0-09dcf63ea7fa/cover.jpg/600x600bb.jpg"
+            colors={['#1c7e81', '#e18767']}
+            payhipUrl="https://payhip.com/b/XCs5I"
           />
 
           <ShopProductCard
