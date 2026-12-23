@@ -304,43 +304,26 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
 export const LabelMarkSVG: React.FC<{ mark: 'twnty5' | 'funky' | 'relex' | 'peppermint' | 'b8' }> = ({
   mark,
 }) => {
+  if (mark === 'twnty5') {
+    return (
+      <img
+        src="/assets/aistudio/Banner_record_label-TWNTY5_b77c6fe2.jpg"
+        alt="TWNTY5 Records"
+        className="w-full h-full object-contain bg-[#000000] scale-[1.28]"
+      />
+    );
+  }
+  if (mark === 'funky') {
+    return (
+      <img
+        src="/assets/aistudio/FunkyGorilla2_46f13db4.jpg"
+        alt="Funky Gorilla Records"
+        className="w-full h-full object-cover"
+      />
+    );
+  }
   return (
     <svg viewBox="0 0 30 30" className="w-7 h-7" aria-hidden="true">
-      {mark === 'twnty5' && (
-        <>
-          <rect
-            x="4"
-            y="4"
-            width="22"
-            height="22"
-            rx="2"
-            fill="none"
-            stroke="#e18767"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M9 12h8l-8 8h10"
-            fill="none"
-            stroke="#063439"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path d="M21 10v10" stroke="#e18767" strokeWidth="1.6" strokeLinecap="round" />
-        </>
-      )}
-      {mark === 'funky' && (
-        <>
-          <circle cx="15" cy="15" r="10" fill="none" stroke="#e18767" strokeWidth="1.6" />
-          <path
-            d="M8 18c3-6 5 4 8-2s4 3 6-1"
-            fill="none"
-            stroke="#063439"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <circle cx="15" cy="9" r="1.8" fill="#e18767" />
-        </>
-      )}
       {mark === 'relex' && (
         <>
           <circle cx="15" cy="15" r="11" fill="none" stroke="#063439" strokeWidth="1.4" />

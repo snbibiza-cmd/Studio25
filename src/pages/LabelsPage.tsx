@@ -107,7 +107,15 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   className="border border-[#060707]/12 bg-[#FFFFFF] rounded-none p-6 flex flex-col gap-3.5 min-h-[280px] hover:border-[#063439] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(6,7,7,0.06)] transition-all duration-200"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="w-12 h-12 rounded-none border border-[#060707]/12 bg-[#ffffff] flex items-center justify-center">
+                    <span
+                      className={`w-14 h-14 rounded-none border border-[#060707]/15 flex items-center justify-center overflow-hidden ${
+                        lab.mark === 'twnty5'
+                          ? 'bg-[#000000]'
+                          : lab.mark === 'funky'
+                            ? 'bg-[#2b1f3b]'
+                            : 'bg-[#ffffff]'
+                      }`}
+                    >
                       <LabelMarkSVG mark={lab.mark} />
                     </span>
                     {lab.beatportId && (
@@ -203,7 +211,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             <>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/15">
                 <div className="flex items-start gap-5">
-                  <span className="w-16 h-16 rounded-none bg-[#FFFFFF] flex items-center justify-center shrink-0">
+                  <span className="w-20 h-20 rounded-none bg-[#000000] border border-white/20 flex items-center justify-center overflow-hidden shrink-0">
                     <LabelMarkSVG mark="twnty5" />
                   </span>
                   <div>
@@ -380,7 +388,15 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             <>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/15">
                 <div className="flex items-start gap-5">
-                  <span className="w-16 h-16 rounded-none bg-[#FFFFFF] flex items-center justify-center shrink-0">
+                  <span
+                    className={`w-20 h-20 rounded-none border border-white/20 flex items-center justify-center overflow-hidden shrink-0 ${
+                      activeLabelMeta.mark === 'twnty5'
+                        ? 'bg-[#000000]'
+                        : activeLabelMeta.mark === 'funky'
+                          ? 'bg-[#2b1f3b]'
+                          : 'bg-[#FFFFFF]'
+                    }`}
+                  >
                     <LabelMarkSVG mark={activeLabelMeta.mark} />
                   </span>
                   <div>

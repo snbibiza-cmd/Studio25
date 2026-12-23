@@ -608,20 +608,28 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             </div>
             <p className="text-sm text-[#060707]/80 max-w-[46ch] m-0">
               Independent record labels with distinct musical identities and worldwide digital
-              distribution. Peppermint Clubbing Records is also part of the STUDIO25 label family.
+              distribution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {LABELS.filter((lab) => lab.id !== 'peppermint' && lab.id !== 'relex').map((lab, idx) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {LABELS.map((lab, idx) => {
               const t = LABEL_TILE_THEMES[idx % LABEL_TILE_THEMES.length];
               return (
                 <article
                   key={lab.id}
-                  className={`${t.bg} ${t.text} p-6 flex flex-col justify-between gap-5`}
+                  className={`${t.bg} ${t.text} p-5 flex flex-col justify-between gap-5`}
                 >
                   <div>
-                    <span className="inline-flex w-11 h-11 bg-[#ffffff] border-2 border-[#060707] items-center justify-center mb-4">
+                    <span
+                      className={`inline-flex w-16 h-16 border-2 border-[#060707] items-center justify-center overflow-hidden mb-4 ${
+                        lab.mark === 'twnty5'
+                          ? 'bg-[#000000]'
+                          : lab.mark === 'funky'
+                            ? 'bg-[#2b1f3b]'
+                            : 'bg-[#ffffff]'
+                      }`}
+                    >
                       <LabelMarkSVG mark={lab.mark} />
                     </span>
                     <h3 className={`font-display font-bold text-xl m-0 mb-1.5 ${t.text}`}>
