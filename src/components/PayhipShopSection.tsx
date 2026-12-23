@@ -120,7 +120,7 @@ export const PayhipShopSection: React.FC = () => {
                 Special Christmas Offer
               </span>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#ffffff] m-0 leading-tight">
-                STUDIO25 Holiday Special
+                Happy Christmas Music Package
               </h3>
               <p className="text-sm sm:text-[15px] text-[#ffffff]/90 m-0 leading-relaxed">
                 Limited-time Christmas offer available directly from STUDIO25 in our webshop with

@@ -230,7 +230,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                   Special Christmas Offer
                 </span>
                 <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-[26px] leading-tight text-[#ffffff] m-0">
-                  STUDIO25 Holiday Special
+                  Happy Christmas Music Package
                 </h2>
                 <p className="text-sm sm:text-[15px] text-[#ffffff]/85 m-0 leading-relaxed">
                   Limited-time Christmas offer available directly from STUDIO25 in our webshop with
