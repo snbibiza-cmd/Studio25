@@ -239,7 +239,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
   },
   {
     "title": "SLOWLY",
-    "artist": "Oliver Drift, James Blu <Presents> feat. lola brown",
+    "artist": "Oliver Drift, James Blu Presents feat. lola brown",
     "label": "TWNTY5 Records",
     "year": 2026,
     "soon": false,
@@ -378,7 +378,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "This Is Not Miaimi Vice",
+    "title": "This Is Not Miami Vice",
     "artist": "Dan Z",
     "label": "TWNTY5 Records",
     "year": 2018,
@@ -538,7 +538,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "Lets Go Party",
+    "title": "Let's Go Party",
     "artist": "Pete Rose",
     "label": "Peppermint Clubbing Records",
     "year": 2013,
@@ -625,7 +625,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     "soon": false,
     "genre": "Tech House",
     "cat": "PCR000012D",
-    "art": "art/PCR000012D.jpg",
+    "art": "/assets/aistudio/image_20261223_081805-no-the-artist-name-is-pete-rose-i-like-the-cover-b_fe492ed7.jpg",
     "L": {
       "spotify": "",
       "apple": "",
@@ -678,7 +678,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "Carnavall",
+    "title": "Carnaval",
     "artist": "Brian Munshi",
     "label": "B8 Records",
     "year": 2013,
@@ -904,8 +904,8 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     "year": 2012,
     "soon": false,
     "genre": "House - Electro",
-    "cat": "B800015D",
-    "art": "art/B800015D.jpg",
+    "cat": "B800014D",
+    "art": "art/B800014D.jpg",
     "L": {
       "spotify": "",
       "apple": "",
@@ -944,8 +944,8 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     "year": 2012,
     "soon": false,
     "genre": "House - Progressive House",
-    "cat": "B800014D",
-    "art": "art/B800014D.jpg",
+    "cat": "B800013D",
+    "art": "art/B800013D.jpg",
     "L": {
       "spotify": "",
       "apple": "",
@@ -1238,7 +1238,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "B.I.G-R00M",
+    "title": "B.I.G-ROOM",
     "artist": "Dirty Basterdz feat. Houze",
     "label": "B8 Records",
     "year": 2011,
@@ -1498,8 +1498,8 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "Thats It 2010",
-    "artist": "Dellacrozz, Naka <Versus>",
+    "title": "That's It 2010",
+    "artist": "Dellacrozz, Naka Versus",
     "label": "TWNTY5 Records",
     "year": 2010,
     "soon": false,
@@ -1578,7 +1578,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "Metal State Of Illnes",
+    "title": "Metal State Of Illness",
     "artist": "Dellacrozz",
     "label": "TWNTY5 Records",
     "year": 2009,

@@ -4,7 +4,7 @@ import { hashSeed } from '../data/studioData';
 
 function lookupManifestEntry(path?: string | null): string | null {
   if (!path) return null;
-  if (/^https?:\/\//i.test(path)) {
+  if (/^https?:\/\//i.test(path) || path.startsWith('/assets/')) {
     return path;
   }
   const cleaned = path
@@ -215,7 +215,7 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
       preserveAspectRatio="xMidYMid slice"
       className={className}
       role="img"
-      aria-label={`Cover artwork for ${title} by ${artist || 'Studio 25'}`}
+      aria-label={`Cover artwork for ${title} by ${artist || 'STUDIO25'}`}
     >
       <defs>
         <linearGradient id={gA} x1="0" y1="0" x2="1" y2="1">
@@ -243,7 +243,7 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
           fontWeight="600"
           fill="#6394d0"
         >
-          {(label || 'STUDIO 25').toUpperCase()}
+          {(label || 'STUDIO25').toUpperCase()}
         </text>
         {cat && (
           <text

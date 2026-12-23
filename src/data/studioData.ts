@@ -116,15 +116,18 @@ export const CONFIG = {
   spotifyArtist: 'https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst?si=cxlarFYNS7KsL6oeHokTzQ',
   spotifyTrack: 'https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst?si=cxlarFYNS7KsL6oeHokTzQ',
   youtubeChannel: 'https://www.youtube.com/@Studio25music',
-  domain: 'studio25.com',
+  instagram: 'https://instagram.com/studio25_music',
+  tiktok: 'https://www.tiktok.com/@studio25music',
+  facebook: 'https://www.facebook.com/Studio25Official',
+  domain: '',
 };
 
 export const STUDIO_STORY = {
   eyebrow: 'Amsterdam · Ibiza · Beyond',
   headline: 'From Amsterdam, through Ibiza, to beyond.',
   subheadline:
-    'Artists, releases and events from Studio 25 — from Amsterdam, through Ibiza, to beyond.',
-  body: 'Studio 25 draws on more than 25 years of music production, DJ culture and label work. The independent label family has been running since 2009 — from Amsterdam, through Ibiza, to beyond.',
+    'Artists, releases and events from STUDIO25 — from Amsterdam, through Ibiza, to beyond.',
+  body: 'STUDIO25 draws on more than 25 years of music production, DJ culture and label work. The independent label family has been running since 2009 — from Amsterdam, through Ibiza, to beyond.',
 };
 
 export const COMPANY_DIVISIONS: CompanyDivision[] = [
@@ -214,7 +217,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     title: 'Record Labels',
     tagline: 'Independent labels. Worldwide reach.',
     description:
-      'Studio 25 operates a portfolio of independent record labels covering different styles of electronic music, providing a platform for selected artists and producers to release internationally.',
+      'STUDIO25 operates a portfolio of independent record labels covering different styles of electronic music, providing a platform for selected artists and producers to release internationally.',
     bullets: [
       'Digital music distribution',
       'Release planning and management',
@@ -250,7 +253,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     title: 'Entertainment',
     tagline: 'Music experiences. Creative connections.',
     description:
-      'Studio 25 Entertainment connects music, artists and venues — developing music concepts and entertainment opportunities for beach clubs, hotels, restaurants and hospitality businesses.',
+      'STUDIO25 Entertainment connects music, artists and venues — developing music concepts and entertainment opportunities for beach clubs, hotels, restaurants and hospitality businesses.',
     bullets: [
       'DJ bookings & artist collaborations',
       'Music programming & curated playlists',
@@ -288,7 +291,7 @@ export const PRODUCTION_PROCESS: [string, string, string][] = [
 
 export const WHY_STUDIO_25: string[] = [
   'From Amsterdam, through Ibiza, to beyond.',
-  'Complete Royal Class / Studio 25 catalog across 5 independent imprints.',
+  'Complete Royal Class / STUDIO25 catalog across 5 independent imprints.',
   'Independent record label portfolio.',
   'Professional music production services.',
   'International digital distribution.',
@@ -354,7 +357,7 @@ const CATALOG_ENRICHMENTS: Record<string, EnrichmentOverride> = {
     beatport: null,
     storeUrl: 'https://payhip.com/b/VoyMv',
     storeName: 'Download',
-    note: 'Available now as a direct WAV + MP3 download in the Studio25 Music Store.',
+    note: 'Available now as a direct WAV + MP3 download in the STUDIO25 Music Store.',
   },
   TWNTY012: {
     id: 'waiting-for-you',
@@ -402,11 +405,14 @@ const CATALOG_ENRICHMENTS: Record<string, EnrichmentOverride> = {
     date: '2026-10-23',
     bpm: 125,
     duration: '5:59',
-    price: '$1.69',
+    price: '€2.50+',
     topRank: 10,
     audioUrl: 'https://p.scdn.co/mp3-preview/36851687db19020bbafdff46d6aa466c527bfaa2',
+    beatport: null,
+    storeUrl: 'https://payhip.com/b/Y6ElG',
+    storeName: 'Download',
     spotify: 'https://open.spotify.com/track/1nX2bPfdTDsRwoEd4ffGSW',
-    note: '125 BPM Afro House single from the TWNTY5 catalogue.',
+    note: '125 BPM Afro House single from the TWNTY5 catalogue — available in the STUDIO25 Music Store.',
   },
   TWNTY008: {
     id: 'island-hope',
@@ -428,27 +434,33 @@ const CATALOG_ENRICHMENTS: Record<string, EnrichmentOverride> = {
     storeUrl: 'https://payhip.com/b/XCs5I',
     storeName: 'Download',
     spotify: 'https://open.spotify.com/track/0MXZEHtgFC8c3vo3IXhqwi',
-    note: 'Number 1 in the TWNTY5 Records top ten tracks — available in the Studio25 Music Store.',
+    note: 'Number 1 in the TWNTY5 Records top ten tracks — available in the STUDIO25 Music Store.',
   },
   TWNTY006: {
     id: 'unwind',
     date: '2026-09-26',
     bpm: 128,
     duration: '2:43',
-    price: '$1.49',
+    price: '€2.50+',
     audioUrl: 'https://p.scdn.co/mp3-preview/ca6b25db3e5e7a8dc7b92b4a712bbde9221c42dd',
+    beatport: null,
+    storeUrl: 'https://payhip.com/b/NmV2M',
+    storeName: 'Download',
     spotify: 'https://open.spotify.com/track/2vipINg9ck7FQbdqN1VxhA',
-    note: '128 BPM single from Island Kings.',
+    note: '128 BPM single from Island Kings — available in the STUDIO25 Music Store.',
   },
   TWNTY004: {
     id: 'slowly-remix',
     date: '2026-09-17',
     bpm: 140,
     duration: '4:25',
-    price: '$1.49',
+    price: '€2.50+',
     audioUrl: 'https://p.scdn.co/mp3-preview/c414c04d33267cd2016e62eb6d27d15a13bd4bac',
+    beatport: null,
+    storeUrl: 'https://payhip.com/b/IMV30',
+    storeName: 'Download',
     spotify: 'https://open.spotify.com/track/2nr567SIdnJzFhU88vrJmP',
-    note: 'Companion SLOWLY release including the James Blu nu-disco presentation.',
+    note: 'Companion SLOWLY release including the James Blu nu-disco remix — available in the STUDIO25 Music Store.',
   },
   TWNTY003: {
     id: 'slowly',
@@ -466,11 +478,14 @@ const CATALOG_ENRICHMENTS: Record<string, EnrichmentOverride> = {
     date: '2026-09-12',
     bpm: 120,
     duration: '3:50',
-    price: '$1.49',
+    price: '€2.50+',
     topRank: 2,
     audioUrl: 'https://p.scdn.co/mp3-preview/65283012a00f5264b41cfdb5e1f7d7c9a8384b4e',
+    beatport: null,
+    storeUrl: 'https://payhip.com/b/TpIGn',
+    storeName: 'Download',
     spotify: 'https://open.spotify.com/track/4MjgPymIYZwGce1hF3HJ1s',
-    note: '120 BPM Original Mix — number 2 in the TWNTY5 Records top ten tracks.',
+    note: '120 BPM Original Mix — available in the STUDIO25 Music Store.',
   },
   FUNK001: {
     id: 'fg-i-need-your-love',
@@ -482,7 +497,7 @@ const CATALOG_ENRICHMENTS: Record<string, EnrichmentOverride> = {
     storeUrl: 'https://payhip.com/b/ep05K',
     storeName: 'Download',
     spotify: 'https://open.spotify.com/track/3hVcAQbx716H7eYotSI8Cn',
-    note: 'Funky Gorilla Records release — WAV + MP3 download available in the Studio25 Music Store.',
+    note: 'Funky Gorilla Records release — WAV + MP3 download available in the STUDIO25 Music Store.',
   },
   PCR00001D: {
     id: 'pc-love-me-right',
@@ -666,16 +681,16 @@ const EXTRA_TWNTY5_RELEASES: ReleaseItem[] = [
 ];
 
 function insertExtrasIntoTwnty5(list: ReleaseItem[]): ReleaseItem[] {
-  const result: ReleaseItem[] = [];
-  for (const item of list) {
-    result.push(item);
-    if (item.cat === 'TWNTY006') {
-      result.push(EXTRA_TWNTY5_RELEASES[0]);
-    } else if (item.cat === 'TWNTY002') {
-      result.push(EXTRA_TWNTY5_RELEASES[1]);
-    }
-  }
-  return result;
+  const combined = [...list, ...EXTRA_TWNTY5_RELEASES];
+  return combined.sort((a, b) => {
+    const aUpcoming = a.soon ? 1 : 0;
+    const bUpcoming = b.soon ? 1 : 0;
+    if (aUpcoming !== bUpcoming) return bUpcoming - aUpcoming;
+    const aTime = a.date ? Date.parse(a.date) : 0;
+    const bTime = b.date ? Date.parse(b.date) : 0;
+    if (aTime !== bTime) return bTime - aTime;
+    return (b.year || 0) - (a.year || 0);
+  });
 }
 
 export const RELEASES: ReleaseItem[] = insertExtrasIntoTwnty5(
@@ -875,7 +890,7 @@ export const JUST_DENNIS_SPOTIFY_TRACKS: ReleaseItem[] = [
     storeName: 'Download',
     spotify: 'https://open.spotify.com/track/5oR4uhPeeIupQ6eOHCzFXk',
     apple: null,
-    note: 'Dubstep Edit — WAV + MP3 download available in the Studio25 Music Store.',
+    note: 'Dubstep Edit — WAV + MP3 download available in the STUDIO25 Music Store.',
   },
   {
     id: 'sp-waiting-for-you',
@@ -895,7 +910,7 @@ export const JUST_DENNIS_SPOTIFY_TRACKS: ReleaseItem[] = [
     storeName: 'Download',
     spotify: 'https://open.spotify.com/track/0AMWHh7eXKnJYRGKRIhUxg',
     apple: null,
-    note: 'WAV + MP3 download available in the Studio25 Music Store.',
+    note: 'WAV + MP3 download available in the STUDIO25 Music Store.',
   },
 ];
 
@@ -930,7 +945,7 @@ export const PIPELINE: PipelineItem[] = [
     artwork: 'art/TWNTY014.jpg',
     colors: ['#6a4c93', '#1982c4'],
     status: 'coming',
-    note: 'Scheduled for release on 4 January 2027 (TWNTY014). Pre-save links to be added once live.',
+    note: 'Scheduled for release on 4 January 2027 (TWNTY014).',
   },
 ];
 
@@ -1053,15 +1068,15 @@ export const PRODUCTION_FAQ: [string, string][] = [
     'Production, vocal editing where required, mixing and mastering, artwork, promotional visuals and release preparation. Two revision rounds are included in the standard package.',
   ],
   [
-    'How does the 25% Studio 25 discount work?',
-    'Because we are Studio 25, everyone gets 25% off all production, mixing, mastering, and artist services — with no maximum discount amount. Apply code STUDIO25 when discussing scope; a 50% advance payment confirms studio booking.',
+    'How does the 25% STUDIO25 discount work?',
+    'Because we are STUDIO25, everyone gets 25% off all production, mixing, mastering, and artist services — with no maximum discount amount. Apply code STUDIO25 when discussing scope; a 50% advance payment confirms studio booking.',
   ],
   [
     'Do I need a finished demo to start?',
     'No. Whether you have a complete track, a vocal stem, a rough demo or just the beginnings of an idea, we can develop it into a finished, release-ready production.',
   ],
   [
-    'Can Studio 25 handle artwork and distribution too?',
+    'Can STUDIO25 handle artwork and distribution too?',
     'Yes. Our Artist Services division covers release strategy, cover design, Spotify Canvas, social media assets, ISRC and EAN registration and international digital distribution.',
   ],
   [
@@ -1076,52 +1091,52 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
     desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
   },
   '/about': {
-    title: 'About Studio 25 — Amsterdam · Ibiza · Beyond',
-    desc: 'From Amsterdam, through Ibiza, to beyond. Studio 25 develops artists and releases across five independent imprints.',
+    title: 'About STUDIO25 — Amsterdam · Ibiza · Beyond',
+    desc: 'From Amsterdam, through Ibiza, to beyond. STUDIO25 develops artists and releases across five independent imprints.',
   },
   '/services': {
-    title: 'Our Services — Studio 25',
+    title: 'Our Services — STUDIO25',
     desc: 'Everything Music. Under One Roof. Artists, Business, Media, and Events.',
   },
   '/labels': {
-    title: 'Our Labels — Studio 25',
+    title: 'Our Labels — STUDIO25',
     desc: 'TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records — a home for independent music.',
   },
   '/releases': {
-    title: 'All Releases — Studio 25',
+    title: 'All Releases — STUDIO25',
     desc: 'Search and listen to the complete release catalogue across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing and B8 Records.',
   },
   '/production': {
-    title: 'Music Production — Studio 25',
+    title: 'Music Production — STUDIO25',
     desc: 'Your Music. Our Expertise. Full production, ghost production, vocal editing, mixing and mastering.',
   },
   '/contact': {
-    title: 'Work With Us — Studio 25',
-    desc: 'Get in touch with Studio 25 at soundsbystudio25@gmail.com for production enquiries, demos, licensing and hospitality events.',
+    title: 'Contact — STUDIO25',
+    desc: 'Get in touch with STUDIO25 at soundsbystudio25@gmail.com for production enquiries, demos, licensing and hospitality events.',
   },
   '/demos': {
-    title: 'Send Us Your Demo — Studio 25',
-    desc: 'Share your track with the Studio 25 A&R and production team for release or production collaboration.',
+    title: 'Send Us Your Demo — STUDIO25',
+    desc: 'Share your track with the STUDIO25 A&R and production team for release or production collaboration.',
   },
   '/music': {
-    title: 'Music — Studio 25 | Complete Release Catalogue',
-    desc: 'Listen to every release across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing, B8 Records, and the Studio 25 Spotify roster.',
+    title: 'Music — STUDIO25 | Complete Release Catalogue',
+    desc: 'Listen to every release across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing, B8 Records, and the STUDIO25 Spotify roster.',
   },
   '/artists/just-dennis': {
-    title: 'Just Dennis — Studio 25 Artist Profile',
+    title: 'Just Dennis — STUDIO25 Artist Profile',
     desc: 'Listen to Just Dennis releases and Spotify tracks on TWNTY5 Records and Funky Gorilla Records.',
   },
   '/artists/dead-as-disko': {
-    title: 'Dead As Disko — Studio 25 Artist Profile',
+    title: 'Dead As Disko — STUDIO25 Artist Profile',
     desc: 'Listen to Dead As Disko disco and funky club house reworks streaming on Spotify.',
   },
   '/work-with-us': {
-    title: 'Work With Us — Studio 25',
+    title: 'Work With Us — STUDIO25',
     desc: 'Production, mixing, mastering, demos, and bookings with 25% off everything using code STUDIO25.',
   },
   '/shop': {
-    title: 'Catalogue & Releases — Studio 25',
-    desc: 'Listen and purchase Studio 25 and TWNTY5 Records releases on Beatport and Spotify.',
+    title: 'Catalogue & Releases — STUDIO25',
+    desc: 'Listen and purchase STUDIO25 and TWNTY5 Records releases on Beatport and Spotify.',
   },
 };
 

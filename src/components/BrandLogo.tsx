@@ -9,7 +9,7 @@ interface BrandLogoProps {
 export const STUDIO25_LOGO_SRC = '/assets/aistudio/STUDIO-25-LOGO-BANNER_0ecb3cb0.png';
 
 /**
- * Displays the official Studio25 — Independent Music logo banner.
+ * Displays the official STUDIO25 — Independent Music logo banner.
  * The source PNG is 1000x1000 with transparent background and black ink
  * spanning roughly x: 160..839, y: 443..582, so we frame to x: 150..850, y: 430..595.
  * - variant="light": stark black ink for light backgrounds (header, white cards)
@@ -33,7 +33,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     >
       <img
         src={STUDIO25_LOGO_SRC}
-        alt="Studio25 — Independent Music"
+        alt="STUDIO25 — Independent Music"
         draggable={false}
         className={`absolute -left-[21.43%] -top-[260.61%] w-[142.86%] h-auto max-w-none block pointer-events-none ${toneClass}`}
       />

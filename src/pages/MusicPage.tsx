@@ -76,7 +76,15 @@ export const MusicPage: React.FC<MusicPageProps> = ({
     );
   }, [sourceList, search]);
 
-  const displayed = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const activeLabelMeta = useMemo(
+    () => (filter === 'all' ? null : LABELS.find((l) => l.id === filter) || null),
+    [filter]
+  );
+
+  const displayed = useMemo(
+    () => (filter === 'all' ? filtered.slice(0, visibleCount) : filtered.slice(0, 6)),
+    [filtered, filter, visibleCount]
+  );
 
   const jumpTo = (id: string) => {
     const el = document.getElementById(id);
@@ -91,7 +99,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b-2 border-[#060707] mb-6">
             <div>
               <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
-                Studio 25 · Amsterdam · Ibiza · Beyond
+                STUDIO25 · Amsterdam · Ibiza · Beyond
               </p>
               <h1 className="font-display font-bold text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-2 mb-2">
                 Music
@@ -242,7 +250,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             <article className="bg-[#e18767] text-[#060707] p-5 flex flex-col justify-between gap-4">
               <div>
                 <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] block mb-2.5">
-                  STUDIO 25 ROSTER
+                  STUDIO25 ROSTER
                 </span>
                 <div className="grid grid-cols-2 gap-1.5 bg-[#060707] p-1.5 mb-3">
                   {STUDIO_ARTISTS.slice(0, 4).map((artist) => (
@@ -497,7 +505,11 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 ${
+                  filter === 'all' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+                } gap-5`}
+              >
                 {displayed.map((rel, idx) => (
                   <ReleaseCard
                     key={rel.id}
@@ -511,29 +523,53 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 ))}
               </div>
 
-              {filtered.length > PAGE_SIZE_INITIAL && (
-                <div className="mt-10 flex flex-wrap items-center gap-3">
-                  {visibleCount < filtered.length && (
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((c) => c + PAGE_SIZE_STEP)}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-6 py-2.5 bg-[#060707] hover:bg-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer"
+              {filter !== 'all' && activeLabelMeta?.url ? (
+                filtered.length > 6 && (
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border-2 border-[#060707] bg-[#f5f6f7]">
+                    <p className="text-sm text-[#063439] m-0">
+                      Showing the first 6 releases from {activeLabelMeta.name}.{' '}
+                      {filtered.length - 6} more on{' '}
+                      {activeLabelMeta.url.includes('volumo.com') ? 'Volumo' : 'Beatport'}.
+                    </p>
+                    <a
+                      href={activeLabelMeta.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
                     >
-                      <span>Load more</span>
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                  {visibleCount > PAGE_SIZE_INITIAL && (
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount(PAGE_SIZE_INITIAL)}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#e18767] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#060707] transition-colors cursor-pointer"
-                    >
-                      <span>Show less</span>
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
+                      <span>
+                        View rest on{' '}
+                        {activeLabelMeta.url.includes('volumo.com') ? 'Volumo' : 'Beatport'}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )
+              ) : (
+                filtered.length > PAGE_SIZE_INITIAL && (
+                  <div className="mt-10 flex flex-wrap items-center gap-3">
+                    {visibleCount < filtered.length && (
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount((c) => c + PAGE_SIZE_STEP)}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-6 py-2.5 bg-[#060707] hover:bg-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer"
+                      >
+                        <span>Load more</span>
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {visibleCount > PAGE_SIZE_INITIAL && (
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount(PAGE_SIZE_INITIAL)}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#e18767] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#060707] transition-colors cursor-pointer"
+                      >
+                        <span>Show less</span>
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                )
               )}
             </>
           )}
@@ -570,14 +606,14 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 Labels
               </h2>
             </div>
-            <p className="text-sm text-[#060707]/80 max-w-[44ch] m-0">
-              Five independent record labels with distinct musical identities and worldwide digital
-              distribution.
+            <p className="text-sm text-[#060707]/80 max-w-[46ch] m-0">
+              Independent record labels with distinct musical identities and worldwide digital
+              distribution. Peppermint Clubbing Records is also part of the STUDIO25 label family.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {LABELS.map((lab, idx) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {LABELS.filter((lab) => lab.id !== 'peppermint' && lab.id !== 'relex').map((lab, idx) => {
               const t = LABEL_TILE_THEMES[idx % LABEL_TILE_THEMES.length];
               return (
                 <article

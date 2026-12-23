@@ -25,7 +25,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           Catalogue &amp; Store
         </p>
         <h1 className="font-serif-disp font-semibold text-[clamp(2.4rem,4.8vw,4rem)] leading-[1.02] text-[#060707] mt-3 mb-4">
-          Support Studio 25 Releases.
+          Support STUDIO25 Releases.
         </h1>
         <p className="text-base leading-relaxed text-[#060707]/80 max-w-[56ch] mb-10">
           Stream and purchase official releases from TWNTY5 Records, Funky Gorilla Records, and
@@ -42,7 +42,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 TWNTY5 &amp; Funky Gorilla Records
               </h2>
               <p className="text-sm leading-relaxed text-[#060707]/80 m-0">
-                Browse official Studio 25 DJ and electronic releases across TWNTY5 Records (#25645)
+                Browse official STUDIO25 DJ and electronic releases across TWNTY5 Records (#25645)
                 and Funky Gorilla Records (#21116) in uncompressed WAV and AIFF formats.
               </p>
             </div>

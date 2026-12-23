@@ -23,7 +23,7 @@ const DESK_MODES: { id: DeskMode; label: string; subtitle: string }[] = [
   {
     id: 'hospitality',
     label: 'Bookings & Venues',
-    subtitle: 'Book Just Dennis or curated Studio 25 DJ programming for clubs & hospitality.',
+    subtitle: 'Book Just Dennis or curated STUDIO25 DJ programming for clubs & hospitality.',
   },
 ];
 
@@ -101,7 +101,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
     const activeLabel = DESK_MODES.find((m) => m.id === mode)?.label || 'Enquiry';
 
     const lines = [
-      `STUDIO 25 — ${activeLabel.toUpperCase()}`,
+      `STUDIO25 — ${activeLabel.toUpperCase()}`,
       `Reference: ${refId}`,
       `From: ${name.trim()} (${email.trim()})`,
       mode === 'demo' ? `Target Imprint: ${targetLabel}` : `Scope / Tier: ${budget}`,
@@ -158,7 +158,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
             Let’s Create Something Together.
           </h2>
           <p className="text-[15.5px] leading-relaxed text-[#ffffff]/90 m-0">
-            Submit an unreleased demo to the Studio 25 label family, scope a custom production
+            Submit an unreleased demo to the STUDIO25 label family, scope a custom production
             commission, or prepare a hospitality and DJ booking brief in seconds.
           </p>
         </div>
@@ -249,7 +249,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                       Structured Brief Ready
                     </h3>
                     <p className="text-sm text-[#060707]/80 m-0 mt-1">
-                      Copy your formatted enquiry summary below to share with the Studio 25 team or
+                      Copy your formatted enquiry summary below to share with the STUDIO25 team or
                       A&amp;R desk.
                     </p>
                   </div>
@@ -280,7 +280,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   {CONFIG.emails.general && (
                     <a
                       href={`mailto:${CONFIG.emails.general}?subject=${encodeURIComponent(
-                        `Studio 25 Enquiry — ${name.trim() || 'Project Brief'}`
+                        `STUDIO25 Enquiry — ${name.trim() || 'Project Brief'}`
                       )}&body=${encodeURIComponent(generatedBrief)}`}
                       className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-none border border-[#060707]/25 hover:border-[#063439] text-xs font-semibold text-[#060707] transition-colors"
                     >
@@ -417,7 +417,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                       htmlFor="desk-promo"
                       className="block text-xs font-medium text-[#060707] mb-1.5"
                     >
-                      Studio 25 Discount Code (Optional)
+                      STUDIO25 Discount Code (Optional)
                     </label>
                     <input
                       id="desk-promo"

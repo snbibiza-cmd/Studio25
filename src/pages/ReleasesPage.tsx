@@ -1,12 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Pause, Play, Search, X } from 'lucide-react';
-import { ROSTER_SPOTIFY_TRACKS } from '../data/artistsData';
 import {
   ALL_RELEASES,
   B8_RELEASES,
   CONFIG,
   FUNKY_GORILLA_RELEASES,
-  JUST_DENNIS_SPOTIFY_TRACKS,
   LABELS,
   PEPPERMINT_RELEASES,
   PIPELINE,
@@ -28,7 +26,7 @@ interface ReleasesPageProps {
   initialArtist?: string;
 }
 
-type LabelFilter = 'all' | 'twnty5' | 'funky-gorilla' | 'relex' | 'peppermint' | 'b8' | 'spotify';
+type LabelFilter = 'all' | 'twnty5' | 'funky-gorilla' | 'relex' | 'peppermint' | 'b8';
 type EraFilter = 'all' | '2026' | 'preorder' | 'back';
 
 interface LabelSectionMeta {
@@ -123,12 +121,6 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
         catalogueLabel: 'View Full Catalogue (Beatport #19223)',
         catalogueUrl: b8Url,
       },
-      {
-        id: 'spotify',
-        heading: 'Just Dennis — Spotify Artist Catalogue',
-        catalogueLabel: 'Open Artist on Spotify',
-        catalogueUrl: CONFIG.spotifyArtist,
-      },
     ];
   }, []);
 
@@ -157,7 +149,6 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
       relex: applySubFilters(RELEX_RELEASES),
       peppermint: applySubFilters(PEPPERMINT_RELEASES),
       b8: applySubFilters(B8_RELEASES),
-      spotify: applySubFilters([...JUST_DENNIS_SPOTIFY_TRACKS, ...ROSTER_SPOTIFY_TRACKS]),
     };
   }, [era, searchTerm, selectedArtist, selectedGenre]);
 
@@ -279,7 +270,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
           <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
             <div className="max-w-[36ch]">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-                Our Releases · Studio 25 Label Family
+                Our Releases · STUDIO25 Label Family
               </p>
               <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#060707] mt-3 mb-0">
                 Discover Our Music.
@@ -287,7 +278,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
             </div>
             <div className="max-w-[50ch]">
               <p className="text-base leading-relaxed text-[#060707]/80 m-0">
-                Discover music from the Studio 25 independent label family across TWNTY5 Records,
+                Discover music from the STUDIO25 independent label family across TWNTY5 Records,
                 Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records.
               </p>
             </div>
@@ -307,7 +298,6 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 ['relex', 'RE-LEX'],
                 ['peppermint', 'Peppermint'],
                 ['b8', 'B8 Records'],
-                ['spotify', 'Just Dennis · Spotify'],
               ] as [LabelFilter, string][]
             ).map(([key, label]) => (
               <button
@@ -516,6 +506,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               if (hasSubFilter && items.length === 0 && labelFilter === 'all') {
                 return null;
               }
+              const visibleItems = labelFilter === 'all' ? items : items.slice(0, 6);
+              const remainingCount = Math.max(0, items.length - visibleItems.length);
+              const storeLabel = section.catalogueUrl?.includes('volumo.com') ? 'Volumo' : 'Beatport';
+
               return (
                 <div key={section.id} data-label={section.id}>
                   <div className="flex items-end justify-between gap-4 flex-wrap pb-4 mb-6 border-b border-[#e18767]">
@@ -536,24 +530,44 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                     )}
                   </div>
 
-                  {items.length > 0 ? (
-                    viewMode === 'grid' ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {items.map((rel, idx) => (
-                          <ReleaseCard
-                            key={rel.id}
-                            release={rel}
-                            colorIndex={idx}
-                            isCurrent={preview.currentId === rel.id}
-                            isPlaying={preview.playing}
-                            progress={preview.currentId === rel.id ? preview.progress : 0}
-                            onTogglePlay={onTogglePlay}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      renderTable(items)
-                    )
+                  {visibleItems.length > 0 ? (
+                    <>
+                      {viewMode === 'grid' ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                          {visibleItems.map((rel, idx) => (
+                            <ReleaseCard
+                              key={rel.id}
+                              release={rel}
+                              colorIndex={idx}
+                              isCurrent={preview.currentId === rel.id}
+                              isPlaying={preview.playing}
+                              progress={preview.currentId === rel.id ? preview.progress : 0}
+                              onTogglePlay={onTogglePlay}
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        renderTable(visibleItems)
+                      )}
+
+                      {labelFilter !== 'all' && remainingCount > 0 && section.catalogueUrl && (
+                        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border-2 border-[#060707] bg-[#f5f6f7]">
+                          <p className="text-sm text-[#063439] m-0">
+                            Showing the first 6 releases. {remainingCount} more available on{' '}
+                            {storeLabel}.
+                          </p>
+                          <a
+                            href={section.catalogueUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                          >
+                            <span>View rest on {storeLabel}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      )}
+                    </>
                   ) : (
                     <p className="text-sm text-[#063439] py-6 m-0">
                       No releases in {section.heading} match the active filters.
@@ -639,9 +653,11 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   <h3 className="font-serif-disp font-semibold text-2xl text-[#060707] m-0">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#063439] m-0">
-                    {item.date ? formatDate(item.date) : 'Date to be confirmed'}
-                  </p>
+                  {item.date ? (
+                    <p className="text-xs text-[#063439] m-0">{formatDate(item.date)}</p>
+                  ) : (
+                    <p className="text-xs text-[#063439] m-0">Coming 2027</p>
+                  )}
                   <p className="text-sm leading-relaxed text-[#060707]/80 m-0">{item.note}</p>
                 </div>
               </article>

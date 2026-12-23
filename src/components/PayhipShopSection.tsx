@@ -84,7 +84,7 @@ export const PayhipShopSection: React.FC = () => {
             Music Store
           </h2>
           <p className="text-[15.5px] leading-relaxed text-[#2b3438] max-w-[60ch] m-0">
-            Discover and purchase music directly from Studio25 and our artists. High-quality
+            Discover and purchase music directly from STUDIO25 and our artists. High-quality
             downloads, exclusive releases and special bonus tracks you won&apos;t find on streaming
             platforms. Every purchase directly supports independent music.
           </p>
@@ -162,6 +162,46 @@ export const PayhipShopSection: React.FC = () => {
             fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
             colors={['#063439', '#e18767']}
             payhipUrl="https://payhip.com/b/lCPK8"
+          />
+
+          <ShopProductCard
+            title="Slowly (James Blu Remix)"
+            artist="Oliver Drift ft Lola Brown"
+            label="TWNTY5 Records"
+            cat="TWNTY004"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/32/08/6e3208d6-7e37-d36c-0747-16a2292c6180/cover.jpg/600x600bb.jpg"
+            colors={['#063439', '#1c7e81']}
+            payhipUrl="https://payhip.com/b/IMV30"
+          />
+
+          <ShopProductCard
+            title="That Summer Feeling"
+            artist="James Blu ft Steve Lowe"
+            label="TWNTY5 Records"
+            cat="TWNTY002"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/dd/a5/14dda572-888a-54ba-a25a-58c4a54dea96/cover.jpg/600x600bb.jpg"
+            colors={['#e18767', '#6394d0']}
+            payhipUrl="https://payhip.com/b/TpIGn"
+          />
+
+          <ShopProductCard
+            title="Unwind"
+            artist="Island Kings"
+            label="TWNTY5 Records"
+            cat="TWNTY006"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/24/f3/5124f330-a592-3ef1-21c3-ba4dfeb8555a/cover.jpg/600x600bb.jpg"
+            colors={['#6394d0', '#063439']}
+            payhipUrl="https://payhip.com/b/NmV2M"
+          />
+
+          <ShopProductCard
+            title="Sunset Groove"
+            artist="Chris Peter's"
+            label="TWNTY5 Records"
+            cat="TWNTY009"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/2f/40/4c2f407a-ba50-2a61-ef7f-7cb069b28482/cover.jpg/600x600bb.jpg"
+            colors={['#e18767', '#063439']}
+            payhipUrl="https://payhip.com/b/Y6ElG"
           />
         </div>
 

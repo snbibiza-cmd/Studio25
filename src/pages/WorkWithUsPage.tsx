@@ -156,7 +156,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
               href={`mailto:${CONFIG.emails.general}`}
               className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#060707] hover:bg-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
             >
-              <span>Email Studio 25</span>
+              <span>Email STUDIO25</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
@@ -189,7 +189,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
                 </h2>
                 <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#060707]/80 space-y-4">
                   <p>
-                    Studio 25 collects contact details and private project links strictly to respond
+                    STUDIO25 collects contact details and private project links strictly to respond
                     to production enquiries, evaluate demo submissions and coordinate hospitality or
                     label collaborations.
                   </p>
@@ -207,7 +207,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
                 </h2>
                 <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#060707]/80 space-y-4">
                   <p>
-                    This website outlines Studio 25’s music production services, record labels,
+                    This website outlines STUDIO25’s music production services, record labels,
                     artist services and entertainment offerings.
                   </p>
                   <p>

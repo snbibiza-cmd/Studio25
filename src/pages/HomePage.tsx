@@ -671,7 +671,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#ffffff]/25 mb-8">
               <div>
                 <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.16em] text-[#e18767] m-0">
-                  Studio25 on YouTube
+                  STUDIO25 on YouTube
                 </p>
                 <h2
                   id="videos-mixes-heading"

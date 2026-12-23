@@ -77,7 +77,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
             </h1>
             <p className="text-[16.5px] leading-relaxed text-[#060707]/80 max-w-[54ch] m-0">
               Have a track that needs professional finishing? Looking to develop an idea into a
-              complete production? Studio 25 works with selected artists and producers to deliver
+              complete production? STUDIO25 works with selected artists and producers to deliver
               professional, release-ready music.
             </p>
             <p className="text-[16px] leading-relaxed text-[#060707]/80 max-w-[54ch] mt-4 m-0">

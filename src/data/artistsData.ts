@@ -42,7 +42,7 @@ export const ROSTER_SPOTIFY_TRACKS: ReleaseItem[] = [
   },
   {
     id: 'sp-dad-just-wont-do',
-    title: 'Just Wont Do',
+    title: "Just Won't Do",
     artist: 'Richard Grey, Dead As Disko',
     label: 'Dead As Disko · Spotify',
     labelId: 'spotify',
@@ -161,7 +161,7 @@ export const STUDIO_ARTISTS: StudioArtist[] = [
     beatportUrl: TWNTY5_BEATPORT_URL,
     featuredReleaseId: 'sahara',
     featuredTrackTitle: 'Sahara',
-    bio: 'Studio 25 founder and producer shaping melodic, Afro, and club house releases from Amsterdam, through Ibiza, to beyond.',
+    bio: 'STUDIO25 founder and producer shaping melodic, Afro, and club house releases from Amsterdam, through Ibiza, to beyond.',
   },
   {
     id: 'brendan-and-dennis',
@@ -191,7 +191,7 @@ export const STUDIO_ARTISTS: StudioArtist[] = [
     beatportUrl: TWNTY5_BEATPORT_URL,
     featuredReleaseId: 'carousel',
     featuredTrackTitle: 'Carousel',
-    bio: 'Melodic electronic producer behind TWNTY5 #1 chart entry Carousel, SLOWLY, and upcoming release New Beginnings.',
+    bio: 'Melodic electronic producer behind TWNTY5 #1 chart entry Carousel, SLOWLY, and released single New Beginnings.',
   },
   {
     id: 'chris-peters',
@@ -259,7 +259,7 @@ export const STUDIO_ARTISTS: StudioArtist[] = [
     name: 'Dead As Disko',
     role: 'Disco & Funky House Collective',
     genres: 'Disco House · Funky Club House · Nu Disco',
-    labels: ['Studio 25 Roster'],
+    labels: ['STUDIO25 Roster'],
     isNew: true,
     avatar: 'https://image-cdn-fa.spotifycdn.com/image/ab6761610000e5ebff96be309b287e60fa823728',
     spotifyUrl: 'https://open.spotify.com/artist/5jFzcvRMlGzaq2mjfXdV5w',

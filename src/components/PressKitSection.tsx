@@ -8,13 +8,13 @@ interface PressKitSectionProps {
   onToast: (msg: string) => void;
 }
 
-const SHORT_BIO = `With over 25 years of music spanning Amsterdam, Ibiza and beyond, Studio 25 is an independent music company connecting artists, producers, labels, and venues worldwide. Operating five imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—Studio 25 bridges House, Deep House, Tech House, and Dance-Pop.`;
+const SHORT_BIO = `With over 25 years of music spanning Amsterdam, Ibiza and beyond, STUDIO25 is an independent music company connecting artists, producers, labels, and venues worldwide. Operating five imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—STUDIO25 bridges House, Deep House, Tech House, and Dance-Pop.`;
 
-const FULL_BIO = `Over 25 years of music, from Amsterdam, through Ibiza, to beyond, Studio 25 channels decades of studio and dancefloor experience into new artists and new records. Operating across Artists, Business, Media, and Events, Studio 25 provides producers with a cohesive pathway from initial concept to worldwide release.
+const FULL_BIO = `Over 25 years of music, from Amsterdam, through Ibiza, to beyond, STUDIO25 channels decades of studio and dancefloor experience into new artists and new records. Operating across Artists, Business, Media, and Events, STUDIO25 provides producers with a cohesive pathway from initial concept to worldwide release.
 
 Across its five independent imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—the company releases House, Progressive House, Tech House, Afro House, Nu Disco, and Trance.
 
-With roster artists including Just Dennis, Oliver Drift, Brendan Kinsella, Dan Z, Axel Doorman, Pete Rose, ST☰VE LOWE, and Chris Peter's, Studio 25 combines precision studio engineering, visual direction, and global release administration.`;
+With roster artists including Just Dennis, Oliver Drift, Brendan Kinsella, Dan Z, Axel Doorman, Pete Rose, ST☰VE LOWE, and Chris Peter's, STUDIO25 combines precision studio engineering, visual direction, and global release administration.`;
 
 const RELEASE_ART_FILES = [
   {
@@ -213,11 +213,11 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
           </div>
         </div>
 
-        {/* Why Studio 25 Quick Roster Strip */}
+        {/* Why STUDIO25 Quick Roster Strip */}
         <div className="mt-6 rounded-none border border-[#060707]/15 bg-[#FFFFFF] p-6 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#060707]/12">
             <h3 className="font-serif-disp font-semibold text-2xl text-[#060707] m-0">
-              Studio 25 Pillars &amp; Label Roster
+              STUDIO25 Pillars &amp; Label Roster
             </h3>
             <span className="text-xs text-[#063439]">
               {LABELS.length} active imprints · Established 2009
@@ -270,7 +270,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                   Press Kit &amp; Release Art ZIP
                 </h4>
                 <p className="text-xs leading-relaxed text-[#060707]/80 mt-2 mb-4">
-                  Includes formatted Short &amp; Full Studio 25 biographies plus approved TWNTY5
+                  Includes formatted Short &amp; Full STUDIO25 biographies plus approved TWNTY5
                   Records release cover artwork ready for press desks. Click a cover to inspect.
                 </p>
 
@@ -344,7 +344,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                   Vector Wordmarks ZIP
                 </h4>
                 <p className="text-xs leading-relaxed text-[#060707]/80 mt-2 mb-4">
-                  Scalable SVG wordmarks and high-resolution transparent PNG files for both Studio 25
+                  Scalable SVG wordmarks and high-resolution transparent PNG files for both STUDIO25
                   and TWNTY5 Records in light ivory and deep charcoal finishes.
                 </p>
 

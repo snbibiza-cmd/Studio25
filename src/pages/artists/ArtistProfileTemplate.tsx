@@ -153,7 +153,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
 
             <div className="lg:col-span-7 space-y-4">
               <p className={`font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] m-0 ${style.eyebrow}`}>
-                Studio 25 · {config.roleLabel}
+                STUDIO25 · {config.roleLabel}
               </p>
 
               <h1 className="font-display font-bold text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.02em] m-0">
@@ -562,10 +562,10 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
             <div className="border-2 border-[#060707] bg-[#ffffff] p-6 flex flex-col justify-between gap-4">
               <div>
                 <p className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#1c7e81] m-0 mb-2">
-                  Studio 25 Press Kit
+                  STUDIO25 Press Kit
                 </p>
                 <p className="text-sm text-[#060707]/80 m-0">
-                  Access label bios, Studio 25 wordmarks and artwork packs on our Work With Us page.
+                  Access label bios, STUDIO25 wordmarks and artwork packs on our Work With Us page.
                 </p>
               </div>
               <a

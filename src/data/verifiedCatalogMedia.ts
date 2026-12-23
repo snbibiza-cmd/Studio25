@@ -131,7 +131,7 @@ export const VERIFIED_CATALOG_MEDIA: Record<string, VerifiedCatalogMedia> = {
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/08/ff/fb/08fffb0c-6360-557d-05c8-e3b19406f154/mzaf_2379818814564900031.plus.aac.p.m4a"
   },
   "PCR000012D": {
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/40/90/1f/40901f83-55a2-166e-3530-eeefc90aa1d5/cover.jpg/600x600bb.jpg",
+    "artwork": "/assets/aistudio/image_20261223_081805-no-the-artist-name-is-pete-rose-i-like-the-cover-b_fe492ed7.jpg",
     "apple": "https://music.apple.com/us/album/come-on-do-it/698023835?i=698023842&uo=4",
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/18/6d/89/186d8910-9bd9-2322-6fe4-284ef26428a9/mzaf_6062210338226628857.plus.aac.p.m4a"
   },
@@ -180,7 +180,7 @@ export const VERIFIED_CATALOG_MEDIA: Record<string, VerifiedCatalogMedia> = {
     "apple": "https://music.apple.com/us/album/dont-you-know-who-i-am/617619863?i=617619868&uo=4",
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/b3/e1/31/b3e13115-e2d6-9fd4-d541-0ebf0f3fb91f/mzaf_8302303761535295962.plus.aac.p.m4a"
   },
-  "B800015D": {
+  "B800014D": {
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/05/21/05/05210551-ba57-34e7-6ce3-00355ad1a849/cover.jpg/600x600bb.jpg",
     "apple": "https://music.apple.com/us/album/bapu/572058608?i=572058660&uo=4",
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/84/99/4f/84994fcb-a665-e335-ab24-a2dce60f4e2a/mzaf_7516998718831861738.plus.aac.p.m4a"
@@ -190,7 +190,7 @@ export const VERIFIED_CATALOG_MEDIA: Record<string, VerifiedCatalogMedia> = {
     "apple": "https://music.apple.com/us/album/cant-break-us/549405886?i=549406032&uo=4",
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/d4/4d/88/mzi.iwcpufnx.aac.p.m4a"
   },
-  "B800014D": {
+  "B800013D": {
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/5b/39/4b/5b394be1-f0bb-3f9f-fa6b-f79b2978734f/cover.jpg/600x600bb.jpg",
     "apple": "https://music.apple.com/us/album/universe/549048567?i=549048749&uo=4",
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/02/82/e5/mzi.zecmqmei.aac.p.m4a"

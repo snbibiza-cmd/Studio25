@@ -152,7 +152,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
         </div>
         <h3 className="font-serif-disp text-3xl text-[#060707] m-0">Brief received</h3>
         <p className="text-base leading-relaxed text-[#060707]/80 mt-3 max-w-[54ch]">
-          Thank you — your production enquiry is with the Studio 25 team. We review your material
+          Thank you — your production enquiry is with the STUDIO25 team. We review your material
           and respond within two working days to discuss scope, schedule and approach.
         </p>
         <div className="border border-[#060707]/15 rounded-none px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#ffffff]">
@@ -467,7 +467,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
 
       <div className="mb-6">
         <label htmlFor="p-code" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-          Studio 25 discount code
+          STUDIO25 discount code
         </label>
         <input
           id="p-code"
@@ -478,7 +478,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
           className={`${inputBase} font-mono-code uppercase tracking-[0.12em] border-[#060707]/22 focus:border-[#063439]`}
         />
         <span className="block text-xs text-[#063439] mt-1.5">
-          25% off all approved projects — because we are Studio 25.
+          25% off all approved projects — because we are STUDIO25.
         </span>
       </div>
 
@@ -520,7 +520,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
           className="mt-0.5 accent-[#063439]"
         />
         <span>
-          I agree that Studio 25 may contact me regarding this production enquiry and keep my project
+          I agree that STUDIO25 may contact me regarding this production enquiry and keep my project
           information confidential. *
         </span>
       </label>
@@ -730,7 +730,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
             onChange={(e) => setLabel(e.target.value)}
             className="w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b border-[#060707]/22 py-2.5 focus:outline-none focus:border-[#063439]"
           >
-            <option value="">No preference — best fit across Studio 25</option>
+            <option value="">No preference — best fit across STUDIO25</option>
             {LABELS.map((l) => (
               <option key={l.id} value={l.name}>
                 {l.name}
@@ -815,7 +815,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
           className="mt-0.5 accent-[#063439]"
         />
         <span>
-          I confirm I hold rights to this demo and allow Studio 25 to review the submission. *
+          I confirm I hold rights to this demo and allow STUDIO25 to review the submission. *
         </span>
       </label>
 
@@ -891,7 +891,7 @@ export const ContactForm: React.FC<FormProps> = ({
         </div>
         <h3 className="font-serif-disp text-3xl text-[#060707] m-0">Enquiry received</h3>
         <p className="text-base leading-relaxed text-[#060707]/80 mt-3 max-w-[54ch]">
-          Thank you for getting in touch with Studio 25. A member of our team will respond within two
+          Thank you for getting in touch with STUDIO25. A member of our team will respond within two
           working days.
         </p>
         <div className="border border-[#060707]/15 rounded-none px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#ffffff]">
@@ -1044,7 +1044,7 @@ export const ContactForm: React.FC<FormProps> = ({
           }}
           className="mt-0.5 accent-[#063439]"
         />
-        <span>I agree that Studio 25 may contact me regarding this enquiry. *</span>
+        <span>I agree that STUDIO25 may contact me regarding this enquiry. *</span>
       </label>
 
       <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -1057,7 +1057,7 @@ export const ContactForm: React.FC<FormProps> = ({
           disabled={submitting}
           className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-7 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
-          {submitting ? 'Sending…' : 'Contact Studio 25'} <ArrowUpRight className="w-4 h-4" />
+          {submitting ? 'Sending…' : 'Contact STUDIO25'} <ArrowUpRight className="w-4 h-4" />
         </button>
       </div>
     </form>

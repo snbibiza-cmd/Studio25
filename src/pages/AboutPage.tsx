@@ -41,14 +41,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-[70ch]">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-              About Studio 25
+              About STUDIO25
             </p>
             <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#060707] mt-3 mb-5">
               Independent by Nature. Driven by Music.
             </h1>
             <div className="space-y-4 text-[16px] leading-relaxed text-[#060707]/80 max-w-[58ch]">
               <p className="m-0">
-                Studio 25 is an independent music company built around creativity, production
+                STUDIO25 is an independent music company built around creativity, production
                 and the development of music and artists.
               </p>
               <p className="m-0">
@@ -92,7 +92,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-              Why Studio 25?
+              Why STUDIO25?
             </p>
             <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] mt-2 mb-5">
               Experience. Creativity. Professionalism.
@@ -173,7 +173,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               }}
               className="inline-flex items-center gap-2 border border-[#060707]/25 text-[#060707] text-sm font-medium px-6 py-3.5 rounded-none hover:border-[#060707] transition-colors whitespace-nowrap"
             >
-              Contact Studio 25
+              Contact STUDIO25
             </a>
           </div>
         </div>

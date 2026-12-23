@@ -21,7 +21,7 @@ export const DemosPage: React.FC<DemosPageProps> = ({
             Send Us Your Demo
           </p>
           <h1 className="font-serif-disp font-semibold text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.02] text-[#060707] mt-3 mb-5">
-            Share your sound with Studio 25.
+            Share your sound with STUDIO25.
           </h1>
           <p className="text-base leading-relaxed text-[#060707]/80 mb-6">
             Our team of professionals will listen to your music and consider whether we can help

@@ -150,11 +150,6 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
     []
   );
 
-  const rosterArtists = useMemo(
-    () => STUDIO_ARTISTS.filter((artist) => !MAIN_ARTIST_IDS.has(artist.id)),
-    []
-  );
-
   const openArtistReleases = (artistId: string) => {
     setSelectedArtistId(artistId);
     setActiveTab('artists-releases');
@@ -179,8 +174,8 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
               Artists
             </h2>
             <p className="text-[15px] text-[#060707]/80 max-w-[58ch] m-0">
-              Producers, vocalists, and collectives across Studio 25. Preview featured tracks live
-              or open every artist profile directly on Spotify and Beatport.
+              Producers, vocalists, and collectives across STUDIO25. Preview featured tracks live
+              or open artist profiles on Spotify and Beatport where available.
             </p>
           </div>
 
@@ -221,7 +216,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
         {/* TAB 1: MAIN ARTISTS & TAB 2: FULL ROSTER — Color-blocked portrait tiles */}
         {(activeTab === 'main-artists' || activeTab === 'full-roster') && (
           <div className={`grid grid-cols-1 sm:grid-cols-2 ${activeTab === 'main-artists' ? 'lg:grid-cols-2' : 'lg:grid-cols-3'} gap-5`}>
-            {(activeTab === 'main-artists' ? mainArtists : rosterArtists).map((artist, idx) => {
+            {(activeTab === 'main-artists' ? mainArtists : STUDIO_ARTISTS).map((artist, idx) => {
               const t = ARTIST_TILES[idx % ARTIST_TILES.length];
               const isCurrent = preview.currentId === artist.featuredReleaseId;
               const isPlaying = isCurrent && preview.playing;

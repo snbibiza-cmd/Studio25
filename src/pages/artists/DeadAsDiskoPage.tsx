@@ -22,7 +22,7 @@ const DEAD_AS_DISKO_EPK: ArtistEpkConfig = {
   highlightsTitle: 'Beatport Top 10',
   highlightsList: [
     'Show Me Love (2021 Disco Rework) feat. Robin S',
-    'Just Wont Do',
+    "Just Won't Do",
     'Earned It',
     'Destiny',
     'Baiana',

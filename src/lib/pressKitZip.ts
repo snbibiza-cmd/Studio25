@@ -116,7 +116,7 @@ function studio25LogoSvg(primaryColor: string, accentColor: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
   <rect width="1200" height="280" fill="none"/>
-  <text x="600" y="155" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="136" letter-spacing="18" fill="${primaryColor}">STUDIO 25</text>
+  <text x="600" y="155" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="136" letter-spacing="18" fill="${primaryColor}">STUDIO25</text>
   <line x1="340" y1="194" x2="860" y2="194" stroke="${accentColor}" stroke-width="3"/>
   <text x="600" y="238" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="${accentColor}">CONCEPT · DESIGN · AUDIO · RELEASE</text>
 </svg>`;
@@ -127,7 +127,7 @@ function twnty5LogoSvg(primaryColor: string, accentColor: string): string {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
   <rect x="20" y="20" width="960" height="200" fill="none" stroke="${accentColor}" stroke-width="4"/>
   <text x="500" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="96" letter-spacing="14" fill="${primaryColor}">TWNTY5 RECORDS</text>
-  <text x="500" y="186" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="8" fill="${accentColor}">STUDIO 25 INDEPENDENT LABEL GROUP</text>
+  <text x="500" y="186" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="8" fill="${accentColor}">STUDIO25 INDEPENDENT LABEL GROUP</text>
 </svg>`;
 }
 
@@ -205,10 +205,10 @@ export async function downloadVectorLogosZip(): Promise<void> {
     name: 'README_Brand_Guidelines.txt',
     data: enc.encode(
       [
-        'STUDIO 25 — OFFICIAL BRAND & LABEL ASSETS',
+        'STUDIO25 — OFFICIAL BRAND & LABEL ASSETS',
         'Palette: Ivory (#ffffff) | Charcoal (#063439) | Champagne (#e18767) | Blue-Grey (#6394d0)',
         'Labels: TWNTY5 Records · Funky Gorilla Records · RE-LEX Records · Peppermint Clubbing Records · B8 Records',
-        'Website: studio25.com',
+        'Email: soundsbystudio25@gmail.com',
       ].join('\n')
     ),
   });

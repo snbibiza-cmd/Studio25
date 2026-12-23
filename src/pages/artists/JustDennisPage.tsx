@@ -15,7 +15,7 @@ const JUST_DENNIS_EPK: ArtistEpkConfig = {
   locationLine: 'Amsterdam · Ibiza · Beyond',
   experienceLine: '25+ years in music · 12 years in Ibiza club culture',
   introParagraphs: [
-    'Just Dennis is the founder of Studio 25 and a DJ and producer moving fluidly across Tech House, Melodic House, Funky House and Dance-Pop.',
+    'Just Dennis is the founder of STUDIO25 and a DJ and producer moving fluidly across Tech House, Melodic House, Funky House and Dance-Pop.',
     'With 25+ years in music and 12 years rooted in Ibiza club culture, his sets and productions balance warm groove, vocal energy and peak-time clarity — from Amsterdam, through Ibiza, to beyond.',
   ],
   liveSetsNote:

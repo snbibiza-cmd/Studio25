@@ -37,7 +37,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onToast })
     }
 
     setSubscribed(true);
-    onToast('Subscribed to Studio 25 updates');
+    onToast('Subscribed to STUDIO25 updates');
   };
 
   return (

@@ -105,8 +105,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   },
                   {
                     num: '04',
-                    title: 'Website & Catalogue',
-                    body: `${CONFIG.domain} — Explore releases on Spotify, Beatport and YouTube (@Studio25music).`,
+                    title: 'Catalogue & Streaming',
+                    body: 'Explore releases on Spotify, Beatport and YouTube (@Studio25music).',
                     action: () => onNavigate('/releases'),
                   },
                 ].map((row) => (
@@ -184,7 +184,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </h2>
                 <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#060707]/80 space-y-4">
                   <p>
-                    Studio 25 collects contact details and private project links strictly to respond
+                    STUDIO25 collects contact details and private project links strictly to respond
                     to production enquiries, evaluate demo submissions and coordinate hospitality or
                     label collaborations.
                   </p>
@@ -202,7 +202,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </h2>
                 <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#060707]/80 space-y-4">
                   <p>
-                    This website outlines Studio 25’s music production services, record labels,
+                    This website outlines STUDIO25’s music production services, record labels,
                     artist services and entertainment offerings.
                   </p>
                   <p>

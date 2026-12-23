@@ -87,7 +87,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
               </h1>
             </div>
             <p className="text-base leading-relaxed text-[#060707]/80 max-w-[46ch] m-0">
-              Studio 25 brings together a portfolio of independent record labels, each with its own
+              STUDIO25 brings together a portfolio of independent record labels, each with its own
               musical identity and creative direction.
             </p>
           </div>
@@ -385,14 +385,14 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   </span>
                   <div>
                     <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#e18767] mb-2">
-                      <span>Studio 25 Imprint</span>
+                      <span>STUDIO25 Imprint</span>
                       <span aria-hidden="true">·</span>
                       <span>
                         {activeLabelMeta.beatportId
                           ? `Beatport Label #${activeLabelMeta.beatportId}`
                           : activeLabelMeta.url?.includes('volumo.com')
                             ? 'Available on Volumo'
-                            : 'Studio 25 Label Archive'}
+                            : 'STUDIO25 Label Archive'}
                       </span>
                     </div>
                     <h2 className="font-serif-disp font-semibold text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.03] text-[#ffffff] m-0">
@@ -450,8 +450,8 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {imprintReleases.map((rel) => {
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {imprintReleases.slice(0, 6).map((rel) => {
                     const isCurrent = preview.currentId === rel.id;
                     const isPlaying = isCurrent && preview.playing;
                     const storeHref = rel.storeUrl || rel.spotify || rel.beatport || rel.apple || rel.amazon || null;
@@ -534,6 +534,28 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                     );
                   })}
                 </div>
+
+                {imprintReleases.length > 6 && activeLabelMeta.url && (
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border border-white/20 bg-[#060707]">
+                    <p className="text-sm text-[#ffffff]/90 m-0">
+                      Showing the first 6 releases from {activeLabelMeta.name}.{' '}
+                      {imprintReleases.length - 6} more on{' '}
+                      {activeLabelMeta.url.includes('volumo.com') ? 'Volumo' : 'Beatport'}.
+                    </p>
+                    <a
+                      href={activeLabelMeta.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 bg-[#e18767] hover:bg-[#1c7e81] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                    >
+                      <span>
+                        View rest on{' '}
+                        {activeLabelMeta.url.includes('volumo.com') ? 'Volumo' : 'Beatport'}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )}
               </div>
             </>
           )}
@@ -800,7 +822,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mt-16 pt-14 border-t border-[#060707]/12">
             <div className="max-w-[66ch]">
               <h2 className="font-serif-disp font-semibold text-3xl text-[#060707] mb-4">
-                Submitting Music to Studio 25 Labels
+                Submitting Music to STUDIO25 Labels
               </h2>
               <p className="text-base leading-relaxed text-[#060707]/80 m-0">
                 Our labels provide a platform for selected artists and producers to release music

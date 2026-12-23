@@ -28,7 +28,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
     const code = OFFER.code;
     const finish = () => {
       setCopied(true);
-      onToast(`${code} copied — 25% off everything at Studio 25`);
+      onToast(`${code} copied — 25% off everything at STUDIO25`);
       onCopyOffer?.(code);
       window.setTimeout(() => setCopied(false), 2600);
     };
@@ -46,7 +46,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-2 border-[#060707] bg-[#6394d0] text-[#060707] rounded-none p-7 sm:p-11 lg:p-14">
       <div className="lg:col-span-6">
         <p className="font-mono-code text-[11px] font-semibold tracking-[0.16em] uppercase text-[#060707] m-0">
-          STUDIO 25 OFFER
+          STUDIO25 OFFER
         </p>
 
         <h3 className="font-display font-bold text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-3 mb-4">
@@ -54,7 +54,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
         </h3>
 
         <p className="text-[16px] leading-relaxed text-[#060707] max-w-[46ch] m-0">
-          Because we are Studio 25, get 25% off all production, mixing, mastering, and artist
+          Because we are STUDIO25, get 25% off all production, mixing, mastering, and artist
           services — applied in full with no maximum discount cap.
         </p>
 
@@ -65,7 +65,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
         >
           <div>
             <span className="block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#060707] mb-1">
-              Studio 25 code
+              STUDIO25 code
             </span>
             <span className="font-mono-code text-lg font-semibold tracking-[0.14em] text-[#060707]">
               {OFFER.code}
@@ -131,7 +131,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
         </div>
 
         <p className="text-sm leading-relaxed text-[#060707]/80 mb-5">
-          Adjust the slider or enter your agreed budget to preview the 25% Studio 25 saving.
+          Adjust the slider or enter your agreed budget to preview the 25% STUDIO25 saving.
         </p>
 
         <div className="flex items-center gap-3 mb-4">
@@ -159,7 +159,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
           type="range"
           min={100}
           max={3000}
-          step={10}
+          step={1}
           value={sliderVal}
           onChange={(e) => setPriceInput(e.target.value)}
           className="s25-range"
@@ -191,7 +191,7 @@ export const OfferCalculator: React.FC<OfferCalculatorProps> = ({
             <span className="block font-serif-disp font-semibold text-2xl text-[#1c7e81] tabular-nums">
               −{money(q.disc)}
             </span>
-            <span className="block text-xs text-[#063439] mt-1">Studio 25 offer</span>
+            <span className="block text-xs text-[#063439] mt-1">STUDIO25 offer</span>
           </div>
           <div className="bg-[#FFFFFF] p-4">
             <span className="block text-[11px] uppercase tracking-[0.12em] text-[#063439] mb-1.5">

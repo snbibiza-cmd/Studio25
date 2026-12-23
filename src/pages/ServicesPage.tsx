@@ -117,7 +117,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               From sunset sessions to poolside experiences.
             </h2>
             <p className="text-base leading-relaxed text-[#060707]/80 m-0">
-              Studio 25 Entertainment connects music, artists and venues — crafting bespoke DJ
+              STUDIO25 Entertainment connects music, artists and venues — crafting bespoke DJ
               bookings, music programming, curated playlists and branded mixes for beach clubs,
               hotels and restaurants worldwide.
             </p>

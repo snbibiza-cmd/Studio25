@@ -164,7 +164,7 @@ export const Layout: React.FC<LayoutProps> = ({
               }
             }}
             className="inline-flex items-center shrink-0 hover:opacity-80 transition-opacity"
-            aria-label="Studio25 — Independent Music home"
+            aria-label="STUDIO25 — Independent Music home"
           >
             <BrandLogo variant="light" size="header" />
           </a>
@@ -173,10 +173,14 @@ export const Layout: React.FC<LayoutProps> = ({
           <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
             {SECTION_NAV.map((item) => {
               const active =
-                (item.id === 'music' && currentPath === '/music' && activeSection !== 'shop') ||
-                (item.id === 'shop' && (currentPath === '/shop' || activeSection === 'shop')) ||
-                (item.id === 'work-with-us' && currentPath === '/work-with-us') ||
-                activeSection === item.id;
+                currentPath === '/contact'
+                  ? item.id === 'contact'
+                  : (item.id === 'music' && currentPath === '/music' && activeSection !== 'shop') ||
+                    (item.id === 'shop' &&
+                      (currentPath === '/shop' ||
+                        (currentPath === '/music' && activeSection === 'shop'))) ||
+                    (item.id === 'work-with-us' && currentPath === '/work-with-us') ||
+                    (currentPath === '/' && activeSection === item.id);
               return (
                 <a
                   key={item.id}
@@ -290,10 +294,10 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="bg-[#063439] border-t border-[#060707]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
             <span className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767]">
-              Studio 25 Label Group
+              STUDIO25 Label Group
             </span>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
-              {LABELS.map((lab) =>
+              {LABELS.filter((lab) => lab.id !== 'peppermint' && lab.id !== 'relex').map((lab) =>
                 lab.url ? (
                   <a
                     key={lab.id}
@@ -329,7 +333,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   onNavigate('/');
                 }}
                 className="inline-flex items-center hover:opacity-85 transition-opacity mb-3"
-                aria-label="Studio25 home"
+                aria-label="STUDIO25 home"
               >
                 <BrandLogo variant="dark" size="footer" />
               </a>
@@ -340,7 +344,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 Amsterdam · Ibiza · Beyond
               </p>
               <p className="text-sm text-[#ffffff]/80 max-w-[46ch] m-0">
-                Five labels: TWNTY5 · Funky Gorilla · RE-LEX · Peppermint Clubbing · B8
+                Labels: TWNTY5 · Funky Gorilla · Peppermint Clubbing · B8
               </p>
             </div>
 
@@ -428,6 +432,33 @@ export const Layout: React.FC<LayoutProps> = ({
                   className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
                 >
                   <span>Beatport</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                </a>
+                <a
+                  href={CONFIG.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                >
+                  <span>Instagram</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                </a>
+                <a
+                  href={CONFIG.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                >
+                  <span>TikTok</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                </a>
+                <a
+                  href={CONFIG.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                >
+                  <span>Facebook</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
                 </a>
               </div>
