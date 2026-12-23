@@ -103,7 +103,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#060707]/25 text-[#060707] text-sm font-medium px-6 py-3 rounded-none hover:border-[#060707] transition-colors"
                 >
-                  Payhip Store <ArrowUpRight className="w-4 h-4" />
+                  Our Webshop <ArrowUpRight className="w-4 h-4" />
                 </a>
               )}
               <a

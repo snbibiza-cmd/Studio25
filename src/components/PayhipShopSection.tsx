@@ -73,21 +73,70 @@ export const PayhipShopSection: React.FC = () => {
       className="py-16 sm:py-24 bg-[#f5f6f7] text-[#060707] border-t-2 border-[#060707] scroll-mt-20"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="pb-8 border-b-2 border-[#060707] mb-10">
-          <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
-            DIRECT FROM STUDIO25
-          </p>
-          <h2
-            id="shop-heading"
-            className="font-display font-bold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-1.5 mb-3"
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b-2 border-[#060707] mb-8">
+          <div>
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
+              DIRECT FROM STUDIO25
+            </p>
+            <h2
+              id="shop-heading"
+              className="font-display font-bold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-1.5 mb-3"
+            >
+              Music Store
+            </h2>
+            <p className="text-[15.5px] leading-relaxed text-[#2b3438] max-w-[60ch] m-0">
+              Discover and purchase music directly from STUDIO25 and our artists. High-quality
+              downloads, exclusive releases and special bonus tracks you won&apos;t find on streaming
+              platforms. Every purchase directly supports independent music.
+            </p>
+          </div>
+          <a
+            href="https://payhip.com/Studio25"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 bg-[#060707] hover:bg-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap shrink-0"
           >
-            Music Store
-          </h2>
-          <p className="text-[15.5px] leading-relaxed text-[#2b3438] max-w-[60ch] m-0">
-            Discover and purchase music directly from STUDIO25 and our artists. High-quality
-            downloads, exclusive releases and special bonus tracks you won&apos;t find on streaming
-            platforms. Every purchase directly supports independent music.
-          </p>
+            <span>Open Our Webshop</span>
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* Featured Special Christmas Offer */}
+        <div className="border-2 border-[#060707] bg-[#063439] text-[#ffffff] p-5 sm:p-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 border-2 border-[#e18767] bg-[#060707] overflow-hidden">
+              <ReleaseCoverSVG
+                title="What Does Christmas Mean To You?"
+                artist="Brendan & Dennis"
+                label="TWNTY5 Records"
+                cat="TWNTY010"
+                artwork="art/TWNTY010.jpg"
+                fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
+                colors={['#063439', '#e18767']}
+              />
+            </div>
+            <div className="space-y-1.5 max-w-[58ch]">
+              <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] bg-[#e18767] text-[#060707] px-2.5 py-1">
+                Special Christmas Offer
+              </span>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#ffffff] m-0 leading-tight">
+                STUDIO25 Holiday Special
+              </h3>
+              <p className="text-sm sm:text-[15px] text-[#ffffff]/90 m-0 leading-relaxed">
+                Limited-time Christmas offer available directly from STUDIO25 in our webshop with
+                instant download access.
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://payhip.com/b/ZkKl1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-6 py-3 bg-[#e18767] hover:bg-[#ffffff] text-[#060707] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>View Christmas Offer</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -206,7 +255,16 @@ export const PayhipShopSection: React.FC = () => {
         </div>
 
         <p className="text-xs sm:text-sm text-[#063439] mt-8 mb-0">
-          Secure checkout and instant download via Payhip.
+          Secure checkout and instant download via{' '}
+          <a
+            href="https://payhip.com/Studio25"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-4 text-[#060707] hover:text-[#1c7e81]"
+          >
+            our webshop
+          </a>
+          .
         </p>
       </div>
     </section>

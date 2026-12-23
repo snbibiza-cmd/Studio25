@@ -249,7 +249,7 @@ export const JUST_DENNIS_PLATFORMS: PlatformLink[] = [
     note: 'Dead As Disko · Year in Review & charts',
     url: DEAD_AS_DISKO_BEATSTATS,
   },
-  { name: 'STUDIO25 Shop', note: 'Official Payhip store', url: JUST_DENNIS_STUDIO25_SHOP },
+  { name: 'STUDIO25 Shop', note: 'Official webshop', url: JUST_DENNIS_STUDIO25_SHOP },
   { name: 'SoundCloud', note: 'Sets, edits & previews', url: JUST_DENNIS_SOUNDCLOUD },
   {
     name: 'YouTube',
