@@ -123,11 +123,11 @@ export const CONFIG = {
 };
 
 export const STUDIO_STORY = {
-  eyebrow: 'Amsterdam · Ibiza · Beyond',
-  headline: 'From Amsterdam, through Ibiza, to beyond.',
+  eyebrow: 'Amsterdam · Ibiza · Worldwide',
+  headline: 'Everything Music. From Creation to Connection.',
   subheadline:
-    'Artists, releases and events from STUDIO25 — from Amsterdam, through Ibiza, to beyond.',
-  body: 'STUDIO25 draws on more than 25 years of music production, DJ culture and label work. The independent label family has been running since 2009 — from Amsterdam, through Ibiza, to beyond.',
+    'One creative partner. Everything music — production, labels, artist development, media and entertainment.',
+  body: 'STUDIO25 draws on more than 25 years of experience working with artists, producers, record labels and the international music industry. Established in 2008 — 145 releases and counting.',
 };
 
 export const COMPANY_DIVISIONS: CompanyDivision[] = [
@@ -1091,12 +1091,12 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
     desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
   },
   '/about': {
-    title: 'About STUDIO25 — Amsterdam · Ibiza · Beyond',
-    desc: 'From Amsterdam, through Ibiza, to beyond. STUDIO25 develops artists and releases across five independent imprints.',
+    title: 'About STUDIO25 — MUSIC. MEDIA. ENTERTAINMENT.',
+    desc: 'Established in 2008 with 25+ years of experience and 145 releases and counting. Amsterdam · Ibiza · Worldwide.',
   },
   '/services': {
-    title: 'Our Services — STUDIO25',
-    desc: 'Everything Music. Under One Roof. Artists, Business, Media, and Events.',
+    title: 'Services — STUDIO25 | Music. Media. Entertainment.',
+    desc: 'Everything Music. From Creation to Connection. Production, record labels, artist development, creative design & websites, marketing, business media and artist bookings.',
   },
   '/labels': {
     title: 'Our Labels — STUDIO25',
@@ -1112,7 +1112,7 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   },
   '/contact': {
     title: 'Contact — STUDIO25',
-    desc: 'Get in touch with STUDIO25 at soundsbystudio25@gmail.com for production enquiries, demos, licensing and hospitality events.',
+    desc: 'Seven tailored enquiry pathways for music production, demo submissions, artist development, websites & creative services, marketing, business projects and artist bookings.',
   },
   '/demos': {
     title: 'Send Us Your Demo — STUDIO25',
@@ -1132,7 +1132,7 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   },
   '/work-with-us': {
     title: 'Work With Us — STUDIO25',
-    desc: 'Production, mixing, mastering, demos, and bookings with 25% off everything using code STUDIO25.',
+    desc: 'Practical collaboration pathways for artists & producers, record labels, businesses & brands, venues & event organisers, and creative partners.',
   },
   '/shop': {
     title: 'Catalogue & Releases — STUDIO25',

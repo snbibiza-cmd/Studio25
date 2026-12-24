@@ -1,8 +1,8 @@
 export const STUDIO_IMAGES = {
-  heroSunset: '/src/assets/images/hero_ibiza_terrace_dj_1796889521305.jpg',
-  productionStudio: '/src/assets/images/amsterdam_collab_studio_1796890670977.jpg',
-  artistPortrait: '/src/assets/images/amsterdam_working_producer_1796890667559.jpg',
-  entertainmentClub: '/src/assets/images/entertainment_lady_dj_1796803845222.jpg',
-  oceanHorizon: '/src/assets/images/global_terrace_nightlife_1796889561480.jpg',
-  vinylLabels: '/src/assets/images/amsterdam_labels_releases_1796890669240.jpg',
+  heroSunset: '/src/assets/images/s25_studio_hero_int_1798075790851.jpg',
+  productionStudio: '/src/assets/images/s25_studio_desk_int_1798075792898.jpg',
+  artistPortrait: '/src/assets/images/s25_creative_desk_int_1798075795002.jpg',
+  entertainmentClub: '/src/assets/images/s25_video_edit_int_1798075794664.jpg',
+  oceanHorizon: '/src/assets/images/s25_office_contracts_1798075794115.jpg',
+  vinylLabels: '/src/assets/images/s25_contract_handshake_1798075793081.jpg',
 } as const;

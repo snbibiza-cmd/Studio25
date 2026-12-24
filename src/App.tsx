@@ -126,7 +126,7 @@ export default function App() {
       alternateName: 'TWNTY5 Records',
       description:
         'Independent Music & Creative Entertainment Company connecting artists, producers, labels and audiences worldwide.',
-      foundingDate: '2009',
+      foundingDate: '2008',
       sameAs: [
         CONFIG.beatportLabel,
         CONFIG.beatportFunkyGorilla,

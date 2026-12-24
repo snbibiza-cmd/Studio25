@@ -24,8 +24,9 @@ const SECTION_NAV: { id: string; label: string; href: string }[] = [
   { id: 'shop', label: 'Shop', href: '/music#shop' },
   { id: 'artists', label: 'Artists', href: '/music#artists' },
   { id: 'labels', label: 'Labels', href: '/music#labels' },
+  { id: 'services', label: 'Services', href: '/services' },
   { id: 'work-with-us', label: 'Work With Us', href: '/work-with-us' },
-  { id: 'contact', label: 'Contact', href: '/work-with-us#contact' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -170,12 +171,13 @@ export const Layout: React.FC<LayoutProps> = ({
           </a>
 
           {/* Zone 2: Exact single-line uppercase navigation */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7" aria-label="Primary">
             {SECTION_NAV.map((item) => {
               const active =
                 currentPath === '/contact'
                   ? item.id === 'contact'
-                  : (item.id === 'music' && currentPath === '/music' && activeSection !== 'shop') ||
+                  : (item.id === 'services' && currentPath === '/services') ||
+                    (item.id === 'music' && currentPath === '/music' && activeSection !== 'shop') ||
                     (item.id === 'shop' &&
                       (currentPath === '/shop' ||
                         (currentPath === '/music' && activeSection === 'shop'))) ||
@@ -268,11 +270,11 @@ export const Layout: React.FC<LayoutProps> = ({
                 Work With Us
               </a>
               <a
-                href="/work-with-us#contact"
+                href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
                   setMenuOpen(false);
-                  onNavigate('/work-with-us#contact');
+                  onNavigate('/contact');
                 }}
                 className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#060707] border border-[#060707] hover:bg-[#e18767] transition-colors cursor-pointer"
               >
@@ -364,6 +366,16 @@ export const Layout: React.FC<LayoutProps> = ({
                   Music
                 </a>
                 <a
+                  href="/services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/services');
+                  }}
+                  className="hover:text-[#6394d0] transition-colors"
+                >
+                  Services
+                </a>
+                <a
                   href="/work-with-us"
                   onClick={(e) => {
                     e.preventDefault();
@@ -384,10 +396,10 @@ export const Layout: React.FC<LayoutProps> = ({
                   Press Kit
                 </a>
                 <a
-                  href="/work-with-us#contact"
+                  href="/contact"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/work-with-us#contact');
+                    onNavigate('/contact');
                   }}
                   className="hover:text-[#6394d0] transition-colors"
                 >

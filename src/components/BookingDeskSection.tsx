@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Disc3, RotateCcw } from 'lucide-react';
-import { CONFIG, LABELS, OFFER, makeRef } from '../data/studioData';
+import { CONFIG, OFFER, makeRef } from '../data/studioData';
+import { ARTIST_BOOKING_OPTIONS, LABEL_FAMILY_DISPLAY } from '../data/servicesData';
 
 interface BookingDeskSectionProps {
   prefillOfferCode?: string;
@@ -23,16 +24,8 @@ const DESK_MODES: { id: DeskMode; label: string; subtitle: string }[] = [
   {
     id: 'hospitality',
     label: 'Bookings & Venues',
-    subtitle: 'Book Just Dennis or curated STUDIO25 DJ programming for clubs & hospitality.',
+    subtitle: 'Book STUDIO25 roster artists or curated DJ programming for clubs & hospitality.',
   },
-];
-
-const BUDGET_OPTIONS = [
-  'Standard Production Package (€499)',
-  'Custom Production Scope (With Promo Code)',
-  'Label Demo Submission (Royalty / Release Agreement)',
-  'Club / Beach Club DJ Set (€1,500 – €3,000)',
-  'Festival / Hospitality Residency (Custom Proposal)',
 ];
 
 const VERIFIED_CHANNELS = [
@@ -52,9 +45,9 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
   const [mode, setMode] = useState<DeskMode>('demo');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [targetLabel, setTargetLabel] = useState(LABELS[0].name);
+  const [targetLabel, setTargetLabel] = useState(LABEL_FAMILY_DISPLAY[0]);
+  const [selectedArtist, setSelectedArtist] = useState(ARTIST_BOOKING_OPTIONS[0]);
   const [linkOrLocation, setLinkOrLocation] = useState('');
-  const [budget, setBudget] = useState(BUDGET_OPTIONS[0]);
   const [notes, setNotes] = useState('');
   const [offerCode, setOfferCode] = useState(prefillOfferCode);
   const [error, setError] = useState('');
@@ -65,7 +58,6 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
     if (prefillOfferCode) {
       setMode('production');
       setOfferCode(prefillOfferCode);
-      setBudget(BUDGET_OPTIONS[1]);
     }
   }, [prefillOfferCode]);
 
@@ -104,7 +96,8 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
       `STUDIO25 — ${activeLabel.toUpperCase()}`,
       `Reference: ${refId}`,
       `From: ${name.trim()} (${email.trim()})`,
-      mode === 'demo' ? `Target Imprint: ${targetLabel}` : `Scope / Tier: ${budget}`,
+      mode === 'demo' ? `Target Imprint: ${targetLabel}` : '',
+      mode === 'hospitality' ? `Artist / Programming: ${selectedArtist}` : '',
       mode === 'demo'
         ? `Private Link: ${linkOrLocation.trim()}`
         : `Venue / Reference: ${linkOrLocation.trim()}`,
@@ -337,8 +330,12 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {mode === 'demo' ? (
+                <div
+                  className={`grid grid-cols-1 gap-4 ${
+                    mode === 'demo' || mode === 'hospitality' ? 'sm:grid-cols-2' : ''
+                  }`}
+                >
+                  {mode === 'demo' && (
                     <div>
                       <label
                         htmlFor="desk-label"
@@ -352,30 +349,32 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                         onChange={(e) => setTargetLabel(e.target.value)}
                         className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
                       >
-                        {LABELS.map((l) => (
-                          <option key={l.id} value={l.name}>
-                            {l.name}
+                        {LABEL_FAMILY_DISPLAY.map((labelName) => (
+                          <option key={labelName} value={labelName}>
+                            {labelName}
                           </option>
                         ))}
                       </select>
                     </div>
-                  ) : (
+                  )}
+
+                  {mode === 'hospitality' && (
                     <div>
                       <label
-                        htmlFor="desk-budget"
+                        htmlFor="desk-artist"
                         className="block text-xs font-medium text-[#060707] mb-1.5"
                       >
-                        Package / Fee Scope
+                        Artist / Programming
                       </label>
                       <select
-                        id="desk-budget"
-                        value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
+                        id="desk-artist"
+                        value={selectedArtist}
+                        onChange={(e) => setSelectedArtist(e.target.value)}
                         className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
                       >
-                        {BUDGET_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
+                        {ARTIST_BOOKING_OPTIONS.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
                           </option>
                         ))}
                       </select>

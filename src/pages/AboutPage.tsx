@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { WHY_STUDIO_25 } from '../data/studioData';
+import { STUDIO25_BRAND } from '../data/servicesData';
+import { WhyStudio25Section } from '../components/WhyStudio25Section';
+import { MusicJourneySection } from '../components/MusicJourneySection';
 
 interface AboutPageProps {
   onNavigate: (to: string) => void;
@@ -8,162 +10,121 @@ interface AboutPageProps {
 
 const TIMELINE = [
   {
+    year: '2008',
+    title: 'Established',
+    desc: 'STUDIO25 begins bringing independent music production, DJ culture and label expertise together.',
+  },
+  {
     year: '2009',
-    title: 'Founded',
-    desc: 'Early electronic productions and the opening of the TWNTY5 Records catalogue.',
+    title: 'Catalogue Launch',
+    desc: 'The earliest digital releases launch under the independent TWNTY5 Records catalogue.',
   },
   {
     year: '2010',
     title: 'International Growth',
-    desc: 'Expanding digital distribution with independent artists worldwide.',
+    desc: 'Expanding digital distribution with independent artists and producers worldwide.',
   },
   {
     year: '2020',
-    title: 'Label Portfolio',
-    desc: 'Multiple imprints built around House, Deep House, Tech House and Melodic House.',
+    title: 'Label Family Expansion',
+    desc: 'A multi-imprint network covering House, Deep House, Tech House, Progressive, Afro House and Nu Disco.',
   },
   {
-    year: '2026',
-    title: 'Five Independent Imprints',
-    desc: 'Production, artist services, record labels and entertainment under one roof.',
-  },
-  {
-    year: '2027',
-    title: 'Rolling Pipeline',
-    desc: 'Upcoming singles and full-length artist campaigns preparing for release.',
+    year: 'Today',
+    title: '145 Releases & Counting',
+    desc: 'Seven integrated divisions across music, media and entertainment under one creative roof.',
   },
 ];
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <>
-      <section className="bg-[#ffffff] text-[#060707] pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-[#060707]/10">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-[70ch]">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-              About STUDIO25
+    <div className="bg-[#F3F0E9] text-[#25282B]">
+      <section className="pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-[#25282B]/12">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-[68ch] space-y-5">
+            <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.18em] text-[#B69A70] m-0">
+              About {STUDIO25_BRAND.wordmark} · {STUDIO25_BRAND.pillars}
             </p>
-            <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#060707] mt-3 mb-5">
-              Independent by Nature. Driven by Music.
+            <h1 className="font-serif-disp font-semibold text-[clamp(2.4rem,5vw,4.25rem)] leading-[1.02] tracking-[-0.025em] text-[#25282B] m-0 [text-wrap:balance]">
+              {STUDIO25_BRAND.headline}
             </h1>
-            <div className="space-y-4 text-[16px] leading-relaxed text-[#060707]/80 max-w-[58ch]">
-              <p className="m-0">
-                STUDIO25 is an independent music company built around creativity, production
-                and the development of music and artists.
-              </p>
-              <p className="m-0">
-                Since 2009, we have been building music projects, developing artists and creating
-                opportunities across the international electronic music scene.
-              </p>
-              <p className="m-0">
-                With a background in music production, record labels, artist development and
-                digital distribution, we bring creative ideas and professional expertise together
-                under one roof.
-              </p>
-              <p className="m-0">
-                From the first production idea to the final release, we help turn musical
-                ambitions into finished projects.
-              </p>
+            <div className="space-y-4 text-[16px] leading-[1.7] text-[#25282B]/80 max-w-[58ch]">
+              {STUDIO25_BRAND.intro.map((p) => (
+                <p key={p} className="m-0">
+                  {p}
+                </p>
+              ))}
             </div>
-            <p className="font-serif-disp font-semibold text-2xl text-[#060707] mt-6 mb-0">
-              Amsterdam · Ibiza · Beyond.
+            <p className="font-serif-disp font-semibold text-2xl text-[#25282B] pt-2 m-0">
+              {STUDIO25_BRAND.positioning}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <WhyStudio25Section />
+
+      <MusicJourneySection onNavigate={onNavigate} showHeaderLink />
+
+      <section className="py-16 sm:py-24 bg-[#FFFFFF] text-[#25282B] border-t border-[#25282B]/12">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5">
+            <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.18em] text-[#B69A70] m-0">
+              Milestones
+            </p>
+            <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#25282B] mt-2.5 mb-4">
+              Established in 2008. Built for the long term.
+            </h2>
+            <p className="text-[15.5px] leading-relaxed text-[#25282B]/78 max-w-[44ch] m-0">
+              {STUDIO25_BRAND.subline}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#063439]/12 border border-[#060707]/12 rounded-none overflow-hidden mt-12">
-            {[
-              { value: '2009', label: 'Independent since' },
-              { value: 'Five', label: 'Independent record labels' },
-              { value: 'Global', label: 'Digital distribution' },
-              { value: 'One Roof', label: 'Production, labels & events' },
-            ].map((s) => (
-              <div key={s.label} className="bg-[#FFFFFF] p-6 sm:p-7">
-                <span className="block font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] leading-none">
-                  {s.value}
+          <div className="lg:col-span-7 border-b border-[#25282B]/14">
+            {TIMELINE.map((item) => (
+              <div
+                key={item.year}
+                className="grid grid-cols-[72px_1fr] gap-4 py-5 border-t border-[#25282B]/14"
+              >
+                <span className="font-mono-code text-xs font-medium text-[#B69A70] pt-1 tabular-nums">
+                  {item.year}
                 </span>
-                <span className="block text-xs text-[#063439] mt-2.5">{s.label}</span>
+                <div>
+                  <h3 className="font-serif-disp font-semibold text-xl text-[#25282B] m-0 mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#25282B]/76 m-0">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 bg-[#FFFFFF] text-[#060707]">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-6">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-              Why STUDIO25?
-            </p>
-            <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] mt-2 mb-5">
-              Experience. Creativity. Professionalism.
-            </h2>
-            <ul className="divide-y divide-[#060707]/10 m-0 p-0 list-none text-[15px] text-[#060707]">
-              {WHY_STUDIO_25.map((item, idx) => (
-                <li key={item} className="py-3 flex items-baseline gap-3">
-                  <span className="font-mono-code text-xs text-[#1c7e81] tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-base text-[#060707]/80 mt-5 mb-0">
-              We combine independent thinking with professional execution.
-            </p>
-          </div>
-
-          <div className="lg:col-span-6">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-              Milestones
-            </p>
-            <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] mt-2 mb-5">
-              Building Since 2009
-            </h2>
-            <div className="border-b border-[#060707]/12">
-              {TIMELINE.map((item) => (
-                <div
-                  key={item.year}
-                  className="grid grid-cols-[64px_1fr] gap-4 py-4 border-t border-[#060707]/12"
-                >
-                  <span className="font-mono-code text-xs text-[#1c7e81] pt-1 tabular-nums">
-                    {item.year}
-                  </span>
-                  <div>
-                    <h3 className="font-serif-disp font-semibold text-xl text-[#060707] m-0 mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#060707]/80 m-0">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20 bg-[#6394d0]/15/55 text-[#060707] border-t border-[#060707]/10">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <section className="py-16 sm:py-20 bg-[#25282B] text-[#F3F0E9]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+            <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.18em] text-[#B69A70] m-0">
               Work With Us
             </p>
-            <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] mt-2 mb-2">
+            <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#F3F0E9] mt-2 mb-2">
               Let’s Create Something Together.
             </h2>
-            <p className="text-base text-[#060707]/80 max-w-[52ch] m-0">
-              Start with a production brief or send us your latest demo to audition for our labels.
+            <p className="text-[15.5px] text-[#F3F0E9]/78 max-w-[52ch] m-0">
+              Explore all seven business divisions or start a tailored enquiry with STUDIO25.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href="/production"
+              href="/services"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/production');
+                onNavigate('/services');
               }}
-              className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-6 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[46px] bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
             >
-              Start Your Project <ArrowUpRight className="w-4 h-4" />
+              <span>Explore Services</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href="/contact"
@@ -171,13 +132,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate('/contact');
               }}
-              className="inline-flex items-center gap-2 border border-[#060707]/25 text-[#060707] text-sm font-medium px-6 py-3.5 rounded-none hover:border-[#060707] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[46px] border border-[#F3F0E9]/30 hover:border-[#F3F0E9] text-[#F3F0E9] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
             >
-              Contact STUDIO25
+              <span>Contact STUDIO25</span>
             </a>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };

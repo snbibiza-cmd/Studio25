@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
-import { LABELS, OFFER, makeRef, money, normCode, quote } from '../data/studioData';
+import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
+import { CONFIG, LABELS, OFFER, makeRef, money, normCode, quote } from '../data/studioData';
+import {
+  ARTIST_BOOKING_OPTIONS,
+  ENQUIRY_PATHWAYS,
+  EnquiryPathwayId,
+  LABEL_FAMILY_DISPLAY,
+  resolveEnquiryPathway,
+} from '../data/servicesData';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 const URL_RE = /^(https?:\/\/|www\.)[^\s]+\.[a-z]{2,}/i;
@@ -731,9 +738,9 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
             className="w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b border-[#060707]/22 py-2.5 focus:outline-none focus:border-[#063439]"
           >
             <option value="">No preference — best fit across STUDIO25</option>
-            {LABELS.map((l) => (
-              <option key={l.id} value={l.name}>
-                {l.name}
+            {LABEL_FAMILY_DISPLAY.map((labelName) => (
+              <option key={labelName} value={labelName}>
+                {labelName}
               </option>
             ))}
           </select>
@@ -832,37 +839,217 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
   );
 };
 
+const CREATIVE_SCOPES = [
+  'Artist / DJ website',
+  'Record label website',
+  'Electronic press kit (EPK)',
+  'Logo & visual identity',
+  'Single / EP / album artwork',
+  'Music video & digital content',
+  'Complete online identity',
+];
+
+const MARKETING_FOCUSES = [
+  'Release marketing strategy',
+  'Digital promotional campaign',
+  'Social media & teaser content',
+  'Streaming platform presentation',
+  'YouTube & video promotion',
+  'Press kit & newsletter assets',
+];
+
+const BUSINESS_SCOPES = [
+  'Custom music for brand / campaign',
+  'Sonic branding & musical identity',
+  'Music licensing & clearance support',
+  'Hospitality / retail music curation',
+  'Curated playlists & branded DJ mixes',
+  'Audio for video, film or podcasts',
+  'Ongoing music consultancy',
+];
+
+const TIMELINE_OPTIONS = [
+  'As soon as possible',
+  '1–3 months',
+  '3–6 months',
+  'Later this year',
+  'Flexible',
+];
+
+const fieldInput =
+  'w-full text-[15px] text-[#25282B] placeholder-[#25282B]/40 bg-transparent border-0 border-b py-2.5 focus:outline-none transition-colors';
+
+const fieldSelect =
+  'w-full text-[15px] text-[#25282B] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none transition-colors';
+
 export const ContactForm: React.FC<FormProps> = ({
   onNavigate,
   onToast,
   initialEnquiryType = '',
 }) => {
-  const [enquiryType, setEnquiryType] = useState(initialEnquiryType);
+  const [pathwayId, setPathwayId] = useState<EnquiryPathwayId | ''>(() =>
+    resolveEnquiryPathway(initialEnquiryType)
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [org, setOrg] = useState('');
+  const [country, setCountry] = useState('');
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
+
+  // Conditional fields: Music Production
+  const [prodGenre, setProdGenre] = useState('');
+  const [prodStage, setProdStage] = useState('');
+  const [prodTimeline, setProdTimeline] = useState('');
+  const [prodLink, setProdLink] = useState('');
+
+  // Conditional fields: Record Label / Demo Submission
+  const [demoArtist, setDemoArtist] = useState('');
+  const [demoTitle, setDemoTitle] = useState('');
+  const [demoLink, setDemoLink] = useState('');
+  const [demoGenre, setDemoGenre] = useState('');
+  const [demoLabel, setDemoLabel] = useState('');
+
+  // Conditional fields: Artist Development
+  const [devArtist, setDevArtist] = useState('');
+  const [devStage, setDevStage] = useState('');
+  const [devLinks, setDevLinks] = useState('');
+
+  // Conditional fields: Website Design & Creative Services
+  const [creativeScope, setCreativeScope] = useState<string[]>([]);
+  const [creativeLink, setCreativeLink] = useState('');
+  const [creativeTimeline, setCreativeTimeline] = useState('');
+
+  // Conditional fields: Music Marketing
+  const [mktProject, setMktProject] = useState('');
+  const [mktFocus, setMktFocus] = useState<string[]>([]);
+  const [mktDateOrLink, setMktDateOrLink] = useState('');
+
+  // Conditional fields: Business & Media Projects
+  const [bizCompany, setBizCompany] = useState('');
+  const [bizScope, setBizScope] = useState('');
+  const [bizTimeline, setBizTimeline] = useState('');
+
+  // Conditional fields: Artist Bookings & Entertainment (NO fee or budget fields)
+  const [bookingArtist, setBookingArtist] = useState('');
+  const [bookingVenue, setBookingVenue] = useState('');
+  const [bookingDate, setBookingDate] = useState('');
+  const [bookingEventType, setBookingEventType] = useState('');
+
   const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [submission, setSubmission] = useState<{
+    ref: string;
+    recipient: string;
+    subject: string;
+    summary: string;
+  } | null>(null);
 
   useEffect(() => {
-    if (initialEnquiryType) {
-      setEnquiryType(initialEnquiryType);
-      setErrors((err) => ({ ...err, type: false }));
+    const resolved = resolveEnquiryPathway(initialEnquiryType);
+    if (resolved) {
+      setPathwayId(resolved);
+      setErrors((err) => ({ ...err, pathway: false }));
     }
   }, [initialEnquiryType]);
+
+  const activePathway = ENQUIRY_PATHWAYS.find((p) => p.id === pathwayId) || null;
+
+  const toggleMulti = (
+    value: string,
+    setter: React.Dispatch<React.SetStateAction<string[]>>
+  ) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  };
+
+  const clearError = (key: string) => {
+    if (errors[key]) {
+      setErrors((prev) => ({ ...prev, [key]: false }));
+    }
+  };
+
+  const buildSummary = (ref: string) => {
+    const pathwayLabel = activePathway?.label || 'General Enquiry';
+    const lines = [
+      `STUDIO25 — ${pathwayLabel.toUpperCase()}`,
+      `Reference: ${ref}`,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      country.trim() ? `Location / Timezone: ${country.trim()}` : '',
+    ];
+
+    if (pathwayId === 'production') {
+      lines.push(
+        prodGenre ? `Genre: ${prodGenre}` : '',
+        prodStage ? `Project Stage: ${prodStage}` : '',
+        prodTimeline ? `Target Timeline: ${prodTimeline}` : '',
+        prodLink.trim() ? `Demo / Reference Link: ${prodLink.trim()}` : ''
+      );
+    } else if (pathwayId === 'demo') {
+      lines.push(
+        `Artist / Project: ${demoArtist.trim()}`,
+        `Track Title: ${demoTitle.trim()}`,
+        `Private Streaming Link: ${demoLink.trim()}`,
+        demoGenre ? `Genre: ${demoGenre}` : '',
+        `Preferred Label: ${demoLabel || 'Best fit across STUDIO25 label family'}`
+      );
+    } else if (pathwayId === 'development') {
+      lines.push(
+        devArtist.trim() ? `Artist / Project: ${devArtist.trim()}` : '',
+        devStage ? `Career Stage: ${devStage}` : '',
+        devLinks.trim() ? `Music / Profile Links: ${devLinks.trim()}` : ''
+      );
+    } else if (pathwayId === 'creative') {
+      lines.push(
+        creativeScope.length ? `Services Needed: ${creativeScope.join(', ')}` : '',
+        creativeLink.trim() ? `Current Website / Reference: ${creativeLink.trim()}` : '',
+        creativeTimeline ? `Target Timeline: ${creativeTimeline}` : ''
+      );
+    } else if (pathwayId === 'marketing') {
+      lines.push(
+        mktProject.trim() ? `Artist / Release: ${mktProject.trim()}` : '',
+        mktFocus.length ? `Focus Areas: ${mktFocus.join(', ')}` : '',
+        mktDateOrLink.trim() ? `Release Date / Link: ${mktDateOrLink.trim()}` : ''
+      );
+    } else if (pathwayId === 'business') {
+      lines.push(
+        bizCompany.trim() ? `Company / Brand / Venue: ${bizCompany.trim()}` : '',
+        bizScope ? `Project Focus: ${bizScope}` : '',
+        bizTimeline ? `Target Timeline: ${bizTimeline}` : ''
+      );
+    } else if (pathwayId === 'bookings') {
+      lines.push(
+        `Artist / Programming Selection: ${bookingArtist}`,
+        bookingEventType ? `Event Type: ${bookingEventType}` : '',
+        `Venue / City: ${bookingVenue.trim()}`,
+        bookingDate.trim() ? `Event Date(s): ${bookingDate.trim()}` : ''
+      );
+    }
+
+    lines.push('', 'Details:', message.trim());
+    return lines.filter((line, idx) => line !== '' || idx === lines.length - 3).join('\n');
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, boolean> = {
-      type: !enquiryType,
+      pathway: !pathwayId,
       name: !name.trim(),
       email: !email.trim() || !EMAIL_RE.test(email.trim()),
       message: !message.trim(),
       consent: !consent,
     };
+
+    if (pathwayId === 'demo') {
+      nextErrors.demoArtist = !demoArtist.trim();
+      nextErrors.demoTitle = !demoTitle.trim();
+      nextErrors.demoLink = !demoLink.trim() || !URL_RE.test(demoLink.trim());
+    }
+
+    if (pathwayId === 'bookings') {
+      nextErrors.bookingArtist = !bookingArtist;
+      nextErrors.bookingVenue = !bookingVenue.trim();
+    }
+
     setErrors(nextErrors);
     const badCount = Object.values(nextErrors).filter(Boolean).length;
     if (badCount > 0) {
@@ -870,48 +1057,125 @@ export const ContactForm: React.FC<FormProps> = ({
       return;
     }
 
-    setSubmitting(true);
-    const ref = makeRef('MSG');
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmittedRef(ref);
-      onToast(`Enquiry received · ${ref}`);
-    }, 550);
+    const prefixMap: Record<EnquiryPathwayId, string> = {
+      production: 'PROD',
+      demo: 'DEMO',
+      development: 'DEV',
+      creative: 'WEB',
+      marketing: 'MKT',
+      business: 'BIZ',
+      bookings: 'BOOK',
+    };
+    const ref = makeRef(pathwayId ? prefixMap[pathwayId] : 'MSG');
+    const recipient = CONFIG.emails.general || 'soundsbystudio25@gmail.com';
+    const subject = `STUDIO25 — ${activePathway?.label || 'Enquiry'} (${ref})`;
+    const summary = buildSummary(ref);
+
+    setSubmission({ ref, recipient, subject, summary });
+    onToast(`Enquiry brief ready · ${ref}`);
   };
 
-  if (submittedRef) {
+  const handleCopySummary = async () => {
+    if (!submission) return;
+    try {
+      await navigator.clipboard.writeText(submission.summary);
+      setCopied(true);
+      onToast('Enquiry summary copied');
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      onToast('Clipboard unavailable — please select text manually');
+    }
+  };
+
+  const handleReset = () => {
+    setSubmission(null);
+    setCopied(false);
+    setErrors({});
+    setMessage('');
+    setConsent(false);
+  };
+
+  if (submission) {
+    const mailtoHref = `mailto:${submission.recipient}?subject=${encodeURIComponent(
+      submission.subject
+    )}&body=${encodeURIComponent(submission.summary)}`;
+
     return (
       <div
         role="status"
         aria-live="polite"
-        className="border border-[#060707]/15 rounded-none p-7 sm:p-11 bg-[#FFFFFF] text-[#060707] shadow-[0_2px_16px_rgba(6,7,7,0.04)]"
+        className="border border-[#25282B]/14 bg-[#FFFFFF] text-[#25282B] p-7 sm:p-10 space-y-6"
       >
-        <div className="w-11 h-11 rounded-none bg-[#e18767]/20 text-[#1c7e81] flex items-center justify-center mb-5">
-          <Check className="w-5 h-5" />
+        <div className="flex items-start gap-4">
+          <div className="w-10 h-10 bg-[#DCE5E8] text-[#25282B] flex items-center justify-center shrink-0">
+            <Check className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#B69A70] m-0">
+              Enquiry Prepared · {submission.ref}
+            </p>
+            <h3 className="font-serif-disp font-semibold text-3xl text-[#25282B] m-0 mt-1">
+              Your brief is ready to send
+            </h3>
+            <p className="text-sm leading-relaxed text-[#25282B]/78 mt-2 mb-0 max-w-[56ch]">
+              Send this structured enquiry directly to{' '}
+              <strong className="text-[#25282B] font-medium">{submission.recipient}</strong> using
+              your email app, or copy the brief summary below.
+            </p>
+          </div>
         </div>
-        <h3 className="font-serif-disp text-3xl text-[#060707] m-0">Enquiry received</h3>
-        <p className="text-base leading-relaxed text-[#060707]/80 mt-3 max-w-[54ch]">
-          Thank you for getting in touch with STUDIO25. A member of our team will respond within two
-          working days.
-        </p>
-        <div className="border border-[#060707]/15 rounded-none px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#ffffff]">
-          <span className="text-xs uppercase tracking-[0.14em] text-[#063439]">Reference</span>
-          <strong className="font-mono-code text-base tracking-[0.1em] text-[#060707]">
-            {submittedRef}
-          </strong>
-        </div>
-        <div className="flex flex-wrap gap-3 mt-6">
+
+        <pre className="p-5 border border-[#25282B]/12 bg-[#F3F0E9] font-mono-code text-xs text-[#25282B] whitespace-pre-wrap leading-relaxed m-0 overflow-x-auto">
+          {submission.summary}
+        </pre>
+
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/');
-            }}
-            className="inline-flex items-center gap-1.5 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors"
+            href={mailtoHref}
+            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
           >
-            Back to Home
+            <span>Open in Email App</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
+          <button
+            type="button"
+            onClick={handleCopySummary}
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 border border-[#25282B]/25 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Copy Summary</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 border border-[#25282B]/18 hover:border-[#25282B] text-[#25282B]/80 font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>New Enquiry</span>
+          </button>
         </div>
+
+        <p className="text-xs text-[#25282B]/60 m-0 pt-2 border-t border-[#25282B]/10">
+          Note: Sending happens through your email client to {submission.recipient} — nothing is
+          stored on an external server. Need to browse services again?{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate('/services')}
+            className="underline underline-offset-2 text-[#25282B] hover:text-[#B69A70] cursor-pointer"
+          >
+            Return to Services
+          </button>
+          .
+        </p>
       </div>
     );
   }
@@ -920,51 +1184,67 @@ export const ContactForm: React.FC<FormProps> = ({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-[#FFFFFF] text-[#060707] rounded-none p-6 sm:p-10 border border-[#060707]/12 shadow-[0_2px_16px_rgba(6,7,7,0.04)]"
+      className="bg-[#FFFFFF] text-[#25282B] p-6 sm:p-10 border border-[#25282B]/14 space-y-6"
     >
-      <div className="mb-6">
-        <label htmlFor="c-type" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-          Enquiry Type *
+      {/* Enquiry Pathway Selector */}
+      <div>
+        <label
+          htmlFor="c-type"
+          className="block font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] text-[#25282B]/70 mb-2"
+        >
+          Enquiry Pathway *
         </label>
         <select
           id="c-type"
-          value={enquiryType}
+          value={pathwayId}
           onChange={(e) => {
-            setEnquiryType(e.target.value);
-            setErrors((err) => ({ ...err, type: false }));
+            setPathwayId(e.target.value as EnquiryPathwayId | '');
+            clearError('pathway');
           }}
-          className={`w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
-            errors.type ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+          className={`${fieldSelect} ${
+            errors.pathway ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
           }`}
         >
-          <option value="">Select an enquiry route…</option>
-          <option>Production enquiry</option>
-          <option>Artist services</option>
-          <option>Label submission &amp; distribution</option>
-          <option>Entertainment &amp; hospitality</option>
-          <option>Business &amp; collaboration</option>
-          <option>General enquiry</option>
+          <option value="">Select what you would like to discuss…</option>
+          {ENQUIRY_PATHWAYS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.label}
+            </option>
+          ))}
         </select>
-        {errors.type && (
-          <span className="block text-xs text-[#9F2E1E] mt-1">Choose an enquiry type</span>
+        {errors.pathway && (
+          <span className="block text-xs text-[#9F2E1E] mt-1.5">
+            Please choose an enquiry pathway
+          </span>
+        )}
+        {activePathway && (
+          <p className="text-xs leading-relaxed text-[#25282B]/70 mt-2 mb-0">
+            {activePathway.description}
+          </p>
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+      {/* Shared Contact Details */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="c-name" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-            Name *
+          <label
+            htmlFor="c-name"
+            className="block font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] text-[#25282B]/70 mb-1.5"
+          >
+            Your Name *
           </label>
           <input
             id="c-name"
             value={name}
             onChange={(e) => {
               setName(e.target.value);
-              setErrors((err) => ({ ...err, name: false }));
+              clearError('name');
             }}
-            placeholder="Your name"
+            placeholder="Full name"
             autoComplete="name"
-            className={`${inputBase} ${errors.name ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+            className={`${fieldInput} ${
+              errors.name ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
+            }`}
           />
           {errors.name && (
             <span className="block text-xs text-[#9F2E1E] mt-1">Please enter your name</span>
@@ -972,7 +1252,10 @@ export const ContactForm: React.FC<FormProps> = ({
         </div>
 
         <div>
-          <label htmlFor="c-email" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label
+            htmlFor="c-email"
+            className="block font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] text-[#25282B]/70 mb-1.5"
+          >
             Email *
           </label>
           <input
@@ -981,11 +1264,13 @@ export const ContactForm: React.FC<FormProps> = ({
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
-              setErrors((err) => ({ ...err, email: false }));
+              clearError('email');
             }}
             placeholder="you@email.com"
             autoComplete="email"
-            className={`${inputBase} ${errors.email ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+            className={`${fieldInput} ${
+              errors.email ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
+            }`}
           />
           {errors.email && (
             <span className="block text-xs text-[#9F2E1E] mt-1">Enter a valid email address</span>
@@ -993,45 +1278,602 @@ export const ContactForm: React.FC<FormProps> = ({
         </div>
       </div>
 
-      <div className="mb-6">
-        <label htmlFor="c-org" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-          Artist / Label / Hospitality Venue
+      {/* CONDITIONAL FIELDS: Music Production */}
+      {pathwayId === 'production' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Production Details
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-prod-genre" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Genre / Style
+              </label>
+              <select
+                id="c-prod-genre"
+                value={prodGenre}
+                onChange={(e) => setProdGenre(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select a genre…</option>
+                {GENRE_OPTIONS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="c-prod-stage" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Current Stage
+              </label>
+              <select
+                id="c-prod-stage"
+                value={prodStage}
+                onChange={(e) => setProdStage(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select project stage…</option>
+                <option>Initial idea or concept</option>
+                <option>Vocal recording / acapella</option>
+                <option>Unfinished demo</option>
+                <option>Complete track (mixing &amp; mastering)</option>
+                <option>Remix / rework / alternative version</option>
+              </select>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-prod-link" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Demo or Reference Link
+              </label>
+              <input
+                id="c-prod-link"
+                value={prodLink}
+                onChange={(e) => setProdLink(e.target.value)}
+                placeholder="Private SoundCloud / Dropbox / Spotify link"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+            <div>
+              <label htmlFor="c-prod-timeline" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Target Timeline
+              </label>
+              <select
+                id="c-prod-timeline"
+                value={prodTimeline}
+                onChange={(e) => setProdTimeline(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select a timeframe…</option>
+                {TIMELINE_OPTIONS.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CONDITIONAL FIELDS: Record Label / Demo Submission */}
+      {pathwayId === 'demo' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Demo Submission Details
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-demo-artist" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Artist / Project Name *
+              </label>
+              <input
+                id="c-demo-artist"
+                value={demoArtist}
+                onChange={(e) => {
+                  setDemoArtist(e.target.value);
+                  clearError('demoArtist');
+                }}
+                placeholder="Your artist name"
+                className={`${fieldInput} ${
+                  errors.demoArtist ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
+                }`}
+              />
+              {errors.demoArtist && (
+                <span className="block text-xs text-[#9F2E1E] mt-1">Required</span>
+              )}
+            </div>
+            <div>
+              <label htmlFor="c-demo-title" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Track Title *
+              </label>
+              <input
+                id="c-demo-title"
+                value={demoTitle}
+                onChange={(e) => {
+                  setDemoTitle(e.target.value);
+                  clearError('demoTitle');
+                }}
+                placeholder="Track or working title"
+                className={`${fieldInput} ${
+                  errors.demoTitle ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
+                }`}
+              />
+              {errors.demoTitle && (
+                <span className="block text-xs text-[#9F2E1E] mt-1">Required</span>
+              )}
+            </div>
+          </div>
+          <div>
+            <label htmlFor="c-demo-link" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+              Private Streaming Link *
+            </label>
+            <input
+              id="c-demo-link"
+              value={demoLink}
+              onChange={(e) => {
+                setDemoLink(e.target.value);
+                clearError('demoLink');
+              }}
+              placeholder="https://soundcloud.com/yourname/private-demo"
+              className={`${fieldInput} ${
+                errors.demoLink ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
+              }`}
+            />
+            {errors.demoLink && (
+              <span className="block text-xs text-[#9F2E1E] mt-1">
+                Enter a valid URL starting with https://
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-demo-genre" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Genre
+              </label>
+              <select
+                id="c-demo-genre"
+                value={demoGenre}
+                onChange={(e) => setDemoGenre(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select a genre…</option>
+                {GENRE_OPTIONS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="c-demo-label" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Preferred Label
+              </label>
+              <select
+                id="c-demo-label"
+                value={demoLabel}
+                onChange={(e) => setDemoLabel(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Best fit across STUDIO25 label family</option>
+                {LABEL_FAMILY_DISPLAY.map((labelName) => (
+                  <option key={labelName} value={labelName}>
+                    {labelName}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CONDITIONAL FIELDS: Artist Development */}
+      {pathwayId === 'development' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Artist Development Details
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-dev-artist" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Artist / Project Name
+              </label>
+              <input
+                id="c-dev-artist"
+                value={devArtist}
+                onChange={(e) => setDevArtist(e.target.value)}
+                placeholder="Your artist project"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+            <div>
+              <label htmlFor="c-dev-stage" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Current Stage
+              </label>
+              <select
+                id="c-dev-stage"
+                value={devStage}
+                onChange={(e) => setDevStage(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select current stage…</option>
+                <option>Emerging artist / new project</option>
+                <option>Releasing independently</option>
+                <option>Established artist seeking new direction</option>
+                <option>Producer building an artist identity</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label htmlFor="c-dev-links" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+              Spotify, Social or Website Links
+            </label>
+            <input
+              id="c-dev-links"
+              value={devLinks}
+              onChange={(e) => setDevLinks(e.target.value)}
+              placeholder="Optional links to existing music or profiles"
+              className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* CONDITIONAL FIELDS: Website Design & Creative Services */}
+      {pathwayId === 'creative' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Creative &amp; Website Details
+          </p>
+          <div>
+            <span className="block text-xs font-medium text-[#25282B]/80 mb-2.5">
+              What do you need?
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {CREATIVE_SCOPES.map((item) => {
+                const selected = creativeScope.includes(item);
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleMulti(item, setCreativeScope)}
+                    className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      selected
+                        ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
+                        : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/60'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-cre-link" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Current Website / Reference Link
+              </label>
+              <input
+                id="c-cre-link"
+                value={creativeLink}
+                onChange={(e) => setCreativeLink(e.target.value)}
+                placeholder="Optional URL or inspiration"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+            <div>
+              <label htmlFor="c-cre-time" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Target Launch Window
+              </label>
+              <select
+                id="c-cre-time"
+                value={creativeTimeline}
+                onChange={(e) => setCreativeTimeline(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select a timeframe…</option>
+                {TIMELINE_OPTIONS.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CONDITIONAL FIELDS: Music Marketing */}
+      {pathwayId === 'marketing' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Marketing &amp; Promotion Details
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-mkt-proj" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Artist / Label / Release Name
+              </label>
+              <input
+                id="c-mkt-proj"
+                value={mktProject}
+                onChange={(e) => setMktProject(e.target.value)}
+                placeholder="Upcoming single, EP or artist campaign"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+            <div>
+              <label htmlFor="c-mkt-date" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Release Date or Link
+              </label>
+              <input
+                id="c-mkt-date"
+                value={mktDateOrLink}
+                onChange={(e) => setMktDateOrLink(e.target.value)}
+                placeholder="Target date or streaming link"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+          </div>
+          <div>
+            <span className="block text-xs font-medium text-[#25282B]/80 mb-2.5">
+              Campaign Focus
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {MARKETING_FOCUSES.map((item) => {
+                const selected = mktFocus.includes(item);
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleMulti(item, setMktFocus)}
+                    className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      selected
+                        ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
+                        : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/60'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CONDITIONAL FIELDS: Business & Media Projects */}
+      {pathwayId === 'business' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Business &amp; Media Details
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="c-biz-co" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Company / Brand / Venue
+              </label>
+              <input
+                id="c-biz-co"
+                value={bizCompany}
+                onChange={(e) => setBizCompany(e.target.value)}
+                placeholder="Organisation or venue name"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+            <div>
+              <label htmlFor="c-biz-scope" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+                Project Focus
+              </label>
+              <select
+                id="c-biz-scope"
+                value={bizScope}
+                onChange={(e) => setBizScope(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select project focus…</option>
+                {BUSINESS_SCOPES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label htmlFor="c-biz-time" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+              Target Timeline
+            </label>
+            <select
+              id="c-biz-time"
+              value={bizTimeline}
+              onChange={(e) => setBizTimeline(e.target.value)}
+              className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+            >
+              <option value="">Select a timeframe…</option>
+              {TIMELINE_OPTIONS.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
+
+      {/* CONDITIONAL FIELDS: Artist Bookings & Entertainment (NO fee / budget questions) */}
+      {pathwayId === 'bookings' && (
+        <div className="pt-5 border-t border-[#25282B]/12 space-y-6">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] m-0">
+            Artist Booking &amp; Event Details
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label
+                htmlFor="c-book-artist"
+                className="block text-xs font-medium text-[#25282B]/80 mb-1.5"
+              >
+                Artist / Programming Selection *
+              </label>
+              <select
+                id="c-book-artist"
+                value={bookingArtist}
+                onChange={(e) => {
+                  setBookingArtist(e.target.value);
+                  clearError('bookingArtist');
+                }}
+                className={`${fieldSelect} ${
+                  errors.bookingArtist
+                    ? 'border-[#9F2E1E]'
+                    : 'border-[#25282B]/25 focus:border-[#B69A70]'
+                }`}
+              >
+                <option value="">Select an option…</option>
+                {ARTIST_BOOKING_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              {errors.bookingArtist && (
+                <span className="block text-xs text-[#9F2E1E] mt-1">
+                  Please select an artist or programming option
+                </span>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="c-book-type"
+                className="block text-xs font-medium text-[#25282B]/80 mb-1.5"
+              >
+                Event / Venue Type
+              </label>
+              <select
+                id="c-book-type"
+                value={bookingEventType}
+                onChange={(e) => setBookingEventType(e.target.value)}
+                className={`${fieldSelect} border-[#25282B]/25 focus:border-[#B69A70]`}
+              >
+                <option value="">Select venue or event type…</option>
+                <option>Beach club / sunset session</option>
+                <option>Hotel, lounge or restaurant</option>
+                <option>Club night / international guest set</option>
+                <option>Private event or celebration</option>
+                <option>Brand launch or corporate event</option>
+                <option>Seasonal residency / programming</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label
+                htmlFor="c-book-venue"
+                className="block text-xs font-medium text-[#25282B]/80 mb-1.5"
+              >
+                Venue, City &amp; Country *
+              </label>
+              <input
+                id="c-book-venue"
+                value={bookingVenue}
+                onChange={(e) => {
+                  setBookingVenue(e.target.value);
+                  clearError('bookingVenue');
+                }}
+                placeholder="e.g. Ibiza, Amsterdam or venue name"
+                className={`${fieldInput} ${
+                  errors.bookingVenue
+                    ? 'border-[#9F2E1E]'
+                    : 'border-[#25282B]/25 focus:border-[#B69A70]'
+                }`}
+              />
+              {errors.bookingVenue && (
+                <span className="block text-xs text-[#9F2E1E] mt-1">
+                  Please share the venue or city
+                </span>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="c-book-date"
+                className="block text-xs font-medium text-[#25282B]/80 mb-1.5"
+              >
+                Event Date(s) or Season
+              </label>
+              <input
+                id="c-book-date"
+                value={bookingDate}
+                onChange={(e) => setBookingDate(e.target.value)}
+                placeholder="e.g. Summer 2027 or specific date"
+                className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Location */}
+      <div>
+        <label
+          htmlFor="c-country"
+          className="block font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] text-[#25282B]/70 mb-1.5"
+        >
+          Country / Timezone (Optional)
         </label>
         <input
-          id="c-org"
-          value={org}
-          onChange={(e) => setOrg(e.target.value)}
-          placeholder="Optional"
-          className={`${inputBase} border-[#060707]/22 focus:border-[#063439]`}
+          id="c-country"
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
+          placeholder="Where are you based?"
+          className={`${fieldInput} border-[#25282B]/25 focus:border-[#B69A70]`}
         />
       </div>
 
-      <div className="mb-6">
-        <label htmlFor="c-msg" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-          Message *
+      {/* Message */}
+      <div>
+        <label
+          htmlFor="c-msg"
+          className="block font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] text-[#25282B]/70 mb-1.5"
+        >
+          Project Details &amp; Message *
         </label>
         <textarea
           id="c-msg"
           value={message}
           onChange={(e) => {
             setMessage(e.target.value);
-            setErrors((err) => ({ ...err, message: false }));
+            clearError('message');
           }}
-          rows={3}
-          placeholder="Tell us about your project, release or event."
-          className={`w-full text-[15px] text-[#060707] placeholder-[#1c7e81] bg-transparent border-0 border-b py-2.5 resize-y focus:outline-none ${
-            errors.message ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+          rows={4}
+          placeholder={
+            pathwayId === 'bookings'
+              ? 'Tell us about the atmosphere, set length, schedule and venue.'
+              : pathwayId === 'demo'
+                ? 'Tell us briefly about the track, BPM, vocal clearance and release goals.'
+                : 'Tell us about your project, goals and how STUDIO25 can help.'
+          }
+          className={`w-full text-[15px] text-[#25282B] placeholder-[#25282B]/40 bg-transparent border-0 border-b py-2.5 resize-y focus:outline-none ${
+            errors.message ? 'border-[#9F2E1E]' : 'border-[#25282B]/25 focus:border-[#B69A70]'
           }`}
         />
         {errors.message && (
-          <span className="block text-xs text-[#9F2E1E] mt-1">Please add a message</span>
+          <span className="block text-xs text-[#9F2E1E] mt-1">
+            Please add a short message about your enquiry
+          </span>
         )}
       </div>
 
+      {/* Consent */}
       <label
         htmlFor="c-consent"
-        className={`flex items-start gap-3 text-xs leading-relaxed mb-6 cursor-pointer ${
-          errors.consent ? 'text-[#9F2E1E]' : 'text-[#060707]/80'
+        className={`flex items-start gap-3 text-xs leading-relaxed cursor-pointer ${
+          errors.consent ? 'text-[#9F2E1E]' : 'text-[#25282B]/78'
         }`}
       >
         <input
@@ -1040,24 +1882,25 @@ export const ContactForm: React.FC<FormProps> = ({
           checked={consent}
           onChange={(e) => {
             setConsent(e.target.checked);
-            setErrors((err) => ({ ...err, consent: false }));
+            clearError('consent');
           }}
-          className="mt-0.5 accent-[#063439]"
+          className="mt-0.5 accent-[#25282B]"
         />
-        <span>I agree that STUDIO25 may contact me regarding this enquiry. *</span>
+        <span>I agree that STUDIO25 may respond to me regarding this enquiry. *</span>
       </label>
 
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <p className="text-xs text-[#063439] max-w-[36ch] m-0">
-          For tracks ready to audition, use the Demo tab or Demos page so your streaming link
-          reaches our listening team directly.
+      {/* Submit */}
+      <div className="flex items-center justify-between gap-4 flex-wrap pt-2 border-t border-[#25282B]/12">
+        <p className="text-xs text-[#25282B]/65 max-w-[38ch] m-0">
+          Prepares a structured enquiry brief for{' '}
+          {CONFIG.emails.general || 'soundsbystudio25@gmail.com'}.
         </p>
         <button
           type="submit"
-          disabled={submitting}
-          className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-7 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-2 min-h-[48px] bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-7 py-3 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          {submitting ? 'Sending…' : 'Contact STUDIO25'} <ArrowUpRight className="w-4 h-4" />
+          <span>Prepare Enquiry Brief</span>
+          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </form>

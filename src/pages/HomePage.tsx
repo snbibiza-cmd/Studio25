@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Disc3, Pause, Play, Radio, Sliders, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Pause, Play, X } from 'lucide-react';
 import { ROSTER_SPOTIFY_TRACKS } from '../data/artistsData';
 import {
   ALL_RELEASES,
@@ -17,6 +17,8 @@ import {
 } from '../data/youtubeData';
 import { PreviewState } from '../lib/audioPreview';
 import { ReleaseCoverSVG } from '../components/Artwork';
+import { ServicesOverviewSection } from '../components/ServicesOverviewSection';
+import { MusicJourneySection } from '../components/MusicJourneySection';
 
 interface HomePageProps {
   onNavigate: (to: string) => void;
@@ -28,27 +30,6 @@ type ShowcaseTab = 'latest' | 'remixes';
 
 const SPOTLIGHT_COVER_FALLBACK =
   'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023b22e322fea1bbb7e004876c';
-
-const SERVICES_STRIP = [
-  {
-    num: '01',
-    title: 'Custom Production',
-    desc: 'Full productions, ghost production, songwriting, arrangements and vocal editing built from idea to master.',
-    icon: Disc3,
-  },
-  {
-    num: '02',
-    title: 'Mixing & Mastering',
-    desc: 'Club-tested and streaming-ready mixes and masters engineered for clarity, punch and loudness.',
-    icon: Sliders,
-  },
-  {
-    num: '03',
-    title: 'Worldwide Label Release',
-    desc: 'Release planning, artwork and global distribution to Spotify, Apple Music, Beatport, Amazon and more.',
-    icon: Radio,
-  },
-];
 
 function cleanVideoTitle(raw: string): string {
   return raw
@@ -846,67 +827,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
         </section>
       )}
 
-      {/* 4. COMPACT 3-COLUMN BUSINESS & SERVICES STRIP */}
-      <section
-        id="studio-services"
-        aria-labelledby="studio-services-heading"
-        className="w-full bg-[#ffffff] text-[#060707] py-16 sm:py-20"
-      >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2 border-[#060707] mb-8">
-            <div>
-              <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-                Business &amp; Services
-              </p>
-              <h2
-                id="studio-services-heading"
-                className="font-display font-bold text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.04] tracking-[-0.02em] text-[#060707] mt-1.5 mb-0"
-              >
-                From Studio Idea to Global Release
-              </h2>
-            </div>
-
-            <a
-              href="/work-with-us"
-              onClick={(e) => handleNav(e, '/work-with-us')}
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-none bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] font-mono-code text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Work with us</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 border-2 border-[#060707] bg-[#ffffff]">
-            {SERVICES_STRIP.map((service, idx) => {
-              const Icon = service.icon;
-              return (
-                <article
-                  key={service.num}
-                  className={`p-6 sm:p-8 flex flex-col justify-between gap-5 ${
-                    idx < 2 ? 'border-b-2 md:border-b-0 md:border-r-2 border-[#060707]' : ''
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono-code text-xs font-semibold tracking-[0.12em] text-[#1c7e81] tabular-nums">
-                      {service.num}
-                    </span>
-                    <Icon className="w-5 h-5 text-[#063439] shrink-0" aria-hidden="true" />
-                  </div>
-
-                  <div>
-                    <h3 className="font-display font-bold text-2xl leading-tight text-[#060707] m-0 mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-[15px] leading-relaxed text-[#2b3438] m-0">
-                      {service.desc}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 4. EXPANDED SERVICES OVERVIEW (7 BUSINESS DIVISIONS) & 6-STAGE JOURNEY */}
+      <ServicesOverviewSection onNavigate={onNavigate} />
+      <MusicJourneySection onNavigate={onNavigate} showHeaderLink />
     </>
   );
 };
