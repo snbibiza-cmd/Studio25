@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Disc3, RotateCcw } from 'lucide-react';
-import { CONFIG, OFFER, makeRef } from '../data/studioData';
+import { CONFIG, makeRef } from '../data/studioData';
 import { ARTIST_BOOKING_OPTIONS, LABEL_FAMILY_DISPLAY } from '../data/servicesData';
 
 interface BookingDeskSectionProps {
-  prefillOfferCode?: string;
   onToast: (msg: string) => void;
 }
 
@@ -39,7 +38,6 @@ const VERIFIED_CHANNELS = [
 ];
 
 export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
-  prefillOfferCode = '',
   onToast,
 }) => {
   const [mode, setMode] = useState<DeskMode>('demo');
@@ -49,17 +47,9 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
   const [selectedArtist, setSelectedArtist] = useState(ARTIST_BOOKING_OPTIONS[0]);
   const [linkOrLocation, setLinkOrLocation] = useState('');
   const [notes, setNotes] = useState('');
-  const [offerCode, setOfferCode] = useState(prefillOfferCode);
   const [error, setError] = useState('');
   const [generatedBrief, setGeneratedBrief] = useState<string | null>(null);
   const [briefCopied, setBriefCopied] = useState(false);
-
-  useEffect(() => {
-    if (prefillOfferCode) {
-      setMode('production');
-      setOfferCode(prefillOfferCode);
-    }
-  }, [prefillOfferCode]);
 
   const handleGenerateBrief = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +91,6 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
       mode === 'demo'
         ? `Private Link: ${linkOrLocation.trim()}`
         : `Venue / Reference: ${linkOrLocation.trim()}`,
-      offerCode.trim() ? `Promo Code: ${offerCode.trim().toUpperCase()}` : '',
       `Notes: ${notes.trim()}`,
     ].filter(Boolean);
 
@@ -410,26 +399,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   </div>
                 </div>
 
-                {mode === 'production' && (
-                  <div>
-                    <label
-                      htmlFor="desk-promo"
-                      className="block text-xs font-medium text-[#060707] mb-1.5"
-                    >
-                      STUDIO25 Discount Code (Optional)
-                    </label>
-                    <input
-                      id="desk-promo"
-                      type="text"
-                      value={offerCode}
-                      onChange={(e) => setOfferCode(e.target.value)}
-                      placeholder={OFFER.code}
-                      className="w-full min-h-[42px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 font-mono-code text-xs uppercase text-[#060707] focus:outline-none focus:border-[#063439]"
-                    />
-                  </div>
-                )}
-
-                <div>
+<div>
                   <label
                     htmlFor="desk-notes"
                     className="block text-xs font-medium text-[#060707] mb-1.5"
