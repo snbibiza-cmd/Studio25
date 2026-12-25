@@ -123,11 +123,11 @@ export const CONFIG = {
 };
 
 export const STUDIO_STORY = {
-  eyebrow: 'Amsterdam · Ibiza · Worldwide',
+  eyebrow: 'Independent · International · Worldwide',
   headline: 'Everything Music. From Creation to Connection.',
   subheadline:
     'One creative partner. Everything music — production, labels, artist development, media and entertainment.',
-  body: 'STUDIO25 draws on more than 25 years of experience working with artists, producers, record labels and the international music industry. Established in 2008 — 145 releases and counting.',
+  body: 'STUDIO25 brings together music production, record labels, artist development and creative services for artists and businesses worldwide. Established in 2008 — 145 releases and counting.',
 };
 
 export const COMPANY_DIVISIONS: CompanyDivision[] = [
@@ -159,7 +159,7 @@ export const COMPANY_DIVISIONS: CompanyDivision[] = [
 
 export const OFFER = {
   code: 'STUDIO25',
-  rate: 0.25,
+  rate: 0.30,
   cap: null as number | null,
   advance: 0.5,
   standardPackage: 499,
