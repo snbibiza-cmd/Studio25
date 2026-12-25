@@ -156,7 +156,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
         </div>
       </section>
 
-      {/* Starters + Introductory Offer Package */}
+      {/* Production package and project starting points */}
       <section className="py-16 sm:py-24 bg-[#6394d0]/15/55 text-[#060707] border-y border-[#060707]/10">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="mb-12">
