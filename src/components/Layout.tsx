@@ -134,7 +134,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#ffffff] text-[#060707] ${
+      className={`min-h-screen flex flex-col bg-[#ffffff] text-[#25282B] ${
         dockVisible ? 'pb-[72px]' : ''
       }`}
     >
@@ -144,13 +144,13 @@ export const Layout: React.FC<LayoutProps> = ({
           e.preventDefault();
           scrollToSection('news', '#news');
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] bg-[#060707] text-[#ffffff] px-4 py-2 text-xs font-semibold uppercase"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] bg-[#25282B] text-[#ffffff] px-4 py-2 text-xs font-semibold uppercase"
       >
         Skip to releases
       </a>
 
       {/* Bold Black Wordmark on Pure White Masthead — Dead Oceans Style */}
-      <header className="sticky top-0 left-0 right-0 z-[150] bg-[#ffffff] border-b border-[#060707]">
+      <header className="sticky top-0 left-0 right-0 z-[150] bg-[#ffffff] border-b border-[#25282B]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-8">
           {/* Zone 1: Bold Black Display Wordmark */}
           <a
@@ -194,13 +194,13 @@ export const Layout: React.FC<LayoutProps> = ({
                   }}
                   aria-current={active ? 'location' : undefined}
                   className={`relative py-1.5 font-mono-code text-[12px] font-medium uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-colors ${
-                    active ? 'text-[#060707]' : 'text-[#063439] hover:text-[#1c7e81]'
+                    active ? 'text-[#25282B]' : 'text-[#25282B] hover:text-[#B69A70]'
                   }`}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[#060707] transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[#25282B] transition-transform duration-200 origin-left ${
                       active ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -217,7 +217,7 @@ export const Layout: React.FC<LayoutProps> = ({
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex items-center gap-1.5 border border-[#060707] text-[#060707] font-mono-code text-[11px] font-semibold uppercase px-3 py-2 hover:bg-[#060707] hover:text-[#ffffff] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="md:hidden inline-flex items-center gap-1.5 border border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase px-3 py-2 hover:bg-[#25282B] hover:text-[#ffffff] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               <span>{menuOpen ? 'Close' : 'Menu'}</span>
@@ -228,7 +228,7 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* Teal Scroll Progress Hairline */}
         <div
           aria-hidden="true"
-          className="h-[3px] bg-[#1c7e81] transition-transform duration-150 origin-left"
+          className="h-[3px] bg-[#B69A70] transition-transform duration-150 origin-left"
           style={{ transform: `scaleX(${scrollProgress / 100})` }}
         />
 
@@ -236,7 +236,7 @@ export const Layout: React.FC<LayoutProps> = ({
         {menuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="md:hidden border-t border-[#060707] bg-[#ffffff] px-4 py-4 space-y-1 shadow-xl"
+            className="md:hidden border-t border-[#25282B] bg-[#ffffff] px-4 py-4 space-y-1 shadow-xl"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col">
               {SECTION_NAV.map((item) => (
@@ -248,10 +248,10 @@ export const Layout: React.FC<LayoutProps> = ({
                     setMenuOpen(false);
                     onNavigate(item.href);
                   }}
-                  className="flex items-center justify-between min-h-[46px] px-2 font-sans font-semibold text-base uppercase tracking-[0.04em] text-[#060707] hover:text-[#1c7e81] border-b border-[#060707]/15 transition-colors"
+                  className="flex items-center justify-between min-h-[46px] px-2 font-sans font-semibold text-base uppercase tracking-[0.04em] text-[#25282B] hover:text-[#B69A70] border-b border-[#25282B]/15 transition-colors"
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true" className="text-[#1c7e81]">
+                  <span aria-hidden="true" className="text-[#B69A70]">
                     →
                   </span>
                 </a>
@@ -265,7 +265,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   setMenuOpen(false);
                   onNavigate('/work-with-us');
                 }}
-                className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#ffffff] bg-[#060707] hover:bg-[#1c7e81] transition-colors cursor-pointer"
+                className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#ffffff] bg-[#25282B] hover:bg-[#B69A70] transition-colors cursor-pointer"
               >
                 Work With Us
               </a>
@@ -276,7 +276,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   setMenuOpen(false);
                   onNavigate('/contact');
                 }}
-                className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#060707] border border-[#060707] hover:bg-[#e18767] transition-colors cursor-pointer"
+                className="w-full min-h-[46px] inline-flex items-center justify-center font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[#25282B] border border-[#25282B] hover:bg-[#B69A70] transition-colors cursor-pointer"
               >
                 Contact
               </a>
@@ -286,16 +286,16 @@ export const Layout: React.FC<LayoutProps> = ({
       </header>
 
       {/* Main Content */}
-      <main id="main" className="flex-1 bg-[#ffffff]">
+      <main id="main" className="flex-1 bg-[#F3F0E9]">
         {children}
       </main>
 
       {/* Dead Oceans Corporate Footer */}
-      <footer className="bg-[#060707] text-[#ffffff]">
+      <footer className="bg-[#25282B] text-[#ffffff]">
         {/* Deep Teal Label Group Ribbon */}
-        <div className="bg-[#063439] border-t border-[#060707]">
+        <div className="bg-[#25282B] border-t border-[#25282B]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-            <span className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767]">
+            <span className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#B69A70]">
               STUDIO25 Label Group
             </span>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
@@ -306,7 +306,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     href={lab.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#ffffff]/90 hover:text-[#e18767] transition-colors whitespace-nowrap"
+                    className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#ffffff]/90 hover:text-[#B69A70] transition-colors whitespace-nowrap"
                   >
                     {lab.name}
                   </a>
@@ -315,7 +315,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     key={lab.id}
                     type="button"
                     onClick={() => scrollToSection('labels', '/labels')}
-                    className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#ffffff]/90 hover:text-[#e18767] transition-colors whitespace-nowrap cursor-pointer"
+                    className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#ffffff]/90 hover:text-[#B69A70] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     {lab.name}
                   </button>
@@ -342,8 +342,8 @@ export const Layout: React.FC<LayoutProps> = ({
               <p className="text-sm font-medium text-[#ffffff] m-0">
                 STUDIO25 — Independent Music &amp; Creative Entertainment Company
               </p>
-              <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#6394d0] mt-2 mb-3">
-                Amsterdam · Ibiza · Beyond
+              <p className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#B69A70] mt-2 mb-3">
+                Independent Music · Creative Culture · Worldwide
               </p>
               <p className="text-sm text-[#ffffff]/80 max-w-[46ch] m-0">
                 Labels: TWNTY5 · Funky Gorilla · Peppermint Clubbing · B8
@@ -351,7 +351,7 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             <div className="md:col-span-3">
-              <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767] mb-4">
+              <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#B69A70] mb-4">
                 Navigate
               </h4>
               <nav className="flex flex-col gap-2.5 text-sm text-[#ffffff]/85" aria-label="Footer navigation">
@@ -361,7 +361,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     e.preventDefault();
                     onNavigate('/music');
                   }}
-                  className="hover:text-[#6394d0] transition-colors"
+                  className="hover:text-[#B69A70] transition-colors"
                 >
                   Music
                 </a>
@@ -371,7 +371,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     e.preventDefault();
                     onNavigate('/services');
                   }}
-                  className="hover:text-[#6394d0] transition-colors"
+                  className="hover:text-[#B69A70] transition-colors"
                 >
                   Services
                 </a>
@@ -381,7 +381,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     e.preventDefault();
                     onNavigate('/work-with-us');
                   }}
-                  className="hover:text-[#6394d0] transition-colors"
+                  className="hover:text-[#B69A70] transition-colors"
                 >
                   Work With Us
                 </a>
@@ -391,7 +391,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     e.preventDefault();
                     onNavigate('/work-with-us#press-kit');
                   }}
-                  className="hover:text-[#6394d0] transition-colors"
+                  className="hover:text-[#B69A70] transition-colors"
                 >
                   Press Kit
                 </a>
@@ -401,7 +401,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     e.preventDefault();
                     onNavigate('/contact');
                   }}
-                  className="hover:text-[#6394d0] transition-colors"
+                  className="hover:text-[#B69A70] transition-colors"
                 >
                   Contact
                 </a>
@@ -409,13 +409,13 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             <div className="md:col-span-3">
-              <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#e18767] mb-4">
+              <h4 className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#B69A70] mb-4">
                 Connect
               </h4>
               <div className="flex flex-col gap-2.5 text-sm text-[#ffffff]/85">
                 <a
                   href={`mailto:${CONFIG.emails.general}`}
-                  className="font-mono-code text-xs text-[#e18767] hover:text-[#ffffff] transition-colors break-all"
+                  className="font-mono-code text-xs text-[#B69A70] hover:text-[#ffffff] transition-colors break-all"
                 >
                   {CONFIG.emails.general}
                 </a>
@@ -423,55 +423,55 @@ export const Layout: React.FC<LayoutProps> = ({
                   href={CONFIG.youtubeChannel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#B69A70] transition-colors"
                 >
                   <span>@Studio25music</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" />
                 </a>
                 <a
                   href={CONFIG.spotifyArtist}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#B69A70] transition-colors"
                 >
                   <span>Spotify</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" />
                 </a>
                 <a
                   href={CONFIG.beatportLabel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#B69A70] transition-colors"
                 >
                   <span>Beatport</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" />
                 </a>
                 <a
                   href={CONFIG.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#B69A70] transition-colors"
                 >
                   <span>Instagram</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" />
                 </a>
                 <a
                   href={CONFIG.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#B69A70] transition-colors"
                 >
                   <span>TikTok</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" />
                 </a>
                 <a
                   href={CONFIG.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#6394d0] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#B69A70] transition-colors"
                 >
                   <span>Facebook</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" />
                 </a>
               </div>
             </div>
@@ -510,18 +510,18 @@ export const Layout: React.FC<LayoutProps> = ({
         <div
           role="region"
           aria-label="Persistent audio player"
-          className="fixed bottom-0 inset-x-0 z-[260] border-t-2 border-[#e18767] bg-[#060707] text-[#ffffff]"
+          className="fixed bottom-0 inset-x-0 z-[260] border-t-2 border-[#B69A70] bg-[#25282B] text-[#ffffff]"
         >
-          <div className="h-[3px] w-full bg-[#063439]">
+          <div className="h-[3px] w-full bg-[#25282B]">
             <div
-              className="h-full bg-[#e18767] transition-[width] duration-150"
+              className="h-full bg-[#B69A70] transition-[width] duration-150"
               style={{ width: `${Math.min(100, Math.max(0, preview.progress * 100)).toFixed(2)}%` }}
             />
           </div>
 
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-2.5 flex items-center justify-start gap-3 sm:gap-5">
             <div className="flex items-center gap-3 min-w-0 flex-1 max-w-[300px]">
-              <div className="w-10 h-10 overflow-hidden border border-white/25 bg-[#063439] shrink-0">
+              <div className="w-10 h-10 overflow-hidden border border-white/25 bg-[#25282B] shrink-0">
                 <ReleaseCoverSVG
                   title={preview.track.title}
                   artist={preview.track.artist}
@@ -537,7 +537,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <p className="text-xs sm:text-sm font-bold uppercase tracking-[-0.01em] text-[#ffffff] m-0 truncate">
                   {preview.track.title}
                 </p>
-                <p className="font-mono-code text-[10.5px] text-[#6394d0] m-0 truncate tabular-nums">
+                <p className="font-mono-code text-[10.5px] text-[#B69A70] m-0 truncate tabular-nums">
                   {preview.track.artist} · {preview.track.label}
                   {preview.track.cat ? ` · ${preview.track.cat}` : ''}
                 </p>
@@ -549,7 +549,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 type="button"
                 onClick={onPrevDock}
                 aria-label="Previous preview track"
-                className="hidden sm:inline-flex items-center justify-center w-9 h-9 border border-white/25 hover:border-[#6394d0] text-[#ffffff] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center justify-center w-9 h-9 border border-white/25 hover:border-[#B69A70] text-[#ffffff] transition-colors cursor-pointer"
               >
                 <SkipBack className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -557,7 +557,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 type="button"
                 onClick={onToggleDock}
                 aria-label={preview.playing ? 'Pause audio preview' : 'Play audio preview'}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 bg-[#e18767] hover:bg-[#1c7e81] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 bg-[#B69A70] hover:bg-[#B69A70] text-[#25282B] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase transition-colors cursor-pointer"
               >
                 {preview.playing ? (
                   <>
@@ -575,7 +575,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 type="button"
                 onClick={onNextDock}
                 aria-label="Next preview track"
-                className="hidden sm:inline-flex items-center justify-center w-9 h-9 border border-white/25 hover:border-[#6394d0] text-[#ffffff] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center justify-center w-9 h-9 border border-white/25 hover:border-[#B69A70] text-[#ffffff] transition-colors cursor-pointer"
               >
                 <SkipForward className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -585,10 +585,10 @@ export const Layout: React.FC<LayoutProps> = ({
                   href={trackStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden lg:inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 border border-white/25 hover:border-[#e18767] font-mono-code text-[11px] uppercase text-[#ffffff] transition-colors whitespace-nowrap"
+                  className="hidden lg:inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 border border-white/25 hover:border-[#B69A70] font-mono-code text-[11px] uppercase text-[#ffffff] transition-colors whitespace-nowrap"
                 >
                   <span>{trackStoreLabel}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#e18767]" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" aria-hidden="true" />
                 </a>
               )}
 
@@ -611,7 +611,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 value={Math.min(100, Math.max(0, preview.progress * 100))}
                 onChange={(e) => onSeekDock(Number(e.target.value) / 100)}
                 aria-label="Seek audio preview"
-                className="w-full accent-[#e18767] cursor-pointer h-1.5"
+                className="w-full accent-[#B69A70] cursor-pointer h-1.5"
               />
               <span className="font-mono-code text-[11px] text-[#ffffff]/85 tabular-nums whitespace-nowrap shrink-0">
                 {formatAudioTime(preview.currentTimeSec)} / {formatAudioTime(preview.durationSec)}
@@ -627,7 +627,7 @@ export const Layout: React.FC<LayoutProps> = ({
           role="status"
           aria-live="polite"
           style={{ bottom: dockVisible ? '82px' : '24px' }}
-          className="fixed left-1/2 -translate-x-1/2 z-[300] bg-[#060707] text-[#ffffff] border-2 border-[#e18767] px-5 py-2.5 font-mono-code text-xs uppercase tracking-[0.06em] max-w-[calc(100vw-32px)] text-center"
+          className="fixed left-1/2 -translate-x-1/2 z-[300] bg-[#25282B] text-[#ffffff] border border-[#B69A70] px-5 py-2.5 font-mono-code text-xs uppercase tracking-[0.06em] max-w-[calc(100vw-32px)] text-center"
         >
           {toastMessage}
         </div>
@@ -639,10 +639,10 @@ export const Layout: React.FC<LayoutProps> = ({
           role="dialog"
           aria-label="Cookie notice"
           style={{ bottom: dockVisible ? '66px' : '0px' }}
-          className="fixed left-0 right-0 z-[250] bg-[#ffffff] border-t-2 border-[#060707] px-4 sm:px-6 lg:px-10 py-3 shadow-lg"
+          className="fixed left-0 right-0 z-[250] bg-[#ffffff] border-t-2 border-[#25282B] px-4 sm:px-6 lg:px-10 py-3 shadow-lg"
         >
           <div className="max-w-[1440px] mx-auto flex items-center justify-start gap-x-6 gap-y-3 flex-wrap">
-            <p className="text-xs leading-relaxed text-[#060707] max-w-[60ch] m-0">
+            <p className="text-xs leading-relaxed text-[#25282B] max-w-[60ch] m-0">
               <strong>Privacy &amp; cookies.</strong> Essential storage keeps your forms and audio
               player working.
             </p>
@@ -650,14 +650,14 @@ export const Layout: React.FC<LayoutProps> = ({
               <button
                 type="button"
                 onClick={() => acceptCookie('all')}
-                className="bg-[#060707] text-[#ffffff] font-mono-code text-[11px] uppercase px-4 py-2 hover:bg-[#1c7e81] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="bg-[#25282B] text-[#ffffff] font-mono-code text-[11px] uppercase px-4 py-2 hover:bg-[#B69A70] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Accept
               </button>
               <button
                 type="button"
                 onClick={() => acceptCookie('essential')}
-                className="border border-[#060707] text-[#060707] font-mono-code text-[11px] uppercase px-4 py-2 hover:bg-[#e18767] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="border border-[#25282B] text-[#25282B] font-mono-code text-[11px] uppercase px-4 py-2 hover:bg-[#B69A70] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Essential only
               </button>
