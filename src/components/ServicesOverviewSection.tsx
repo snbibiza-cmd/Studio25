@@ -44,14 +44,14 @@ export const ServicesOverviewSection: React.FC<ServicesOverviewSectionProps> = (
               e.preventDefault();
               onNavigate('/services');
             }}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
           >
             <span>View Full Services</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-px bg-[#25282B]/14 border border-[#25282B]/14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {EXPANDED_SERVICE_DIVISIONS.map((div) => (
             <a
               key={div.id}
@@ -60,7 +60,7 @@ export const ServicesOverviewSection: React.FC<ServicesOverviewSectionProps> = (
                 e.preventDefault();
                 onNavigate(`/services#${div.id}`);
               }}
-              className="group bg-[#F3F0E9] hover:bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors"
+              className="group rounded-2xl border border-[#25282B]/10 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(37,40,43,0.07)]"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
@@ -90,7 +90,7 @@ export const ServicesOverviewSection: React.FC<ServicesOverviewSectionProps> = (
               e.preventDefault();
               onNavigate('/contact');
             }}
-            className="group bg-[#25282B] hover:bg-[#32363A] text-[#F3F0E9] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors"
+            className="group rounded-2xl border border-[#25282B]/15 bg-[#25282B] hover:bg-[#32363A] text-[#F3F0E9] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(37,40,43,0.1)]"
           >
             <div>
               <div className="flex items-center justify-between gap-3 mb-4">

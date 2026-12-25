@@ -19,7 +19,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
 
   return (
     <div
-      className={`group relative overflow-hidden bg-gradient-to-br from-[#6394d0] via-[#ffffff] to-[#D4C3A3] ${className}`}
+      className={`group relative overflow-hidden bg-gradient-to-br from-[#DCE5E8] via-[#F3F0E9] to-[#E9E2D4] ${className}`}
     >
       {!failed ? (
         <img
@@ -31,11 +31,11 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
           className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] ${imgClassName}`}
         />
       ) : (
-        <div className="w-full h-full flex flex-col justify-end p-6 bg-gradient-to-br from-[#6394d0] via-[#ffffff] to-[#e18767]/35">
+        <div className="w-full h-full flex flex-col justify-end p-6 bg-gradient-to-br from-[#DCE5E8] via-[#F3F0E9] to-[#B69A70]/30">
           <svg
             aria-hidden="true"
             viewBox="0 0 120 40"
-            className="w-20 h-7 text-[#060707]/40 mb-3"
+            className="w-20 h-7 text-[#25282B]/40 mb-3"
             fill="none"
           >
             <path
@@ -44,12 +44,12 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
               strokeWidth="1.2"
             />
           </svg>
-          <span className="font-serif-disp text-xl text-[#060707]">{alt}</span>
+          <span className="font-serif-disp text-xl text-[#25282B]">{alt}</span>
         </div>
       )}
       {caption && (
-        <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#063439]/75 via-[#063439]/30 to-transparent pointer-events-none">
-          <span className="text-xs tracking-[0.04em] text-[#ffffff]">{caption}</span>
+        <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#25282B]/80 via-[#25282B]/35 to-transparent pointer-events-none">
+          <span className="text-xs tracking-[0.04em] text-[#F3F0E9]">{caption}</span>
         </div>
       )}
     </div>

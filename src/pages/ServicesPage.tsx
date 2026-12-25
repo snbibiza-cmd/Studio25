@@ -17,7 +17,7 @@ const DivisionMediaBlock: React.FC<{ division: ExpandedServiceDivision }> = ({ d
 
   if (division.image && !imgFailed) {
     return (
-      <figure className="m-0 overflow-hidden border border-[#25282B]/14 bg-[#DCE5E8]/40 max-w-[380px]">
+      <figure className="m-0 overflow-hidden rounded-2xl border border-[#25282B]/12 bg-[#DCE5E8]/40 max-w-[380px] shadow-[0_8px_24px_rgba(37,40,43,0.06)]">
         <div className="aspect-[4/3] max-h-[260px] w-full overflow-hidden">
           <img
             src={division.image}
@@ -98,7 +98,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 <a
                   href="/contact"
                   onClick={(e) => handleLink(e, '/contact')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Discuss Your Project</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -106,7 +106,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 <a
                   href="#music-production"
                   onClick={(e) => scrollToDivision(e, 'music-production')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 border border-[#25282B]/30 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg border border-[#25282B]/30 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Explore Our Services</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -117,7 +117,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
 
           {/* Editorial Hero Visual */}
           {!heroImgFailed && (
-            <div className="mt-10 sm:mt-12 overflow-hidden border border-[#25282B]/14 bg-[#DCE5E8]/40 max-w-[920px]">
+            <div className="mt-10 sm:mt-12 overflow-hidden rounded-2xl border border-[#25282B]/12 bg-[#DCE5E8]/40 max-w-[920px] shadow-[0_12px_32px_rgba(37,40,43,0.08)]">
               <div className="aspect-[16/9] max-h-[380px] w-full overflow-hidden">
                 <img
                   src={STUDIO25_BRAND.heroImage}
@@ -227,7 +227,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                       <a
                         href={contactUrl}
                         onClick={(e) => handleLink(e, contactUrl)}
-                        className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
                       >
                         <span>{division.ctaLabel}</span>
                         <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -246,11 +246,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                         <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0">
                           {division.extraHighlight.heading}
                         </p>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#25282B]/14 border border-[#25282B]/14 m-0 p-0 list-none">
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 m-0 p-0 list-none">
                           {division.extraHighlight.items.map((labelName) => (
                             <li
                               key={labelName}
-                              className="bg-[#F3F0E9] px-4 py-3 text-sm font-medium text-[#25282B]"
+                              className="rounded-xl border border-[#25282B]/10 bg-[#FFFFFF] px-4 py-3 text-sm font-medium text-[#25282B]"
                             >
                               {labelName}
                             </li>
@@ -296,7 +296,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                         ))}
                       </div>
                     ) : (
-                      <div className="bg-[#FFFFFF]/70 border border-[#25282B]/12 p-6 sm:p-9">
+                      <div className="bg-[#FFFFFF]/80 border border-[#25282B]/10 rounded-2xl p-6 sm:p-9 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
                         {division.bulletGroups.map((group) => (
                           <div key={group.heading || division.id}>
                             <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0 pb-4 border-b border-[#25282B]/12">
@@ -354,7 +354,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             <a
               href="/contact"
               onClick={(e) => handleLink(e, '/contact')}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Get in Touch</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -362,7 +362,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             <a
               href="/work-with-us"
               onClick={(e) => handleLink(e, '/work-with-us')}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 border border-[#F3F0E9]/30 hover:border-[#F3F0E9] text-[#F3F0E9] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-lg border border-[#F3F0E9]/30 hover:border-[#F3F0E9] text-[#F3F0E9] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
             >
               <span>How to Work With Us</span>
             </a>

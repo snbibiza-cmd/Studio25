@@ -12,15 +12,12 @@ import { PressKitSection } from '../components/PressKitSection';
 interface WorkWithUsPageProps {
   onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
-  onCopyOffer?: (code: string) => void;
-  copiedOfferCode?: string;
   legalSection?: string | null;
 }
 
 export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
   onNavigate,
   onToast,
-  copiedOfferCode = '',
   legalSection = null,
 }) => {
   useEffect(() => {
@@ -69,7 +66,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
               <a
                 href="/contact"
                 onClick={(e) => handleLink(e, '/contact')}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -162,7 +159,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
                       key={action.label}
                       href={action.href}
                       onClick={(e) => handleLink(e, action.href)}
-                      className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 ${
+                      className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 ${
                         action.primary
                           ? 'bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B]'
                           : 'border border-[#25282B]/25 hover:border-[#25282B] text-[#25282B] bg-transparent'
@@ -195,9 +192,12 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
             From first message to working together
           </h2>
 
-          <ol className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#25282B]/14 border border-[#25282B]/14 m-0 p-0 list-none">
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 m-0 p-0 list-none">
             {WORK_WITH_US_STEPS.map((step) => (
-              <li key={step.num} className="bg-[#F3F0E9] p-6 sm:p-8 space-y-3">
+              <li
+                key={step.num}
+                className="bg-[#F3F0E9] border border-[#25282B]/12 rounded-2xl p-6 sm:p-8 space-y-3 shadow-[0_4px_20px_rgba(37,40,43,0.04)]"
+              >
                 <span className="block font-mono-code text-xs font-medium tracking-[0.14em] text-[#B69A70] tabular-nums">
                   {step.num}
                 </span>
@@ -215,7 +215,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
       <PressKitSection onToast={onToast} />
 
       {/* 5. QUICK A&R / PRODUCTION / BOOKING DESK */}
-      <BookingDeskSection prefillOfferCode={copiedOfferCode} onToast={onToast} />
+      <BookingDeskSection onToast={onToast} />
 
       {/* 6. DIRECT CONTACT SUMMARY */}
       <section className="py-12 sm:py-16 bg-[#F3F0E9] text-[#25282B] border-t border-[#25282B]/14">
@@ -235,7 +235,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
             <a
               href="/contact"
               onClick={(e) => handleLink(e, '/contact')}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
             >
               <span>All 7 Enquiry Forms</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -243,7 +243,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
             <a
               href="/services"
               onClick={(e) => handleLink(e, '/services')}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 border border-[#25282B]/30 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-[#25282B]/30 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
             >
               <span>Explore Our Services</span>
             </a>

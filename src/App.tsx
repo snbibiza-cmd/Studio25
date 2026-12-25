@@ -37,7 +37,6 @@ export default function App() {
 
   const [preview, setPreview] = useState<PreviewState>(() => previewEngine.getState());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [copiedOfferCode, setCopiedOfferCode] = useState<string>('');
   const toastTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -251,8 +250,6 @@ export default function App() {
             <WorkWithUsPage
               onNavigate={navigate}
               onToast={showToast}
-              onCopyOffer={setCopiedOfferCode}
-              copiedOfferCode={copiedOfferCode}
               legalSection={query.get('legal') || null}
             />
           }
@@ -264,7 +261,6 @@ export default function App() {
             <ProductionPage
               onNavigate={navigate}
               onToast={showToast}
-              prefillCode={copiedOfferCode}
               initialStage={query.get('stage') || ''}
             />
           }

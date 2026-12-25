@@ -46,11 +46,11 @@ export const MusicJourneySection: React.FC<MusicJourneySectionProps> = ({
           )}
         </div>
 
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-px bg-[#25282B]/12 border border-[#25282B]/12 m-0 p-0 list-none">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 m-0 p-0 list-none">
           {MUSIC_JOURNEY_STAGES.map((stage, idx) => (
             <li
               key={stage.title}
-              className="bg-[#F3F0E9] p-6 sm:p-7 flex flex-col justify-between gap-8 min-h-[210px] transition-colors hover:bg-[#FFFFFF]"
+              className="rounded-2xl border border-[#25282B]/10 bg-[#F3F0E9] p-6 flex flex-col justify-between gap-8 min-h-[210px] transition-all duration-200 hover:bg-[#FFFFFF] hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(37,40,43,0.04)]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono-code text-xs font-medium tracking-[0.14em] text-[#B69A70] tabular-nums">

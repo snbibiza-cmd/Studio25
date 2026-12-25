@@ -32,11 +32,11 @@ const PAGE_SIZE_INITIAL = 12;
 const PAGE_SIZE_STEP = 24;
 
 const LABEL_TILE_THEMES = [
-  { bg: 'bg-[#063439]', text: 'text-[#ffffff]', meta: 'text-[#e18767]', body: 'text-[#ffffff]/90', link: 'text-[#ffffff] hover:text-[#e18767]' },
-  { bg: 'bg-[#6394d0]', text: 'text-[#060707]', meta: 'text-[#060707]', body: 'text-[#060707]/85', link: 'text-[#060707] hover:opacity-70' },
-  { bg: 'bg-[#1c7e81]', text: 'text-[#ffffff]', meta: 'text-[#ffffff]', body: 'text-[#ffffff]/90', link: 'text-[#ffffff] hover:text-[#e18767]' },
-  { bg: 'bg-[#e18767]', text: 'text-[#060707]', meta: 'text-[#060707]', body: 'text-[#060707]/85', link: 'text-[#060707] hover:opacity-70' },
-  { bg: 'bg-[#060707]', text: 'text-[#ffffff]', meta: 'text-[#6394d0]', body: 'text-[#ffffff]/85', link: 'text-[#e18767] hover:text-[#ffffff]' },
+  { bg: 'bg-[#25282B]', text: 'text-[#F3F0E9]', meta: 'text-[#B69A70]', body: 'text-[#F3F0E9]/80', link: 'text-[#F3F0E9] hover:text-[#B69A70]' },
+  { bg: 'bg-[#DCE5E8]', text: 'text-[#25282B]', meta: 'text-[#25282B]/75', body: 'text-[#25282B]/80', link: 'text-[#25282B] hover:opacity-70' },
+  { bg: 'bg-[#FFFFFF]', text: 'text-[#25282B]', meta: 'text-[#8C7046]', body: 'text-[#25282B]/75', link: 'text-[#25282B] hover:text-[#8C7046]' },
+  { bg: 'bg-[#E9E2D4]', text: 'text-[#25282B]', meta: 'text-[#8C7046]', body: 'text-[#25282B]/80', link: 'text-[#25282B] hover:opacity-70' },
+  { bg: 'bg-[#1D2022]', text: 'text-[#F3F0E9]', meta: 'text-[#DCE5E8]', body: 'text-[#F3F0E9]/80', link: 'text-[#B69A70] hover:text-[#F3F0E9]' },
 ];
 
 export const MusicPage: React.FC<MusicPageProps> = ({
@@ -92,19 +92,19 @@ export const MusicPage: React.FC<MusicPageProps> = ({
   };
 
   return (
-    <div className="bg-[#ffffff] text-[#060707]">
+    <div className="bg-[#F3F0E9] text-[#25282B]">
       {/* 1. FEED */}
-      <section className="pt-6 sm:pt-8 pb-12 sm:pb-16 border-b-2 border-[#060707]">
+      <section className="pt-8 sm:pt-10 pb-14 sm:pb-18 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b-2 border-[#060707] mb-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 border-b border-[#25282B]/12 mb-8">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C7046] m-0">
                 STUDIO25 · Amsterdam · Ibiza · Beyond
               </p>
-              <h1 className="font-display font-bold text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-2 mb-2">
+              <h1 className="font-display font-semibold text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.98] tracking-[-0.02em] text-[#25282B] mt-2 mb-2">
                 Music
               </h1>
-              <p className="text-[15.5px] text-[#060707]/80 max-w-[56ch] m-0">
+              <p className="text-[15.5px] text-[#25282B]/75 max-w-[56ch] m-0">
                 Releases, artists, videos and imprints across TWNTY5 Records, Funky Gorilla Records,
                 RE-LEX Records, Peppermint Clubbing Records and B8 Records.
               </p>
@@ -120,7 +120,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   key={id}
                   type="button"
                   onClick={() => jumpTo(id)}
-                  className="inline-flex items-center min-h-[40px] px-4 py-2 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center min-h-[40px] px-4 py-2 rounded-lg border border-[#25282B]/15 bg-[#FFFFFF] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap shadow-[0_2px_8px_rgba(37,40,43,0.04)]"
                 >
                   {label}
                 </button>
@@ -128,19 +128,19 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* Highlight Tile: Waiting For You */}
-            <article className="md:col-span-2 bg-[#6394d0] text-[#060707] grid grid-cols-1 sm:grid-cols-5 overflow-hidden group">
-              <div className="sm:col-span-3 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <article className="md:col-span-2 bg-[#DCE5E8] text-[#25282B] border border-[#25282B]/10 rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.06)] grid grid-cols-1 sm:grid-cols-5 overflow-hidden group">
+              <div className="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
                 <div>
-                  <div className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#060707] mb-2 tabular-nums">
+                  <div className="font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#25282B]/70 mb-2 tabular-nums">
                     {waitingRel.date ? shortDate(waitingRel.date).toUpperCase() : 'NEW SINGLE'}
                     {waitingRel.cat ? ` · ${waitingRel.cat}` : ''}
                   </div>
-                  <h2 className="font-display font-bold text-[clamp(1.5rem,2.4vw,2.1rem)] leading-[1.0] tracking-[-0.02em] m-0">
+                  <h2 className="font-display font-semibold text-[clamp(1.5rem,2.4vw,2.1rem)] leading-[1.06] tracking-[-0.015em] m-0">
                     Waiting For You — Single &amp; Official Video
                   </h2>
-                  <p className="text-[13.5px] leading-snug text-[#060707]/85 mt-2.5 mb-0">
+                  <p className="text-[13.5px] leading-relaxed text-[#25282B]/80 mt-2.5 mb-0">
                     {waitingRel.artist} — streaming alongside the official visual edit on
                     @Studio25music.
                   </p>
@@ -149,7 +149,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onTogglePlay(waitingRel.id)}
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 bg-[#060707] hover:bg-[#ffffff] text-[#ffffff] hover:text-[#060707] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
                   >
                     {preview.currentId === waitingRel.id && preview.playing ? (
                       <>
@@ -168,7 +168,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                       href={waitingRel.storeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 bg-[#e18767] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-lg bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
                     >
                       <span>{waitingRel.storeName || 'Download'}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -177,14 +177,14 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   <button
                     type="button"
                     onClick={() => jumpTo('videos')}
-                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#060707] hover:opacity-70 cursor-pointer"
+                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#25282B] hover:text-[#8C7046] cursor-pointer"
                   >
                     <span>Watch Video</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
-              <div className="sm:col-span-2 relative min-h-[190px] bg-[#060707] overflow-hidden">
+              <div className="sm:col-span-2 relative min-h-[190px] bg-[#25282B] overflow-hidden">
                 <img
                   src={waitingVideo?.thumbnail || waitingRel.artwork || undefined}
                   alt={waitingRel.title}
@@ -195,8 +195,8 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             </article>
 
             {/* Highlight Tile: Regenerate */}
-            <article className="bg-[#1c7e81] text-[#ffffff] flex flex-col justify-between overflow-hidden group">
-              <div className="relative aspect-square bg-[#060707] overflow-hidden">
+            <article className="bg-[#25282B] text-[#F3F0E9] rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.08)] flex flex-col justify-between overflow-hidden group">
+              <div className="relative aspect-square bg-[#1D2022] overflow-hidden">
                 <div onClick={() => onTogglePlay(regenerateRel.id)} className="w-full h-full cursor-pointer">
                   <ReleaseCoverSVG
                     title={regenerateRel.title}
@@ -213,7 +213,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   type="button"
                   onClick={() => onTogglePlay(regenerateRel.id)}
                   aria-label={`Play ${regenerateRel.title}`}
-                  className="absolute right-0 bottom-0 w-10 h-10 bg-[#060707] hover:bg-[#e18767] text-[#ffffff] hover:text-[#060707] flex items-center justify-center cursor-pointer"
+                  className="absolute right-3 bottom-3 w-10 h-10 rounded-full bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] flex items-center justify-center shadow-md cursor-pointer transition-colors"
                 >
                   {preview.currentId === regenerateRel.id && preview.playing ? (
                     <Pause className="w-4 h-4 fill-current" />
@@ -222,22 +222,22 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   )}
                 </button>
               </div>
-              <div className="p-4 flex flex-col gap-2">
+              <div className="p-5 flex flex-col gap-2">
                 <div>
-                  <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#ffffff]/90 block">
+                  <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#B69A70] block">
                     {regenerateRel.date ? shortDate(regenerateRel.date).toUpperCase() : 'FEATURED'}
                   </span>
-                  <h3 className="font-display font-bold text-xl leading-tight m-0 mt-1">
+                  <h3 className="font-display font-semibold text-xl leading-tight m-0 mt-1">
                     {regenerateRel.title}
                   </h3>
-                  <p className="text-xs text-[#ffffff]/90 m-0 mt-1">{regenerateRel.artist}</p>
+                  <p className="text-xs text-[#F3F0E9]/75 m-0 mt-1">{regenerateRel.artist}</p>
                 </div>
                 {regenerateRel.storeUrl && (
                   <a
                     href={regenerateRel.storeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#ffffff] hover:text-[#e18767] transition-colors mt-1 w-fit"
+                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#F3F0E9] hover:text-[#B69A70] transition-colors mt-1 w-fit"
                   >
                     <span>{regenerateRel.storeName || 'Download'}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -247,14 +247,14 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             </article>
 
             {/* Highlight Tile: Roster */}
-            <article className="bg-[#e18767] text-[#060707] p-5 flex flex-col justify-between gap-4">
+            <article className="bg-[#E9E2D4] text-[#25282B] border border-[#25282B]/10 rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.06)] p-5 flex flex-col justify-between gap-4">
               <div>
-                <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] block mb-2.5">
+                <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] block mb-2.5">
                   STUDIO25 ROSTER
                 </span>
-                <div className="grid grid-cols-2 gap-1.5 bg-[#060707] p-1.5 mb-3">
+                <div className="grid grid-cols-2 gap-2 mb-3">
                   {STUDIO_ARTISTS.slice(0, 4).map((artist) => (
-                    <div key={artist.id} className="aspect-square overflow-hidden bg-[#063439]">
+                    <div key={artist.id} className="aspect-square rounded-xl overflow-hidden bg-[#25282B]">
                       <img
                         src={artist.avatar}
                         alt={artist.name}
@@ -265,22 +265,22 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                     </div>
                   ))}
                 </div>
-                <h3 className="font-display font-bold text-xl leading-tight m-0">
+                <h3 className="font-display font-semibold text-xl leading-tight m-0">
                   Main Artists &amp; Full Roster
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => jumpTo('artists')}
-                className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#060707] hover:opacity-70 cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4 text-[#25282B] hover:text-[#8C7046] cursor-pointer"
               >
                 Explore artists →
               </button>
             </article>
 
             {/* Second row compact highlights */}
-            <article className="bg-[#ffffff] text-[#060707] border-2 border-[#060707] flex flex-col overflow-hidden group">
-              <div className="relative aspect-square bg-[#060707] overflow-hidden">
+            <article className="bg-[#FFFFFF] text-[#25282B] border border-[#25282B]/10 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] flex flex-col overflow-hidden group">
+              <div className="relative aspect-square bg-[#25282B] overflow-hidden">
                 <div onClick={() => onTogglePlay(christmasRel.id)} className="w-full h-full cursor-pointer">
                   <ReleaseCoverSVG
                     title={christmasRel.title}
@@ -297,7 +297,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   type="button"
                   onClick={() => onTogglePlay(christmasRel.id)}
                   aria-label={`Play ${christmasRel.title}`}
-                  className="absolute right-0 bottom-0 w-10 h-10 bg-[#e18767] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] flex items-center justify-center cursor-pointer"
+                  className="absolute right-3 bottom-3 w-10 h-10 rounded-full bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9] flex items-center justify-center shadow-md cursor-pointer transition-colors"
                 >
                   {preview.currentId === christmasRel.id && preview.playing ? (
                     <Pause className="w-4 h-4 fill-current" />
@@ -307,17 +307,17 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 </button>
               </div>
               <div className="p-4">
-                <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#060707]/80">
+                <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#8C7046]">
                   {christmasRel.date ? shortDate(christmasRel.date).toUpperCase() : 'FEATURED'}
                 </span>
-                <h3 className="font-display font-bold text-lg leading-tight m-0 mt-1">
+                <h3 className="font-display font-semibold text-lg leading-tight m-0 mt-1">
                   {christmasRel.title}
                 </h3>
               </div>
             </article>
 
-            <article className="bg-[#063439] text-[#ffffff] flex flex-col overflow-hidden group">
-              <div className="relative aspect-square bg-[#060707] overflow-hidden">
+            <article className="bg-[#25282B] text-[#F3F0E9] rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.08)] flex flex-col overflow-hidden group">
+              <div className="relative aspect-square bg-[#1D2022] overflow-hidden">
                 <div onClick={() => onTogglePlay(carouselRel.id)} className="w-full h-full cursor-pointer">
                   <ReleaseCoverSVG
                     title={carouselRel.title}
@@ -334,7 +334,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   type="button"
                   onClick={() => onTogglePlay(carouselRel.id)}
                   aria-label={`Play ${carouselRel.title}`}
-                  className="absolute right-0 bottom-0 w-10 h-10 bg-[#e18767] hover:bg-[#ffffff] text-[#060707] flex items-center justify-center cursor-pointer"
+                  className="absolute right-3 bottom-3 w-10 h-10 rounded-full bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] flex items-center justify-center shadow-md cursor-pointer transition-colors"
                 >
                   {preview.currentId === carouselRel.id && preview.playing ? (
                     <Pause className="w-4 h-4 fill-current" />
@@ -344,17 +344,17 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 </button>
               </div>
               <div className="p-4">
-                <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#e18767]">
+                <span className="font-mono-code text-[10.5px] uppercase tracking-[0.12em] text-[#B69A70]">
                   FEATURED RELEASE
                 </span>
-                <h3 className="font-display font-bold text-lg leading-tight m-0 mt-1">
+                <h3 className="font-display font-semibold text-lg leading-tight m-0 mt-1">
                   {carouselRel.title}
                 </h3>
               </div>
             </article>
 
-            <article className="md:col-span-2 bg-[#060707] text-[#ffffff] flex flex-col justify-between overflow-hidden group">
-              <div className="relative aspect-[16/9] bg-[#063439] overflow-hidden">
+            <article className="md:col-span-2 bg-[#1D2022] text-[#F3F0E9] rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.1)] flex flex-col justify-between overflow-hidden group">
+              <div className="relative aspect-[16/9] bg-[#25282B] overflow-hidden">
                 <img
                   src={lagoonVideo?.thumbnail}
                   alt={lagoonVideo?.title || 'Beach Day Lagoon Mix'}
@@ -365,24 +365,24 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   type="button"
                   onClick={() => jumpTo('videos')}
                   aria-label="Watch Beach Day Lagoon mix"
-                  className="absolute right-0 bottom-0 w-12 h-12 bg-[#e18767] hover:bg-[#ffffff] text-[#060707] flex items-center justify-center cursor-pointer"
+                  className="absolute right-4 bottom-4 w-12 h-12 rounded-full bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] flex items-center justify-center shadow-lg cursor-pointer transition-colors"
                 >
                   <Play className="w-5 h-5 fill-current translate-x-[1px]" />
                 </button>
               </div>
-              <div className="p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <span className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[#6394d0] block mb-1">
+                  <span className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[#DCE5E8] block mb-1">
                     {lagoonVideo ? formatYouTubeDate(lagoonVideo.publishedAt).toUpperCase() : 'YOUTUBE MIX'} · FULL DJ MIX
                   </span>
-                  <h3 className="font-display font-bold text-2xl leading-tight m-0">
+                  <h3 className="font-display font-semibold text-2xl leading-tight m-0">
                     Beach Day Lagoon — Full DJ Mix
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => jumpTo('videos')}
-                  className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#e18767] hover:text-[#ffffff] underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                  className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B69A70] hover:text-[#F3F0E9] underline underline-offset-4 cursor-pointer whitespace-nowrap"
                 >
                   Watch Mix →
                 </button>
@@ -396,21 +396,21 @@ export const MusicPage: React.FC<MusicPageProps> = ({
       <section
         id="releases"
         aria-labelledby="music-releases-heading"
-        className="py-16 sm:py-24 bg-[#ffffff] text-[#060707] scroll-mt-20"
+        className="py-16 sm:py-24 bg-[#F3F0E9] text-[#25282B] scroll-mt-20"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b-2 border-[#060707] mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#25282B]/12 mb-8">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C7046] m-0">
                 DISCOGRAPHY · FIVE INDEPENDENT IMPRINTS
               </p>
               <h2
                 id="music-releases-heading"
-                className="font-display font-bold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-1.5 mb-2"
+                className="font-display font-semibold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.98] tracking-[-0.02em] text-[#25282B] mt-1.5 mb-2"
               >
                 Releases
               </h2>
-              <p className="text-[15px] text-[#060707]/80 max-w-[56ch] m-0">
+              <p className="text-[15px] text-[#25282B]/75 max-w-[56ch] m-0">
                 Search by title, artist, genre, or catalog code, filter by label, and press play on
                 any sleeve.
               </p>
@@ -421,7 +421,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 e.preventDefault();
                 onNavigate('/releases');
               }}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 bg-[#060707] text-[#ffffff] hover:bg-[#1c7e81] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-lg bg-[#25282B] text-[#F3F0E9] hover:bg-[#B69A70] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Table View</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -431,7 +431,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
           <div className="mb-8 space-y-4">
             <div className="relative w-full sm:max-w-[420px]">
               <Search
-                className="w-4 h-4 text-[#060707] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#25282B]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -443,21 +443,21 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 }}
                 placeholder="Search tracks, artists, genres, or catalog #..."
                 aria-label="Search releases"
-                className="w-full min-h-[44px] pl-10 pr-9 py-2 border-2 border-[#060707] bg-[#ffffff] text-sm text-[#060707] placeholder:text-[#060707]/55 focus:outline-none focus:bg-[#f4f7fa]"
+                className="w-full min-h-[44px] pl-10 pr-9 py-2 rounded-lg border border-[#25282B]/15 bg-[#FFFFFF] text-sm text-[#25282B] placeholder:text-[#25282B]/45 focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#060707] hover:text-[#1c7e81] p-1 cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#25282B]/60 hover:text-[#25282B] p-1 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
 
-            <div className="flex flex-wrap border-2 border-[#060707] bg-[#ffffff]">
+            <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl border border-[#25282B]/12 bg-[#FFFFFF]">
               {(
                 [
                   ['all', 'All Labels'],
@@ -475,10 +475,10 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                     setFilter(key);
                     setVisibleCount(PAGE_SIZE_INITIAL);
                   }}
-                  className={`font-mono-code text-[11px] font-semibold uppercase tracking-[0.06em] px-3.5 py-2.5 border-r border-b sm:border-b-0 last:border-r-0 border-[#060707]/20 transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`font-mono-code text-[11px] font-semibold uppercase tracking-[0.06em] px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     filter === key
-                      ? 'bg-[#063439] text-[#ffffff]'
-                      : 'text-[#060707] hover:bg-[#e18767]'
+                      ? 'bg-[#25282B] text-[#F3F0E9]'
+                      : 'text-[#25282B]/80 hover:bg-[#DCE5E8]/60 hover:text-[#25282B]'
                   }`}
                 >
                   {label}
@@ -488,8 +488,8 @@ export const MusicPage: React.FC<MusicPageProps> = ({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="border-2 border-[#060707] bg-[#e18767] text-[#060707] p-10 text-center">
-              <p className="font-display font-bold text-2xl m-0 mb-4">
+            <div className="rounded-2xl border border-[#25282B]/10 bg-[#E9E2D4] text-[#25282B] p-10 text-center">
+              <p className="font-display font-semibold text-2xl m-0 mb-4">
                 No tracks match &ldquo;{search}&rdquo;.
               </p>
               <button
@@ -498,7 +498,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                   setSearch('');
                   setFilter('all');
                 }}
-                className="font-mono-code text-xs font-semibold uppercase tracking-[0.12em] bg-[#060707] text-[#ffffff] px-6 py-3 cursor-pointer"
+                className="font-mono-code text-xs font-semibold uppercase tracking-[0.12em] rounded-lg bg-[#25282B] text-[#F3F0E9] hover:bg-[#B69A70] hover:text-[#25282B] px-6 py-3 transition-colors cursor-pointer"
               >
                 Reset filters
               </button>
@@ -525,8 +525,8 @@ export const MusicPage: React.FC<MusicPageProps> = ({
 
               {filter !== 'all' && activeLabelMeta?.url ? (
                 filtered.length > 6 && (
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border-2 border-[#060707] bg-[#f5f6f7]">
-                    <p className="text-sm text-[#063439] m-0">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] shadow-[0_4px_16px_rgba(37,40,43,0.04)]">
+                    <p className="text-sm text-[#25282B]/80 m-0">
                       Showing the first 6 releases from {activeLabelMeta.name}.{' '}
                       {filtered.length - 6} more on{' '}
                       {activeLabelMeta.url.includes('volumo.com') ? 'Volumo' : 'Beatport'}.
@@ -535,7 +535,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                       href={activeLabelMeta.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 rounded-lg bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
                     >
                       <span>
                         View rest on{' '}
@@ -552,7 +552,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setVisibleCount((c) => c + PAGE_SIZE_STEP)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-6 py-2.5 bg-[#060707] hover:bg-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer"
                       >
                         <span>Load more</span>
                         <ChevronDown className="w-3.5 h-3.5" />
@@ -562,7 +562,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setVisibleCount(PAGE_SIZE_INITIAL)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 border-2 border-[#060707] bg-[#ffffff] hover:bg-[#e18767] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#060707] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-lg border border-[#25282B]/20 bg-[#FFFFFF] hover:bg-[#DCE5E8] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#25282B] transition-colors cursor-pointer"
                       >
                         <span>Show less</span>
                         <ChevronUp className="w-3.5 h-3.5" />
@@ -591,48 +591,48 @@ export const MusicPage: React.FC<MusicPageProps> = ({
       <section
         id="labels"
         aria-labelledby="music-labels-heading"
-        className="py-16 sm:py-24 bg-[#ffffff] text-[#060707] border-t-2 border-[#060707] scroll-mt-20"
+        className="py-16 sm:py-24 bg-[#F3F0E9] text-[#25282B] border-t border-[#25282B]/12 scroll-mt-20"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-[#060707] mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#25282B]/12 mb-10">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C7046] m-0">
                 LABEL FAMILY · GLOBAL DISTRIBUTION
               </p>
               <h2
                 id="music-labels-heading"
-                className="font-display font-bold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.96] tracking-[-0.02em] text-[#060707] mt-1.5 mb-0"
+                className="font-display font-semibold text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[0.98] tracking-[-0.02em] text-[#25282B] mt-1.5 mb-0"
               >
                 Labels
               </h2>
             </div>
-            <p className="text-sm text-[#060707]/80 max-w-[46ch] m-0">
+            <p className="text-sm text-[#25282B]/75 max-w-[46ch] m-0">
               Independent record labels with distinct musical identities and worldwide digital
               distribution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {LABELS.map((lab, idx) => {
               const t = LABEL_TILE_THEMES[idx % LABEL_TILE_THEMES.length];
               return (
                 <article
                   key={lab.id}
-                  className={`${t.bg} ${t.text} p-5 flex flex-col justify-between gap-5`}
+                  className={`${t.bg} ${t.text} rounded-2xl border border-[#25282B]/10 shadow-[0_6px_22px_rgba(37,40,43,0.06)] p-5 flex flex-col justify-between gap-5`}
                 >
                   <div>
                     <span
-                      className={`inline-flex w-16 h-16 border-2 border-[#060707] items-center justify-center overflow-hidden mb-4 ${
+                      className={`inline-flex w-16 h-16 rounded-xl border border-[#25282B]/15 items-center justify-center overflow-hidden mb-4 ${
                         lab.mark === 'twnty5'
                           ? 'bg-[#000000]'
                           : lab.mark === 'funky'
                             ? 'bg-[#2b1f3b]'
-                            : 'bg-[#ffffff]'
+                            : 'bg-[#FFFFFF]'
                       }`}
                     >
                       <LabelMarkSVG mark={lab.mark} />
                     </span>
-                    <h3 className={`font-display font-bold text-xl m-0 mb-1.5 ${t.text}`}>
+                    <h3 className={`font-display font-semibold text-xl m-0 mb-1.5 ${t.text}`}>
                       {lab.name}
                     </h3>
                     <p className={`font-mono-code text-[10.5px] uppercase tracking-[0.08em] m-0 mb-2.5 leading-relaxed ${t.meta}`}>
@@ -641,7 +641,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                     <p className={`text-sm leading-relaxed m-0 ${t.body}`}>{lab.sound}</p>
                   </div>
 
-                  <div className="pt-4 border-t border-current/20 flex items-center justify-between gap-2">
+                  <div className="pt-4 border-t border-current/15 flex items-center justify-between gap-2">
                     {lab.url ? (
                       <a
                         href={lab.url}
@@ -674,13 +674,13 @@ export const MusicPage: React.FC<MusicPageProps> = ({
       </section>
 
       {/* 6. STREAMING & CHANNELS */}
-      <section className="py-14 bg-[#063439] text-[#ffffff] border-t-2 border-[#060707]">
+      <section className="py-14 bg-[#25282B] text-[#F3F0E9] border-t border-white/10">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6394d0] m-0">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#DCE5E8] m-0">
               STREAMING &amp; CHANNELS
             </p>
-            <h2 className="font-display font-bold text-3xl text-[#ffffff] mt-1.5 mb-0">
+            <h2 className="font-display font-semibold text-3xl text-[#F3F0E9] mt-1.5 mb-0">
               @Studio25music
             </h2>
           </div>
@@ -689,7 +689,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               href={CONFIG.spotifyArtist}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border-2 border-[#ffffff]/40 hover:bg-[#6394d0] hover:border-[#6394d0] hover:text-[#060707] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-2.5 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 hover:bg-[#DCE5E8] hover:border-[#DCE5E8] hover:text-[#25282B] text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-2.5 transition-colors whitespace-nowrap"
             >
               <span>Spotify</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -698,7 +698,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               href={CONFIG.beatportLabel}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border-2 border-[#ffffff]/40 hover:bg-[#1c7e81] hover:border-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-2.5 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 hover:bg-[#F3F0E9] hover:border-[#F3F0E9] hover:text-[#25282B] text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-2.5 transition-colors whitespace-nowrap"
             >
               <span>Beatport</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -707,7 +707,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               href={CONFIG.youtubeChannel}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#e18767] hover:bg-[#ffffff] text-[#060707] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-2.5 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-2.5 transition-colors whitespace-nowrap"
             >
               <Youtube className="w-4 h-4" />
               <span>YouTube</span>

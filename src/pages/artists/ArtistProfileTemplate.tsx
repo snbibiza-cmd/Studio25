@@ -33,31 +33,31 @@ interface ArtistProfileTemplateProps {
 
 const HERO_STYLES = {
   teal: {
-    wrap: 'bg-[#063439] text-[#ffffff]',
-    eyebrow: 'text-[#e18767]',
-    sub: 'text-[#6394d0]',
-    body: 'text-[#ffffff]/90',
-    primaryBtn: 'bg-[#e18767] hover:bg-[#ffffff] text-[#060707]',
+    wrap: 'bg-[#25282B] text-[#F3F0E9]',
+    eyebrow: 'text-[#B69A70]',
+    sub: 'text-[#DCE5E8]',
+    body: 'text-[#F3F0E9]/85',
+    primaryBtn: 'bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B]',
     secondaryBtn:
-      'border-2 border-white/40 hover:bg-[#6394d0] hover:border-[#6394d0] hover:text-[#060707] text-[#ffffff]',
+      'border border-white/25 hover:bg-[#DCE5E8] hover:border-[#DCE5E8] hover:text-[#25282B] text-[#F3F0E9]',
   },
   cornflower: {
-    wrap: 'bg-[#6394d0] text-[#060707]',
-    eyebrow: 'text-[#060707]',
-    sub: 'text-[#060707]/85',
-    body: 'text-[#060707]/90',
-    primaryBtn: 'bg-[#060707] hover:bg-[#ffffff] text-[#ffffff] hover:text-[#060707]',
+    wrap: 'bg-[#DCE5E8] text-[#25282B]',
+    eyebrow: 'text-[#25282B]/75',
+    sub: 'text-[#25282B]/80',
+    body: 'text-[#25282B]/85',
+    primaryBtn: 'bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B]',
     secondaryBtn:
-      'border-2 border-[#060707] bg-[#ffffff] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff]',
+      'border border-[#25282B]/20 bg-[#FFFFFF] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9]',
   },
   salmon: {
-    wrap: 'bg-[#e18767] text-[#060707]',
-    eyebrow: 'text-[#060707]',
-    sub: 'text-[#060707]/85',
-    body: 'text-[#060707]/90',
-    primaryBtn: 'bg-[#060707] hover:bg-[#ffffff] text-[#ffffff] hover:text-[#060707]',
+    wrap: 'bg-[#E9E2D4] text-[#25282B]',
+    eyebrow: 'text-[#8C7046]',
+    sub: 'text-[#25282B]/80',
+    body: 'text-[#25282B]/85',
+    primaryBtn: 'bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B]',
     secondaryBtn:
-      'border-2 border-[#060707] bg-[#ffffff] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff]',
+      'border border-[#25282B]/20 bg-[#FFFFFF] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9]',
   },
 };
 
@@ -123,9 +123,9 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
   };
 
   return (
-    <div className="bg-[#ffffff] text-[#060707]">
+    <div className="bg-[#F3F0E9] text-[#25282B]">
       {/* 1. HERO */}
-      <section className={`${style.wrap} border-b-2 border-[#060707] py-10 sm:py-16`}>
+      <section className={`${style.wrap} border-b border-[#25282B]/12 py-12 sm:py-16`}>
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <a
             href="/music#artists"
@@ -141,7 +141,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="aspect-square bg-[#060707] border-2 border-[#060707] overflow-hidden">
+              <div className="aspect-square rounded-2xl bg-[#1D2022] border border-[#25282B]/15 shadow-[0_12px_36px_rgba(37,40,43,0.14)] overflow-hidden">
                 <img
                   src={artist.avatar}
                   alt={artist.name}
@@ -156,7 +156,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                 STUDIO25 · {config.roleLabel}
               </p>
 
-              <h1 className="font-display font-bold text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.95] tracking-[-0.02em] m-0">
+              <h1 className="font-display font-semibold text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] tracking-[-0.02em] m-0">
                 {artist.name}
               </h1>
 
@@ -177,7 +177,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                 <button
                   type="button"
                   onClick={() => onTogglePlay(artist.featuredReleaseId)}
-                  className={`inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${style.primaryBtn}`}
+                  className={`inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${style.primaryBtn}`}
                 >
                   {isFeaturedPlaying ? (
                     <>
@@ -194,7 +194,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
 
                 <a
                   href="#booking"
-                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${style.secondaryBtn}`}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-lg font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${style.secondaryBtn}`}
                 >
                   <span>Book</span>
                 </a>
@@ -203,7 +203,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                   href={artist.spotifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${style.secondaryBtn}`}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-lg font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${style.secondaryBtn}`}
                 >
                   <span>Spotify</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                     href={artist.beatportUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${style.secondaryBtn}`}
+                    className={`inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-lg font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${style.secondaryBtn}`}
                   >
                     <span>Beatport</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -227,23 +227,23 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       </section>
 
       {/* 2. INTRODUCTION */}
-      <section className="py-14 sm:py-20 border-b-2 border-[#060707]">
+      <section className="py-14 sm:py-20 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
               INTRODUCTION
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#060707] m-0">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#25282B] m-0">
               About {artist.name}
             </h2>
             {config.introParagraphs.map((p) => (
-              <p key={p.slice(0, 24)} className="text-[15.5px] leading-relaxed text-[#060707]/85 max-w-[62ch] m-0">
+              <p key={p.slice(0, 24)} className="text-[15.5px] leading-relaxed text-[#25282B]/80 max-w-[62ch] m-0">
                 {p}
               </p>
             ))}
             {config.knownFor && (
-              <p className="text-[15px] leading-relaxed text-[#060707]/85 max-w-[62ch] m-0 pt-2">
-                <strong className="font-semibold text-[#060707]">Known for: </strong>
+              <p className="text-[15px] leading-relaxed text-[#25282B]/80 max-w-[62ch] m-0 pt-2">
+                <strong className="font-semibold text-[#25282B]">Known for: </strong>
                 {config.knownFor}
               </p>
             )}
@@ -251,8 +251,8 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
 
           <div className="lg:col-span-5 space-y-5">
             {config.collaborators && config.collaborators.length > 0 && (
-              <div className="bg-[#e18767] text-[#060707] p-6">
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] m-0 mb-2">
+              <div className="bg-[#DCE5E8] border border-[#25282B]/10 text-[#25282B] rounded-2xl p-6 shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B]/70 m-0 mb-2">
                   Collaborators
                 </p>
                 <p className="font-display font-semibold text-xl leading-snug m-0">
@@ -262,26 +262,26 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
             )}
 
             {config.highlightsList && config.highlightsList.length > 0 && (
-              <div className="border-2 border-[#060707] bg-[#ffffff] p-6">
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1c7e81] m-0 mb-3">
+              <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] m-0 mb-3">
                   {config.highlightsTitle || 'Selected Highlights'}
                 </p>
-                <p className="text-sm leading-relaxed text-[#060707] m-0">
+                <p className="text-sm leading-relaxed text-[#25282B]/80 m-0">
                   {config.highlightsList.join(' · ')}
                 </p>
               </div>
             )}
 
             {!config.collaborators && !config.highlightsList && (
-              <div className="bg-[#063439] text-[#ffffff] p-6 space-y-3">
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e18767] m-0">
+              <div className="bg-[#25282B] text-[#F3F0E9] rounded-2xl p-6 space-y-3 shadow-[0_6px_22px_rgba(37,40,43,0.08)]">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B69A70] m-0">
                   Profile
                 </p>
-                <p className="font-display font-bold text-2xl m-0">{config.locationLine}</p>
+                <p className="font-display font-semibold text-2xl m-0">{config.locationLine}</p>
                 {config.experienceLine && (
-                  <p className="text-sm text-[#ffffff]/90 m-0">{config.experienceLine}</p>
+                  <p className="text-sm text-[#F3F0E9]/85 m-0">{config.experienceLine}</p>
                 )}
-                <p className="font-mono-code text-xs text-[#6394d0] m-0 pt-2">
+                <p className="font-mono-code text-xs text-[#DCE5E8] m-0 pt-2">
                   Bookings: {config.bookingEmail}
                 </p>
               </div>
@@ -291,16 +291,16 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       </section>
 
       {/* 3. LIVE SETS */}
-      <section className="py-14 sm:py-20 bg-[#6394d0]/15 border-b-2 border-[#060707]">
+      <section className="py-14 sm:py-20 bg-[#DCE5E8]/45 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="pb-6 border-b-2 border-[#060707] mb-8">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+          <div className="pb-6 border-b border-[#25282B]/12 mb-8">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
               LIVE SETS
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#060707] mt-1.5 mb-2">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#25282B] mt-1.5 mb-2">
               Sets &amp; Mixes
             </h2>
-            <p className="text-sm text-[#060707]/80 max-w-[60ch] m-0">{config.liveSetsNote}</p>
+            <p className="text-sm text-[#25282B]/75 max-w-[60ch] m-0">{config.liveSetsNote}</p>
           </div>
 
           {config.liveSets && config.liveSets.length > 0 ? (
@@ -308,13 +308,13 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
               {config.liveSets.map((set) => (
                 <article
                   key={set.title}
-                  className="border-2 border-[#060707] bg-[#ffffff] p-6 flex flex-col justify-between gap-4"
+                  className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-[0_6px_22px_rgba(37,40,43,0.05)]"
                 >
                   <div>
-                    <p className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#1c7e81] m-0">
+                    <p className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#8C7046] m-0">
                       {set.subtitle}
                     </p>
-                    <h3 className="font-display font-bold text-2xl text-[#060707] mt-1.5 mb-0">
+                    <h3 className="font-display font-semibold text-2xl text-[#25282B] mt-1.5 mb-0">
                       {set.title}
                     </h3>
                   </div>
@@ -323,7 +323,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                       href={set.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#060707] hover:text-[#1c7e81] underline underline-offset-4"
+                      className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B] hover:text-[#8C7046] underline underline-offset-4"
                     >
                       <span>Watch Set</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -333,12 +333,12 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
               ))}
             </div>
           ) : (
-            <div className="border-2 border-dashed border-[#060707]/40 bg-[#ffffff] p-8">
-              <p className="font-mono-code text-xs uppercase tracking-[0.12em] text-[#063439] m-0">
+            <div className="border border-dashed border-[#25282B]/25 bg-[#FFFFFF] rounded-2xl p-8">
+              <p className="font-mono-code text-xs uppercase tracking-[0.12em] text-[#25282B]/70 m-0">
                 Live sets &amp; recorded mixes coming soon. For promo mixes, contact{' '}
                 <a
                   href={`mailto:${config.bookingEmail}`}
-                  className="underline underline-offset-4 text-[#060707]"
+                  className="underline underline-offset-4 text-[#25282B]"
                 >
                   {config.bookingEmail}
                 </a>
@@ -350,20 +350,20 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       </section>
 
       {/* 4. SOUND & DISCOGRAPHY */}
-      <section className="py-14 sm:py-20 border-b-2 border-[#060707]">
+      <section className="py-14 sm:py-20 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2 border-[#060707] mb-9">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#25282B]/12 mb-9">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
                 SOUND &amp; DISCOGRAPHY · {artist.labels.join(' · ')}
               </p>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#060707] mt-1.5 mb-0">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#25282B] mt-1.5 mb-0">
                 {artist.name} Releases
               </h2>
             </div>
             <a
               href="#booking"
-              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#060707] hover:text-[#1c7e81] underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#25282B] hover:text-[#8C7046] underline underline-offset-4"
             >
               <span>Booking Desk →</span>
             </a>
@@ -383,7 +383,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
             ))}
           </div>
 
-          <div className="border-2 border-[#060707] bg-[#ffffff]">
+          <div className="border border-[#25282B]/10 rounded-2xl overflow-hidden bg-[#FFFFFF] shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
             {releases.map((rel, idx) => {
               const isCurrent = preview.currentId === rel.id;
               const isPlaying = isCurrent && preview.playing;
@@ -392,15 +392,15 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
               return (
                 <div
                   key={rel.id}
-                  className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-4 sm:px-5 py-3 border-b last:border-b-0 border-[#060707]/15 ${
-                    isCurrent ? 'bg-[#e18767] text-[#060707]' : 'hover:bg-[#f4f7fa]'
+                  className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-4 sm:px-5 py-3.5 border-b last:border-b-0 border-[#25282B]/8 transition-colors ${
+                    isCurrent ? 'bg-[#B69A70]/18 text-[#25282B]' : 'hover:bg-[#F3F0E9]/60'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span className="font-mono-code text-xs font-semibold w-6 shrink-0 tabular-nums">
+                    <span className="font-mono-code text-xs font-semibold text-[#8C7046] w-6 shrink-0 tabular-nums">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <div className="w-10 h-10 shrink-0 overflow-hidden border border-[#060707] bg-[#060707]">
+                    <div className="w-10 h-10 rounded-lg shrink-0 overflow-hidden border border-[#25282B]/12 bg-[#25282B]">
                       <ReleaseCoverSVG
                         title={rel.title}
                         artist={rel.artist}
@@ -416,11 +416,11 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                       <button
                         type="button"
                         onClick={() => onTogglePlay(rel.id)}
-                        className="text-left font-display font-semibold text-base text-[#060707] hover:underline truncate block w-full cursor-pointer"
+                        className="text-left font-display font-semibold text-base text-[#25282B] hover:text-[#8C7046] truncate block w-full cursor-pointer"
                       >
                         {rel.title}
                       </button>
-                      <p className="text-xs text-[#060707]/75 m-0 truncate tabular-nums">
+                      <p className="text-xs text-[#25282B]/65 m-0 truncate tabular-nums">
                         {rel.label}
                         {rel.cat ? ` · ${rel.cat}` : ''}
                         {rel.duration ? ` · ${rel.duration}` : ` · ${rel.bpm} BPM`}
@@ -432,10 +432,10 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                       type="button"
                       onClick={() => onTogglePlay(rel.id)}
                       aria-label={`${isPlaying ? 'Pause' : 'Play'} ${rel.title}`}
-                      className={`w-9 h-9 border-2 border-[#060707] flex items-center justify-center cursor-pointer ${
+                      className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#060707] text-[#ffffff]'
-                          : 'bg-[#ffffff] text-[#060707] hover:bg-[#060707] hover:text-[#ffffff]'
+                          ? 'bg-[#25282B] border-[#25282B] text-[#F3F0E9]'
+                          : 'bg-[#FFFFFF] border-[#25282B]/20 text-[#25282B] hover:bg-[#25282B] hover:text-[#F3F0E9]'
                       }`}
                     >
                       {isPlaying ? (
@@ -448,7 +448,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                       href={storeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase text-[#060707] hover:underline px-2 py-1.5"
+                      className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase text-[#25282B] hover:text-[#8C7046] px-2 py-1.5"
                     >
                       <span>{storeLabel}</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -462,14 +462,14 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       </section>
 
       {/* 5. MUSIC VIDEOS */}
-      <section className="py-14 sm:py-20 bg-[#063439] text-[#ffffff] border-b-2 border-[#060707]">
+      <section className="py-14 sm:py-20 bg-[#25282B] text-[#F3F0E9] border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2 border-white/20 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/15 mb-8">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e18767] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B69A70] m-0">
                 MUSIC VIDEOS
               </p>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#ffffff] mt-1.5 mb-0">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#F3F0E9] mt-1.5 mb-0">
                 Visuals &amp; Video Edits
               </h2>
             </div>
@@ -479,7 +479,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                 e.preventDefault();
                 onNavigate('/music#videos');
               }}
-              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6394d0] hover:text-[#ffffff] underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#DCE5E8] hover:text-[#F3F0E9] underline underline-offset-4"
             >
               <span>All videos on Music →</span>
             </a>
@@ -493,7 +493,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                   href={v.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-[#060707] border border-white/20 hover:border-[#e18767] flex flex-col overflow-hidden transition-colors"
+                  className="group bg-[#1D2022] border border-white/12 hover:border-[#B69A70]/70 rounded-2xl flex flex-col overflow-hidden transition-colors"
                 >
                   <div className="aspect-video overflow-hidden">
                     <img
@@ -504,10 +504,10 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                     />
                   </div>
                   <div className="p-4 flex flex-col gap-1.5 flex-1">
-                    <span className="font-mono-code text-[10.5px] uppercase tracking-[0.1em] text-[#6394d0]">
+                    <span className="font-mono-code text-[10.5px] uppercase tracking-[0.1em] text-[#DCE5E8]">
                       {formatYouTubeDate(v.publishedAt).toUpperCase()}
                     </span>
-                    <h3 className="font-display font-bold text-base text-[#ffffff] group-hover:text-[#e18767] m-0 line-clamp-2">
+                    <h3 className="font-display font-semibold text-base text-[#F3F0E9] group-hover:text-[#B69A70] m-0 line-clamp-2">
                       {v.title}
                     </h3>
                   </div>
@@ -515,8 +515,8 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
               ))}
             </div>
           ) : (
-            <div className="border-2 border-dashed border-white/30 bg-[#060707] p-8">
-              <p className="font-mono-code text-xs uppercase tracking-[0.12em] text-[#ffffff]/80 m-0">
+            <div className="border border-dashed border-white/25 bg-[#1D2022] rounded-2xl p-8">
+              <p className="font-mono-code text-xs uppercase tracking-[0.12em] text-[#F3F0E9]/75 m-0">
                 Music videos coming soon.
               </p>
             </div>
@@ -525,46 +525,46 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       </section>
 
       {/* 6. PRESS KIT */}
-      <section className="py-14 sm:py-20 border-b-2 border-[#060707]">
+      <section className="py-14 sm:py-20 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="pb-6 border-b-2 border-[#060707] mb-8">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+          <div className="pb-6 border-b border-[#25282B]/12 mb-8">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
               PRESS KIT
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#060707] mt-1.5 mb-2">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#25282B] mt-1.5 mb-2">
               Photos, Logos &amp; Bio
             </h2>
-            <p className="text-sm text-[#060707]/80 max-w-[60ch] m-0">{config.pressKitNote}</p>
+            <p className="text-sm text-[#25282B]/75 max-w-[60ch] m-0">{config.pressKitNote}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="border-2 border-[#060707] bg-[#ffffff] p-6">
-              <p className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#1c7e81] m-0 mb-2">
+            <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046] m-0 mb-2">
                 Press Photos
               </p>
-              <p className="text-sm text-[#060707]/80 m-0">
+              <p className="text-sm text-[#25282B]/75 m-0 leading-relaxed">
                 High-resolution portraits and club shots available on request via{' '}
-                <a href={`mailto:${config.bookingEmail}`} className="underline underline-offset-4 text-[#060707]">
+                <a href={`mailto:${config.bookingEmail}`} className="underline underline-offset-4 text-[#25282B]">
                   {config.bookingEmail}
                 </a>
                 .
               </p>
             </div>
-            <div className="border-2 border-[#060707] bg-[#ffffff] p-6">
-              <p className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#1c7e81] m-0 mb-2">
+            <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046] m-0 mb-2">
                 Logos &amp; Branding
               </p>
-              <p className="text-sm text-[#060707]/80 m-0">
+              <p className="text-sm text-[#25282B]/75 m-0 leading-relaxed">
                 Transparent light &amp; dark artist wordmarks and label marks supplied for promoter
                 flyers and press features.
               </p>
             </div>
-            <div className="border-2 border-[#060707] bg-[#ffffff] p-6 flex flex-col justify-between gap-4">
+            <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
               <div>
-                <p className="font-mono-code text-[11px] uppercase tracking-[0.12em] text-[#1c7e81] m-0 mb-2">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046] m-0 mb-2">
                   STUDIO25 Press Kit
                 </p>
-                <p className="text-sm text-[#060707]/80 m-0">
+                <p className="text-sm text-[#25282B]/75 m-0 leading-relaxed">
                   Access label bios, STUDIO25 wordmarks and artwork packs on our Work With Us page.
                 </p>
               </div>
@@ -574,7 +574,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                   e.preventDefault();
                   onNavigate('/work-with-us#press-kit');
                 }}
-                className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#060707] hover:text-[#1c7e81] underline underline-offset-4"
+                className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B] hover:text-[#8C7046] underline underline-offset-4"
               >
                 Open Press Kit →
               </a>
@@ -584,26 +584,26 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       </section>
 
       {/* 7. BOOKING DESK & INQUIRY FORM */}
-      <section id="booking" className="py-16 sm:py-24 bg-[#e18767] text-[#060707] scroll-mt-20">
+      <section id="booking" className="py-16 sm:py-24 bg-[#E9E2D4] text-[#25282B] scroll-mt-20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#060707] m-0">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C7046] m-0">
               BOOKING DESK
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-[#060707] m-0">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl leading-tight text-[#25282B] m-0">
               Book {artist.name}
             </h2>
-            <p className="text-[15px] leading-relaxed text-[#060707]/90 m-0">
+            <p className="text-[15px] leading-relaxed text-[#25282B]/80 m-0">
               Available for club nights, beach clubs, hospitality residencies, festivals and
               curated brand events.
             </p>
-            <div className="border-2 border-[#060707] bg-[#ffffff] p-5 space-y-2">
-              <span className="block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#1c7e81]">
+            <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 space-y-2 shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
+              <span className="block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C7046]">
                 Bookings
               </span>
               <a
                 href={`mailto:${config.bookingEmail}?subject=${encodeURIComponent(`Booking Inquiry — ${artist.name}`)}`}
-                className="inline-flex items-center gap-1.5 font-display font-bold text-xl text-[#060707] hover:text-[#1c7e81] break-all"
+                className="inline-flex items-center gap-1.5 font-display font-semibold text-xl text-[#25282B] hover:text-[#8C7046] break-all"
               >
                 <span>{config.bookingEmail}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -611,14 +611,14 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-7 border-2 border-[#060707] bg-[#ffffff] p-6 sm:p-8">
+          <div className="lg:col-span-7 border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 shadow-[0_8px_28px_rgba(37,40,43,0.06)]">
             {submitted ? (
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-[#1c7e81] font-mono-code text-xs font-semibold uppercase">
+                <div className="inline-flex items-center gap-2 text-[#8C7046] font-mono-code text-xs font-semibold uppercase">
                   <Check className="w-4 h-4" />
                   <span>Booking brief ready</span>
                 </div>
-                <p className="text-sm text-[#060707]/85 m-0">
+                <p className="text-sm text-[#25282B]/80 m-0">
                   Send your booking request directly to{' '}
                   <strong>{config.bookingEmail}</strong> with the details below.
                 </p>
@@ -628,7 +628,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                   )}&body=${encodeURIComponent(
                     `Artist: ${artist.name}\nFrom: ${name} (${email})\nVenue / Date: ${venueDate}\n\n${message}`
                   )}`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#060707] text-[#ffffff] hover:bg-[#1c7e81] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em]"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] text-[#F3F0E9] hover:bg-[#B69A70] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   <span>Email Bookings ({config.bookingEmail})</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -638,7 +638,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
               <form onSubmit={handleBookingSubmit} className="space-y-4" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="book-name" className="block text-xs font-medium text-[#060707] mb-1.5">
+                    <label htmlFor="book-name" className="block text-xs font-medium text-[#25282B] mb-1.5">
                       Name / Promoter *
                     </label>
                     <input
@@ -647,11 +647,11 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name or venue"
-                      className="w-full min-h-[44px] px-3.5 py-2 border-2 border-[#060707]/25 bg-[#ffffff] text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/20 bg-[#F3F0E9]/40 text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
                     />
                   </div>
                   <div>
-                    <label htmlFor="book-email" className="block text-xs font-medium text-[#060707] mb-1.5">
+                    <label htmlFor="book-email" className="block text-xs font-medium text-[#25282B] mb-1.5">
                       Email *
                     </label>
                     <input
@@ -660,12 +660,12 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@venue.com"
-                      className="w-full min-h-[44px] px-3.5 py-2 border-2 border-[#060707]/25 bg-[#ffffff] text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/20 bg-[#F3F0E9]/40 text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
                     />
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="book-venue" className="block text-xs font-medium text-[#060707] mb-1.5">
+                  <label htmlFor="book-venue" className="block text-xs font-medium text-[#25282B] mb-1.5">
                     City, Venue &amp; Target Date *
                   </label>
                   <input
@@ -674,11 +674,11 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                     value={venueDate}
                     onChange={(e) => setVenueDate(e.target.value)}
                     placeholder="Ibiza · Club / Beach Club · Date"
-                    className="w-full min-h-[44px] px-3.5 py-2 border-2 border-[#060707]/25 bg-[#ffffff] text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/20 bg-[#F3F0E9]/40 text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
                   />
                 </div>
                 <div>
-                  <label htmlFor="book-message" className="block text-xs font-medium text-[#060707] mb-1.5">
+                  <label htmlFor="book-message" className="block text-xs font-medium text-[#25282B] mb-1.5">
                     Set Details &amp; Notes
                   </label>
                   <textarea
@@ -687,7 +687,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Set length, event concept, lineup details..."
-                    className="w-full px-3.5 py-2.5 border-2 border-[#060707]/25 bg-[#ffffff] text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#25282B]/20 bg-[#F3F0E9]/40 text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
                   />
                 </div>
                 {formError && (
@@ -697,7 +697,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                 )}
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#060707] hover:bg-[#1c7e81] text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
                 >
                   <span>Prepare Booking Inquiry</span>
                   <ArrowUpRight className="w-4 h-4" />

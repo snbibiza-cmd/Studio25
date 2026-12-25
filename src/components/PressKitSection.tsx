@@ -91,21 +91,21 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
     <section
       id="press-kit"
       aria-labelledby="press-kit-heading"
-      className="py-16 sm:py-24 bg-[#6394d0]/15/55 text-[#060707] border-t border-[#060707]/10"
+      className="py-16 sm:py-24 bg-[#F3F0E9] text-[#25282B] border-t border-[#25282B]/12"
     >
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
-              03 · Label Toolkit &amp; Press Kit
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0">
+              Label Toolkit &amp; Press Kit
             </p>
             <h2
               id="press-kit-heading"
-              className="font-serif-disp font-semibold text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.04] tracking-[-0.015em] text-[#060707] mt-2 mb-2"
+              className="font-serif-disp font-semibold text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.04] tracking-[-0.015em] text-[#25282B] mt-2 mb-2"
             >
               Press Bios &amp; Brand Assets
             </h2>
-            <p className="text-[15.5px] leading-relaxed text-[#060707]/80 m-0">
+            <p className="text-[15.5px] leading-relaxed text-[#25282B]/78 m-0">
               Everything promoters, media desks, venues, and collaborators need — ready to copy or
               package in one click.
             </p>
@@ -116,30 +116,30 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
               href={CONFIG.beatportLabel}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-none border border-[#060707]/20 bg-[#FFFFFF] hover:border-[#063439] text-xs font-semibold text-[#060707] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg border border-[#25282B]/15 bg-[#FFFFFF] hover:border-[#B69A70] text-xs font-semibold text-[#25282B] transition-colors whitespace-nowrap"
             >
               <span>TWNTY5 Beatport #25645</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" aria-hidden="true" />
             </a>
             <a
               href={CONFIG.spotifyArtist}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-none border border-[#060707]/20 bg-[#FFFFFF] hover:border-[#063439] text-xs font-semibold text-[#060707] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg border border-[#25282B]/15 bg-[#FFFFFF] hover:border-[#B69A70] text-xs font-semibold text-[#25282B] transition-colors whitespace-nowrap"
             >
               <span>Just Dennis · Spotify</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#1c7e81]" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A70]" aria-hidden="true" />
             </a>
           </div>
         </div>
 
         {/* Bio Switcher Card */}
-        <div className="rounded-none border border-[#060707]/15 bg-[#FFFFFF] p-6 sm:p-8 ">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#060707]/12">
+        <div className="rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] p-6 sm:p-8 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#25282B]/10">
             <div
               role="tablist"
               aria-label="Select biography length"
-              className="inline-flex items-center gap-1 p-1 rounded-none bg-[#ffffff] border border-[#060707]/15 self-start sm:self-auto"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F3F0E9] border border-[#25282B]/10 self-start sm:self-auto"
             >
               <button
                 role="tab"
@@ -149,10 +149,10 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                   setBioTab('short');
                   setBioCopied(false);
                 }}
-                className={`min-h-[38px] px-4 py-1.5 rounded-none text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   bioTab === 'short'
-                    ? 'bg-[#063439] text-[#ffffff]'
-                    : 'text-[#060707]/80 hover:text-[#060707]'
+                    ? 'bg-[#25282B] text-[#F3F0E9]'
+                    : 'text-[#25282B]/75 hover:text-[#25282B]'
                 }`}
               >
                 Short Bio (50 Words · Flyers)
@@ -165,10 +165,10 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                   setBioTab('full');
                   setBioCopied(false);
                 }}
-                className={`min-h-[38px] px-4 py-1.5 rounded-none text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   bioTab === 'full'
-                    ? 'bg-[#063439] text-[#ffffff]'
-                    : 'text-[#060707]/80 hover:text-[#060707]'
+                    ? 'bg-[#25282B] text-[#F3F0E9]'
+                    : 'text-[#25282B]/75 hover:text-[#25282B]'
                 }`}
               >
                 Full Bio (Press &amp; Features)
@@ -178,7 +178,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             <button
               type="button"
               onClick={copyBio}
-              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-5 py-2 rounded-none bg-[#063439] hover:bg-[#e18767] text-[#060707] hover:text-[#060707] text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-5 py-2 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
               {bioCopied ? (
                 <>
@@ -194,82 +194,82 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             </button>
           </div>
 
-          <div className="mt-5 rounded-none border border-[#060707]/12 bg-[#ffffff]/70 p-5 sm:p-6">
-            <div className="space-y-4 text-sm sm:text-[15.5px] text-[#060707] leading-[1.75]">
+          <div className="mt-5 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9]/60 p-5 sm:p-6">
+            <div className="space-y-4 text-sm sm:text-[15.5px] text-[#25282B] leading-[1.75]">
               {activeBio.split('\n\n').map((para, idx) => (
                 <p key={idx} className="m-0">
                   {para}
                 </p>
               ))}
             </div>
-            <div className="mt-5 pt-3.5 border-t border-[#060707]/12 text-xs text-[#063439] flex flex-wrap items-center justify-between gap-2 tabular-nums">
+            <div className="mt-5 pt-3.5 border-t border-[#25282B]/10 text-xs text-[#25282B]/65 flex flex-wrap items-center justify-between gap-2 tabular-nums">
               <span>
                 {bioTab === 'short'
                   ? 'Formatted for event listings, ticketing headers & flyer notes'
                   : 'Formatted for press releases, label features & A&R introductions'}
               </span>
-              <span className="font-mono-code font-medium text-[#1c7e81]">{wordCount} words</span>
+              <span className="font-mono-code font-medium text-[#B69A70]">{wordCount} words</span>
             </div>
           </div>
         </div>
 
         {/* Why STUDIO25 Quick Roster Strip */}
-        <div className="mt-6 rounded-none border border-[#060707]/15 bg-[#FFFFFF] p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#060707]/12">
-            <h3 className="font-serif-disp font-semibold text-2xl text-[#060707] m-0">
+        <div className="mt-6 rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] p-6 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#25282B]/10">
+            <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0">
               STUDIO25 Pillars &amp; Label Roster
             </h3>
-            <span className="text-xs text-[#063439]">
-              {LABELS.length} active imprints · Established 2009
+            <span className="text-xs text-[#25282B]/65">
+              {LABELS.length} active imprints · Established 2008
             </span>
           </div>
           <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 list-none p-0 m-0">
             {WHY_STUDIO_25.map((point, idx) => (
               <li
                 key={point}
-                className="rounded-none border border-[#060707]/12 bg-[#ffffff]/75 px-4 py-3 flex items-baseline gap-2.5"
+                className="rounded-xl border border-[#25282B]/10 bg-[#F3F0E9]/65 px-4 py-3 flex items-baseline gap-2.5"
               >
-                <span className="font-mono-code text-xs text-[#1c7e81] tabular-nums shrink-0">
+                <span className="font-mono-code text-xs font-medium text-[#B69A70] tabular-nums shrink-0">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-[#060707]">{point}</span>
+                <span className="text-xs sm:text-sm font-medium text-[#25282B]">{point}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Instant Browser ZIP Packager Vault */}
-        <div id="vault" className="mt-10 pt-8 border-t border-[#060707]/12">
+        <div id="vault" className="mt-10 pt-8 border-t border-[#25282B]/12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0">
                 Instant Promoter &amp; Media Asset Vault
               </p>
-              <h3 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#060707] mt-1 mb-0">
+              <h3 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] mt-1 mb-0">
                 Vector Wordmarks &amp; Release Artwork ZIPs
               </h3>
             </div>
-            <span className="text-xs text-[#063439]">
+            <span className="text-xs text-[#25282B]/65">
               Direct browser packaging · Ready for flyers, DSPs &amp; press
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Release Artwork & Press Brief ZIP */}
-            <div className="rounded-none border border-[#060707]/15 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5 shadow-sm">
+            <div className="rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-none border border-[#060707]/15 bg-[#ffffff] text-[#1c7e81]">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9] text-[#B69A70]">
                     <FileArchive className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-medium text-[#063439] tabular-nums">
+                  <span className="text-xs font-medium text-[#25282B]/65 tabular-nums">
                     Press Bio + Cover JPGs
                   </span>
                 </div>
-                <h4 className="font-serif-disp font-semibold text-xl text-[#060707] m-0">
+                <h4 className="font-serif-disp font-semibold text-xl text-[#25282B] m-0">
                   Press Kit &amp; Release Art ZIP
                 </h4>
-                <p className="text-xs leading-relaxed text-[#060707]/80 mt-2 mb-4">
+                <p className="text-xs leading-relaxed text-[#25282B]/75 mt-2 mb-4">
                   Includes formatted Short &amp; Full STUDIO25 biographies plus approved TWNTY5
                   Records release cover artwork ready for press desks. Click a cover to inspect.
                 </p>
@@ -287,9 +287,9 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                         })
                       }
                       aria-label={`Inspect cover for ${cover.title}`}
-                      className="group flex items-center gap-3 p-2 rounded-none border border-[#060707]/12 bg-[#ffffff]/80 hover:border-[#063439] text-left transition-colors cursor-pointer"
+                      className="group flex items-center gap-3 p-2 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9]/65 hover:border-[#B69A70] text-left transition-colors cursor-pointer"
                     >
-                      <div className="w-12 h-12 rounded-none overflow-hidden border border-[#060707]/15 shrink-0 bg-[#063439]">
+                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-[#25282B]/10 shrink-0 bg-[#25282B]">
                         <img
                           src={cover.url}
                           alt={cover.title}
@@ -297,7 +297,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                           className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
                         />
                       </div>
-                      <span className="text-xs font-medium text-[#060707] truncate">
+                      <span className="text-xs font-medium text-[#25282B] truncate">
                         {cover.title}
                       </span>
                     </button>
@@ -309,7 +309,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                 type="button"
                 onClick={handleDownloadPressPack}
                 disabled={busyPack === 'press'}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#063439] hover:bg-[#e18767] text-[#060707] hover:text-[#060707] disabled:opacity-60 text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] disabled:opacity-60 text-xs font-semibold transition-colors cursor-pointer"
               >
                 {donePack === 'press' ? (
                   <>
@@ -330,29 +330,29 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             </div>
 
             {/* Vector Logos ZIP */}
-            <div className="rounded-none border border-[#060707]/15 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5 shadow-sm">
+            <div className="rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-none border border-[#060707]/15 bg-[#ffffff] text-[#1c7e81]">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9] text-[#B69A70]">
                     <Layers className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-medium text-[#063439]">
+                  <span className="text-xs font-medium text-[#25282B]/65">
                     Ivory &amp; Charcoal SVG + PNG
                   </span>
                 </div>
-                <h4 className="font-serif-disp font-semibold text-xl text-[#060707] m-0">
+                <h4 className="font-serif-disp font-semibold text-xl text-[#25282B] m-0">
                   Vector Wordmarks ZIP
                 </h4>
-                <p className="text-xs leading-relaxed text-[#060707]/80 mt-2 mb-4">
+                <p className="text-xs leading-relaxed text-[#25282B]/75 mt-2 mb-4">
                   Scalable SVG wordmarks and high-resolution transparent PNG files for both STUDIO25
                   and TWNTY5 Records in light ivory and deep charcoal finishes.
                 </p>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-none border border-[#060707]/20 bg-[#063439] p-3 flex items-center justify-center h-16">
+                  <div className="rounded-xl border border-[#25282B]/15 bg-[#25282B] p-3 flex items-center justify-center h-16">
                     <BrandLogo variant="dark" size="header" />
                   </div>
-                  <div className="rounded-none border border-[#060707]/15 bg-[#ffffff] p-3 flex items-center justify-center h-16">
+                  <div className="rounded-xl border border-[#25282B]/12 bg-[#F3F0E9] p-3 flex items-center justify-center h-16">
                     <BrandLogo variant="light" size="header" />
                   </div>
                 </div>
@@ -362,7 +362,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                 type="button"
                 onClick={handleDownloadLogos}
                 disabled={busyPack === 'logos'}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] disabled:opacity-60 text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9] disabled:opacity-60 text-xs font-semibold transition-colors cursor-pointer"
               >
                 {donePack === 'logos' ? (
                   <>
@@ -392,29 +392,32 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
           aria-modal="true"
           aria-labelledby="epk-lightbox-title"
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-[320] flex items-center justify-center p-4 sm:p-6 bg-[#063439]/90 backdrop-blur-xs"
+          className="fixed inset-0 z-[320] flex items-center justify-center p-4 sm:p-6 bg-[#25282B]/85 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-none overflow-hidden bg-[#FFFFFF] border border-[#060707]/20 shadow-2xl"
+            className="w-full max-w-lg rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#25282B]/15 shadow-2xl"
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#060707]/12">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#25282B]/10">
               <div>
-                <h4 id="epk-lightbox-title" className="font-serif-disp font-semibold text-lg text-[#060707] m-0">
+                <h4
+                  id="epk-lightbox-title"
+                  className="font-serif-disp font-semibold text-lg text-[#25282B] m-0"
+                >
                   {lightbox.title}
                 </h4>
-                <p className="text-xs text-[#063439] m-0 mt-0.5">{lightbox.subtitle}</p>
+                <p className="text-xs text-[#25282B]/65 m-0 mt-0.5">{lightbox.subtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close artwork preview"
-                className="w-9 h-9 rounded-none border border-[#060707]/20 flex items-center justify-center text-[#060707] hover:bg-[#063439] hover:text-[#ffffff] transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-lg border border-[#25282B]/15 flex items-center justify-center text-[#25282B] hover:bg-[#25282B] hover:text-[#F3F0E9] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="aspect-square bg-[#063439]">
+            <div className="aspect-square bg-[#25282B]">
               <img src={lightbox.src} alt={lightbox.title} className="w-full h-full object-cover" />
             </div>
           </div>

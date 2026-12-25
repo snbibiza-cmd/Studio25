@@ -121,7 +121,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate('/services');
               }}
-              className="inline-flex items-center gap-2 min-h-[46px] bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[46px] rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
             >
               <span>Explore Services</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -132,7 +132,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate('/contact');
               }}
-              className="inline-flex items-center gap-2 min-h-[46px] border border-[#F3F0E9]/30 hover:border-[#F3F0E9] text-[#F3F0E9] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[46px] rounded-lg border border-[#F3F0E9]/30 hover:border-[#F3F0E9] text-[#F3F0E9] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
             >
               <span>Contact STUDIO25</span>
             </a>

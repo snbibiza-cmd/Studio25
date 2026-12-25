@@ -168,8 +168,8 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
   };
 
   const renderTable = (rows: ReleaseItem[]) => (
-    <div className="border border-[#060707]/12 rounded-none overflow-hidden bg-[#FFFFFF]">
-      <div className="hidden md:grid grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-4 items-center px-5 py-3 border-b border-[#060707]/10 text-[11px] uppercase tracking-[0.12em] text-[#063439]">
+    <div className="border border-[#25282B]/10 rounded-2xl overflow-hidden bg-[#FFFFFF] shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
+      <div className="hidden md:grid grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-4 items-center px-5 py-3.5 border-b border-[#25282B]/10 bg-[#F3F0E9]/60 text-[11px] font-mono-code uppercase tracking-[0.12em] text-[#25282B]/70">
         <span>#</span>
         <span>Art</span>
         <span>Title</span>
@@ -190,14 +190,14 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
         return (
           <div
             key={rel.id}
-            className={`grid grid-cols-[36px_48px_minmax(0,1fr)_auto] md:grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-3 sm:gap-4 items-center px-4 sm:px-5 py-3.5 border-b last:border-b-0 border-[#060707]/10 transition-colors ${
-              isCurrent ? 'bg-[#e18767]/15' : 'hover:bg-[#ffffff]'
+            className={`grid grid-cols-[36px_48px_minmax(0,1fr)_auto] md:grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-3 sm:gap-4 items-center px-4 sm:px-5 py-3.5 border-b last:border-b-0 border-[#25282B]/8 transition-colors ${
+              isCurrent ? 'bg-[#B69A70]/18' : 'hover:bg-[#F3F0E9]/50'
             }`}
           >
-            <span className="font-mono-code text-xs text-[#1c7e81] tabular-nums">
+            <span className="font-mono-code text-xs text-[#8C7046] tabular-nums">
               {String(idx + 1).padStart(2, '0')}
             </span>
-            <div className="w-11 h-11 rounded overflow-hidden border border-[#060707]/15 shrink-0">
+            <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#25282B]/12 shrink-0">
               <ReleaseCoverSVG
                 title={rel.title}
                 artist={rel.artist}
@@ -213,20 +213,20 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               <button
                 type="button"
                 onClick={() => onTogglePlay(rel.id)}
-                className="text-left font-serif-disp font-semibold text-lg text-[#060707] hover:text-[#1c7e81] truncate cursor-pointer"
+                className="text-left font-serif-disp font-semibold text-lg text-[#25282B] hover:text-[#8C7046] truncate cursor-pointer"
               >
                 {rel.title}
               </button>
-              <p className="md:hidden text-xs text-[#060707]/80 m-0 truncate">
+              <p className="md:hidden text-xs text-[#25282B]/70 m-0 truncate">
                 {rel.artist} · {rel.genre} · {rel.cat || `${rel.bpm} BPM`}
               </p>
             </div>
-            <span className="hidden md:block text-sm text-[#060707]/80 truncate">{rel.artist}</span>
-            <span className="hidden md:block text-xs text-[#063439] truncate">{rel.genre}</span>
-            <span className="hidden md:block text-xs text-[#063439] tabular-nums">
+            <span className="hidden md:block text-sm text-[#25282B]/75 truncate">{rel.artist}</span>
+            <span className="hidden md:block text-xs text-[#25282B]/70 truncate">{rel.genre}</span>
+            <span className="hidden md:block text-xs text-[#25282B]/70 tabular-nums">
               {rel.soon ? 'Coming soon' : rel.date ? shortDate(rel.date) : rel.year || 'Catalogue'}
             </span>
-            <span className="hidden md:block font-mono-code text-xs text-[#1c7e81] tabular-nums truncate">
+            <span className="hidden md:block font-mono-code text-xs text-[#8C7046] tabular-nums truncate">
               {rel.cat || `${rel.bpm} BPM`}
             </span>
             <div className="flex items-center justify-end gap-2">
@@ -236,8 +236,8 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 aria-label={`${isPlaying ? 'Pause' : 'Play'} ${rel.title}`}
                 className={`w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
                   isCurrent
-                    ? 'bg-[#063439] border-[#060707] text-[#ffffff]'
-                    : 'border-[#060707]/25 text-[#060707] hover:bg-[#063439] hover:text-[#ffffff]'
+                    ? 'bg-[#25282B] border-[#25282B] text-[#F3F0E9]'
+                    : 'border-[#25282B]/20 text-[#25282B] hover:bg-[#25282B] hover:text-[#F3F0E9]'
                 }`}
               >
                 {isPlaying ? (
@@ -251,7 +251,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   href={primaryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#060707] hover:text-[#1c7e81] whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#25282B] hover:text-[#8C7046] whitespace-nowrap"
                 >
                   {storeLabel} <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
@@ -265,19 +265,19 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
 
   return (
     <>
-      <section className="bg-[#ffffff] text-[#060707] pt-28 sm:pt-36 pb-16 sm:pb-24">
+      <section className="bg-[#F3F0E9] text-[#25282B] pt-28 sm:pt-36 pb-16 sm:pb-24">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
             <div className="max-w-[36ch]">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
                 Our Releases · STUDIO25 Label Family
               </p>
-              <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#060707] mt-3 mb-0">
+              <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#25282B] mt-3 mb-0">
                 Discover Our Music.
               </h1>
             </div>
             <div className="max-w-[50ch]">
-              <p className="text-base leading-relaxed text-[#060707]/80 m-0">
+              <p className="text-base leading-relaxed text-[#25282B]/75 m-0">
                 Discover music from the STUDIO25 independent label family across TWNTY5 Records,
                 Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records.
               </p>
@@ -306,10 +306,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 role="tab"
                 aria-selected={labelFilter === key}
                 onClick={() => handleLabelChange(key)}
-                className={`text-xs font-medium px-4 py-2.5 rounded-none border transition-colors whitespace-nowrap cursor-pointer ${
+                className={`text-xs font-medium px-4 py-2.5 rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                   labelFilter === key
-                    ? 'bg-[#063439] border-[#060707] text-[#ffffff]'
-                    : 'bg-[#FFFFFF] border-[#e18767]/60 text-[#060707] hover:bg-[#063439] hover:border-[#060707] hover:text-[#ffffff]'
+                    ? 'bg-[#25282B] border-[#25282B] text-[#F3F0E9]'
+                    : 'bg-[#FFFFFF] border-[#25282B]/15 text-[#25282B] hover:bg-[#DCE5E8] hover:border-[#25282B]/25'
                 }`}
               >
                 {label}
@@ -318,8 +318,8 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
           </div>
 
           {preorderRelease && (labelFilter === 'all' || labelFilter === 'twnty5') && !hasSubFilter && (
-            <div className="grid grid-cols-1 md:grid-cols-[200px_1fr_auto] gap-6 sm:gap-9 items-center border border-[#060707]/15 bg-[#FFFFFF] rounded-none p-6 sm:p-8 mb-10 shadow-[0_4px_20px_rgba(6,7,7,0.04)]">
-              <div className="aspect-square border border-[#060707]/15 rounded-none w-44 md:w-full overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-[200px_1fr_auto] gap-6 sm:gap-9 items-center border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 mb-10 shadow-[0_8px_28px_rgba(37,40,43,0.06)]">
+              <div className="aspect-square border border-[#25282B]/10 rounded-xl w-44 md:w-full overflow-hidden">
                 <ReleaseCoverSVG
                   title={preorderRelease.title}
                   artist={preorderRelease.artist}
@@ -329,17 +329,17 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 />
               </div>
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1c7e81] m-0">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] m-0">
                   Featured Preorder · TWNTY5 Records · {shortDate(preorderRelease.date)}
                 </p>
-                <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#060707] mt-2 mb-2">
+                <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] mt-2 mb-2">
                   {preorderRelease.title}
                 </h2>
-                <p className="text-sm text-[#060707]/80 m-0 tabular-nums">
+                <p className="text-sm text-[#25282B]/75 m-0 tabular-nums">
                   {preorderRelease.artist} · {preorderRelease.genre} · {preorderRelease.bpm} BPM ·{' '}
                   {preorderRelease.price}
                 </p>
-                <p className="text-sm leading-relaxed text-[#060707]/80 mt-3 max-w-[54ch] m-0">
+                <p className="text-sm leading-relaxed text-[#25282B]/75 mt-3 max-w-[54ch] m-0">
                   {preorderRelease.note}
                 </p>
               </div>
@@ -348,14 +348,14 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   href={preorderRelease.beatport || CONFIG.beatportLabel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 bg-[#25282B] text-[#F3F0E9] text-xs font-medium px-6 py-3 rounded-lg hover:bg-[#B69A70] hover:text-[#25282B] transition-colors whitespace-nowrap"
                 >
                   Preorder on Beatport <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <button
                   type="button"
                   onClick={() => onTogglePlay(preorderRelease.id)}
-                  className="inline-flex items-center justify-center gap-2 border border-[#060707]/25 text-[#060707] text-xs font-medium px-6 py-3 rounded-none hover:border-[#060707] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 border border-[#25282B]/20 text-[#25282B] text-xs font-medium px-6 py-3 rounded-lg hover:border-[#25282B] hover:bg-[#F3F0E9] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   {preview.currentId === preorderRelease.id && preview.playing ? (
                     <>
@@ -372,10 +372,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
           )}
 
           {/* Secondary Search, Filters & Grid/List Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-10 pb-6 border-b border-[#060707]/12">
+          <div className="flex flex-wrap items-center gap-2.5 mb-10 pb-6 border-b border-[#25282B]/12">
             <div className="relative w-full sm:w-64">
               <Search
-                className="w-3.5 h-3.5 text-[#063439] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-3.5 h-3.5 text-[#25282B]/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -384,14 +384,14 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search title, artist, cat #..."
                 aria-label="Search releases"
-                className="w-full text-xs pl-8 pr-7 py-2.5 rounded-none border border-[#060707]/15 text-[#060707] bg-[#FFFFFF] focus:outline-none focus:border-[#063439]"
+                className="w-full text-xs pl-8 pr-7 py-2.5 rounded-lg border border-[#25282B]/15 text-[#25282B] bg-[#FFFFFF] focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#063439] hover:text-[#060707] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#25282B]/60 hover:text-[#25282B] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -399,7 +399,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
             </div>
 
             {(labelFilter === 'all' || labelFilter === 'twnty5') && (
-              <div className="inline-flex border border-[#060707]/15 bg-[#FFFFFF] rounded-none p-1">
+              <div className="inline-flex border border-[#25282B]/15 bg-[#FFFFFF] rounded-xl p-1 gap-0.5">
                 {(
                   [
                     ['all', 'All Eras'],
@@ -412,10 +412,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                     key={key}
                     type="button"
                     onClick={() => setEra(key)}
-                    className={`text-xs font-medium px-3.5 py-2 rounded-none transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`text-xs font-medium px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       era === key
-                        ? 'bg-[#063439] text-[#ffffff]'
-                        : 'text-[#060707]/80 hover:text-[#060707]'
+                        ? 'bg-[#25282B] text-[#F3F0E9]'
+                        : 'text-[#25282B]/75 hover:text-[#25282B]'
                     }`}
                   >
                     {label}
@@ -431,7 +431,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               id="rel-genre"
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
-              className="text-xs font-medium px-4 py-2.5 rounded-none border border-[#060707]/15 text-[#060707] bg-[#FFFFFF] focus:outline-none focus:border-[#063439]"
+              className="text-xs font-medium px-4 py-2.5 rounded-lg border border-[#25282B]/15 text-[#25282B] bg-[#FFFFFF] focus:outline-none focus:border-[#B69A70]"
             >
               <option value="">All genres</option>
               {allGenres.map((genre) => (
@@ -448,7 +448,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               id="rel-artist"
               value={selectedArtist}
               onChange={(e) => setSelectedArtist(e.target.value)}
-              className="text-xs font-medium px-4 py-2.5 rounded-none border border-[#060707]/15 text-[#060707] bg-[#FFFFFF] focus:outline-none focus:border-[#063439]"
+              className="text-xs font-medium px-4 py-2.5 rounded-lg border border-[#25282B]/15 text-[#25282B] bg-[#FFFFFF] focus:outline-none focus:border-[#B69A70]"
             >
               <option value="">All artists</option>
               {allArtists.map((artist) => (
@@ -458,14 +458,14 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               ))}
             </select>
 
-            <div className="inline-flex border border-[#060707]/15 bg-[#FFFFFF] rounded-none p-1">
+            <div className="inline-flex border border-[#25282B]/15 bg-[#FFFFFF] rounded-xl p-1 gap-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`text-xs font-medium px-3 py-1.5 rounded-none transition-colors cursor-pointer ${
+                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-[#063439] text-[#ffffff]'
-                    : 'text-[#060707]/80 hover:text-[#060707]'
+                    ? 'bg-[#25282B] text-[#F3F0E9]'
+                    : 'text-[#25282B]/75 hover:text-[#25282B]'
                 }`}
               >
                 Grid
@@ -473,10 +473,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`text-xs font-medium px-3 py-1.5 rounded-none transition-colors cursor-pointer ${
+                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-[#063439] text-[#ffffff]'
-                    : 'text-[#060707]/80 hover:text-[#060707]'
+                    ? 'bg-[#25282B] text-[#F3F0E9]'
+                    : 'text-[#25282B]/75 hover:text-[#25282B]'
                 }`}
               >
                 Catalogue List
@@ -492,7 +492,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   setSelectedGenre('');
                   setSearchTerm('');
                 }}
-                className="text-xs font-medium text-[#1c7e81] hover:text-[#060707] px-2 py-2 cursor-pointer"
+                className="text-xs font-medium text-[#8C7046] hover:text-[#25282B] px-2 py-2 cursor-pointer"
               >
                 Clear filters
               </button>
@@ -512,9 +512,9 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
 
               return (
                 <div key={section.id} data-label={section.id}>
-                  <div className="flex items-end justify-between gap-4 flex-wrap pb-4 mb-6 border-b border-[#e18767]">
+                  <div className="flex items-end justify-between gap-4 flex-wrap pb-4 mb-6 border-b border-[#B69A70]/60">
                     <div>
-                      <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl tracking-[0.02em] text-[#060707] mt-1 mb-0">
+                      <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl tracking-[0.01em] text-[#25282B] mt-1 mb-0">
                         {section.heading}
                       </h2>
                     </div>
@@ -523,7 +523,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                         href={section.catalogueUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-medium text-[#060707] hover:text-[#1c7e81] border-b border-[#e18767] pb-1 inline-flex items-center gap-1 whitespace-nowrap"
+                        className="text-xs font-medium text-[#25282B] hover:text-[#8C7046] border-b border-[#B69A70] pb-1 inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         {section.catalogueLabel} <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
@@ -551,8 +551,8 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                       )}
 
                       {labelFilter !== 'all' && remainingCount > 0 && section.catalogueUrl && (
-                        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border-2 border-[#060707] bg-[#f5f6f7]">
-                          <p className="text-sm text-[#063439] m-0">
+                        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] shadow-[0_4px_16px_rgba(37,40,43,0.04)]">
+                          <p className="text-sm text-[#25282B]/80 m-0">
                             Showing the first 6 releases. {remainingCount} more available on{' '}
                             {storeLabel}.
                           </p>
@@ -560,7 +560,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                             href={section.catalogueUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 rounded-lg bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
                           >
                             <span>View rest on {storeLabel}</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -569,13 +569,13 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                       )}
                     </>
                   ) : (
-                    <p className="text-sm text-[#063439] py-6 m-0">
+                    <p className="text-sm text-[#25282B]/70 py-6 m-0">
                       No releases in {section.heading} match the active filters.
                     </p>
                   )}
 
                   {section.footerNote && (
-                    <p className="text-xs text-[#063439] mt-4 m-0">{section.footerNote}</p>
+                    <p className="text-xs text-[#25282B]/65 mt-4 m-0">{section.footerNote}</p>
                   )}
                 </div>
               );
@@ -583,8 +583,8 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
 
             {hasSubFilter &&
               visibleSections.every((sec) => itemsByLabel[sec.id].length === 0) && (
-                <div className="border border-[#060707]/12 bg-[#FFFFFF] rounded-none p-8 text-center">
-                  <p className="text-sm text-[#060707]/80 m-0 mb-3">
+                <div className="border border-[#25282B]/12 bg-[#FFFFFF] rounded-2xl p-8 text-center shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
+                  <p className="text-sm text-[#25282B]/75 m-0 mb-4">
                     No releases match that filter across the selected labels.
                   </p>
                   <button
@@ -595,7 +595,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                       setSelectedGenre('');
                       setSearchTerm('');
                     }}
-                    className="text-xs font-medium bg-[#063439] text-[#ffffff] px-4 py-2 rounded-none cursor-pointer"
+                    className="text-xs font-medium bg-[#25282B] text-[#F3F0E9] hover:bg-[#B69A70] hover:text-[#25282B] px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
                   >
                     Reset all filters
                   </button>
@@ -606,14 +606,14 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
       </section>
 
       {/* Upcoming Releases */}
-      <section className="py-16 sm:py-20 bg-[#6394d0]/15/55 text-[#060707] border-t border-[#060707]/10">
+      <section className="py-16 sm:py-20 bg-[#DCE5E8]/50 text-[#25282B] border-t border-[#25282B]/10">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
                 Forthcoming
               </p>
-              <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#060707] mt-2 mb-0">
+              <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#25282B] mt-2 mb-0">
                 Upcoming in the Pipeline
               </h2>
             </div>
@@ -623,7 +623,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 e.preventDefault();
                 onNavigate('/labels');
               }}
-              className="text-sm font-medium text-[#060707] hover:text-[#1c7e81] inline-flex items-center gap-1"
+              className="text-sm font-medium text-[#25282B] hover:text-[#8C7046] inline-flex items-center gap-1"
             >
               Explore Our Labels <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -633,7 +633,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
             {PIPELINE.map((item) => (
               <article
                 key={item.id}
-                className="border border-dashed border-[#060707]/25 bg-[#FFFFFF] rounded-none overflow-hidden flex flex-col"
+                className="border border-dashed border-[#25282B]/25 bg-[#FFFFFF] rounded-2xl overflow-hidden flex flex-col shadow-[0_6px_22px_rgba(37,40,43,0.04)]"
               >
                 <div className="aspect-square">
                   <ReleaseCoverSVG
@@ -647,18 +647,18 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   />
                 </div>
                 <div className="p-5 flex flex-col gap-2 flex-1">
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#1c7e81] m-0">
+                  <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046] m-0">
                     {item.status === 'coming' ? 'Forthcoming' : 'Release TBC'}
                   </p>
-                  <h3 className="font-serif-disp font-semibold text-2xl text-[#060707] m-0">
+                  <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0">
                     {item.title}
                   </h3>
                   {item.date ? (
-                    <p className="text-xs text-[#063439] m-0">{formatDate(item.date)}</p>
+                    <p className="text-xs text-[#25282B]/70 m-0">{formatDate(item.date)}</p>
                   ) : (
-                    <p className="text-xs text-[#063439] m-0">Coming 2027</p>
+                    <p className="text-xs text-[#25282B]/70 m-0">Coming 2027</p>
                   )}
-                  <p className="text-sm leading-relaxed text-[#060707]/80 m-0">{item.note}</p>
+                  <p className="text-sm leading-relaxed text-[#25282B]/75 m-0">{item.note}</p>
                 </div>
               </article>
             ))}

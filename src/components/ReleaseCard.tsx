@@ -14,44 +14,48 @@ interface ReleaseCardProps {
 
 const TILE_THEMES = [
   {
-    bg: 'bg-[#063439]',
-    text: 'text-[#ffffff]',
-    meta: 'text-[#e8f0f8]',
-    btn: 'bg-[#e18767] text-[#060707] hover:bg-[#ffffff]',
-    link: 'text-[#ffffff] decoration-[#e18767] hover:text-[#e18767]',
-    subLink: 'text-[#e8f0f8]/80 hover:text-[#ffffff]',
-    price: 'text-[#e18767]',
-    border: 'border-[#063439]',
+    bg: 'bg-[#FFFFFF]',
+    text: 'text-[#25282B]',
+    meta: 'text-[#25282B]/65',
+    btn: 'bg-[#25282B] text-[#F3F0E9] hover:bg-[#B69A70] hover:text-[#25282B]',
+    link: 'text-[#25282B] decoration-[#B69A70] hover:text-[#B69A70]',
+    subLink: 'text-[#25282B]/70 hover:text-[#25282B]',
+    price: 'text-[#8C7046]',
+    progressBg: 'bg-[#25282B]/12',
+    progressFill: 'bg-[#B69A70]',
   },
   {
-    bg: 'bg-[#6394d0]',
-    text: 'text-[#060707]',
-    meta: 'text-[#060707]/80',
-    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#060707]',
-    link: 'text-[#060707] decoration-[#060707] hover:opacity-75',
-    subLink: 'text-[#060707]/80 hover:text-[#060707]',
-    price: 'text-[#060707]',
-    border: 'border-[#6394d0]',
+    bg: 'bg-[#DCE5E8]',
+    text: 'text-[#25282B]',
+    meta: 'text-[#25282B]/70',
+    btn: 'bg-[#25282B] text-[#F3F0E9] hover:bg-[#FFFFFF] hover:text-[#25282B]',
+    link: 'text-[#25282B] decoration-[#25282B]/50 hover:opacity-75',
+    subLink: 'text-[#25282B]/75 hover:text-[#25282B]',
+    price: 'text-[#25282B]',
+    progressBg: 'bg-[#25282B]/15',
+    progressFill: 'bg-[#25282B]',
   },
   {
-    bg: 'bg-[#1c7e81]',
-    text: 'text-[#ffffff]',
-    meta: 'text-[#ffffff]/90',
-    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#e18767] hover:text-[#060707]',
-    link: 'text-[#ffffff] decoration-[#ffffff] hover:text-[#e18767]',
-    subLink: 'text-[#ffffff]/85 hover:text-[#e18767]',
-    price: 'text-[#ffffff]',
-    border: 'border-[#1c7e81]',
+    bg: 'bg-[#25282B]',
+    text: 'text-[#F3F0E9]',
+    meta: 'text-[#F3F0E9]/70',
+    btn: 'bg-[#B69A70] text-[#25282B] hover:bg-[#F3F0E9]',
+    link: 'text-[#F3F0E9] decoration-[#B69A70] hover:text-[#B69A70]',
+    subLink: 'text-[#DCE5E8]/85 hover:text-[#F3F0E9]',
+    price: 'text-[#B69A70]',
+    progressBg: 'bg-white/20',
+    progressFill: 'bg-[#B69A70]',
   },
   {
-    bg: 'bg-[#e18767]',
-    text: 'text-[#060707]',
-    meta: 'text-[#060707]/80',
-    btn: 'bg-[#060707] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#060707]',
-    link: 'text-[#060707] decoration-[#060707] hover:opacity-75',
-    subLink: 'text-[#060707]/80 hover:text-[#060707]',
-    price: 'text-[#060707]',
-    border: 'border-[#e18767]',
+    bg: 'bg-[#E9E2D4]',
+    text: 'text-[#25282B]',
+    meta: 'text-[#25282B]/70',
+    btn: 'bg-[#25282B] text-[#F3F0E9] hover:bg-[#B69A70] hover:text-[#25282B]',
+    link: 'text-[#25282B] decoration-[#25282B]/50 hover:opacity-75',
+    subLink: 'text-[#25282B]/75 hover:text-[#25282B]',
+    price: 'text-[#25282B]',
+    progressBg: 'bg-[#25282B]/15',
+    progressFill: 'bg-[#25282B]',
   },
 ];
 
@@ -99,12 +103,12 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
 
   return (
     <article
-      className={`group flex flex-col ${theme.bg} ${theme.text} transition-transform duration-200 hover:-translate-y-0.5 ${
-        isCurrent ? 'ring-2 ring-[#060707] ring-offset-2' : ''
+      className={`group flex flex-col rounded-2xl overflow-hidden border border-[#25282B]/10 shadow-[0_6px_22px_rgba(37,40,43,0.06)] ${theme.bg} ${theme.text} transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(37,40,43,0.1)] ${
+        isCurrent ? 'ring-2 ring-[#B69A70] ring-offset-2 ring-offset-[#F3F0E9]' : ''
       }`}
     >
-      {/* Flush Square Cover Art */}
-      <div className="relative aspect-square overflow-hidden bg-[#060707]">
+      {/* Square Cover Art */}
+      <div className="relative aspect-square overflow-hidden bg-[#25282B]">
         <div
           onClick={() => onTogglePlay(release.id)}
           className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03] cursor-pointer"
@@ -125,7 +129,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
           type="button"
           onClick={() => onTogglePlay(release.id)}
           aria-label={`${isCurrent && isPlaying ? 'Pause' : 'Play'} preview of ${release.title}`}
-          className={`absolute right-0 bottom-0 z-10 w-11 h-11 flex items-center justify-center transition-colors duration-150 cursor-pointer ${theme.btn}`}
+          className={`absolute right-3 bottom-3 z-10 w-11 h-11 rounded-full flex items-center justify-center shadow-md transition-colors duration-150 cursor-pointer ${theme.btn}`}
         >
           {isCurrent && isPlaying ? (
             <Pause className="w-4 h-4 fill-current" />
@@ -135,8 +139,8 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         </button>
       </div>
 
-      {/* Repeating Monospaced Date + Bold Uppercase Headline */}
-      <div className="p-4 sm:p-5 flex flex-col gap-1.5 flex-1">
+      {/* Metadata + Headline */}
+      <div className="p-5 flex flex-col gap-1.5 flex-1">
         <div
           className={`flex items-center justify-between gap-2 font-mono-code text-[10.5px] uppercase tracking-[0.12em] tabular-nums ${theme.meta}`}
         >
@@ -147,7 +151,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         <button
           type="button"
           onClick={() => onTogglePlay(release.id)}
-          className={`text-left font-display font-semibold text-[1.35rem] leading-[1.14] tracking-[-0.015em] m-0 cursor-pointer hover:underline underline-offset-4 ${theme.text}`}
+          className={`text-left font-display font-semibold text-[1.3rem] leading-[1.16] tracking-[-0.015em] m-0 cursor-pointer hover:underline underline-offset-4 ${theme.text}`}
         >
           {release.title}
         </button>
@@ -157,9 +161,9 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         </p>
 
         {isCurrent && (
-          <div className="h-[3px] w-full bg-black/20 mt-2 overflow-hidden">
+          <div className={`h-[3px] w-full rounded-full mt-2 overflow-hidden ${theme.progressBg}`}>
             <div
-              className="h-full bg-[#ffffff] transition-[width] duration-150"
+              className={`h-full rounded-full transition-[width] duration-150 ${theme.progressFill}`}
               style={{ width: `${Math.min(100, Math.max(0, progress * 100)).toFixed(2)}%` }}
             />
           </div>

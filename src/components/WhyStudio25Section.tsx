@@ -32,9 +32,12 @@ export const WhyStudio25Section: React.FC<WhyStudio25SectionProps> = ({ compact 
               </p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-px bg-[#25282B]/14 border border-[#25282B]/14 m-0">
+            <dl className="grid grid-cols-2 gap-4 m-0">
               {WHY_STUDIO25_KEY_STATS.map((stat) => (
-                <div key={stat.label} className="bg-[#FFFFFF]/80 p-5 sm:p-6">
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-[#25282B]/10 bg-[#FFFFFF]/85 p-5 sm:p-6 shadow-[0_4px_16px_rgba(37,40,43,0.04)]"
+                >
                   <dd className="font-serif-disp font-semibold text-3xl sm:text-[2.35rem] leading-none text-[#25282B] m-0 tabular-nums">
                     {stat.value}
                   </dd>

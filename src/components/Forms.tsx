@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
-import { CONFIG, LABELS, OFFER, makeRef, money, normCode, quote } from '../data/studioData';
+import { CONFIG, LABELS, makeRef } from '../data/studioData';
 import {
   ARTIST_BOOKING_OPTIONS,
   ENQUIRY_PATHWAYS,
@@ -63,18 +63,25 @@ const GENRE_OPTIONS = [
 interface FormProps {
   onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
-  prefillCode?: string;
   initialStage?: string;
   initialEnquiryType?: string;
 }
 
 const inputBase =
-  'w-full text-[15px] text-[#060707] placeholder-[#1c7e81] bg-transparent border-0 border-b py-2.5 focus:outline-none transition-colors';
+  'w-full text-[15px] text-[#25282B] placeholder-[#25282B]/40 bg-transparent border-0 border-b py-2.5 focus:outline-none transition-colors';
+
+const PROJECT_SCOPES = [
+  'Full music production from scratch',
+  'Developing & finishing an existing demo',
+  'Mixing & mastering only',
+  'EP / multi-track project',
+  'Production + artwork, video & distribution',
+  'Discuss scope first',
+];
 
 export const ProductionBriefForm: React.FC<FormProps> = ({
   onNavigate,
   onToast,
-  prefillCode = '',
   initialStage = '',
 }) => {
   const [name, setName] = useState('');
@@ -85,21 +92,14 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
     STAGE_OPTIONS.some((o) => o.value === initialStage) ? initialStage : 'Demo'
   );
   const [services, setServices] = useState<string[]>([]);
-  const [budget, setBudget] = useState('');
+  const [projectScope, setProjectScope] = useState('');
   const [windowTarget, setWindowTarget] = useState('');
   const [links, setLinks] = useState('');
   const [brief, setBrief] = useState('');
-  const [offerCode, setOfferCode] = useState(prefillCode);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (prefillCode && !offerCode) {
-      setOfferCode(prefillCode);
-    }
-  }, [prefillCode, offerCode]);
 
   useEffect(() => {
     if (initialStage && STAGE_OPTIONS.some((o) => o.value === initialStage)) {
@@ -107,17 +107,13 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
     }
   }, [initialStage]);
 
-  const validOffer = normCode(offerCode) === OFFER.code;
-  const activePrice = Number(budget) || OFFER.standardPackage;
-  const q = quote(activePrice);
-
   const toggleService = (val: string) => {
     setServices((prev) => (prev.includes(val) ? prev.filter((s) => s !== val) : [...prev, val]));
     setErrors((e) => ({ ...e, services: false }));
   };
 
   const step1Done = Boolean(name.trim() && EMAIL_RE.test(email.trim()) && genre);
-  const step2Done = Boolean(services.length > 0 && budget && brief.trim());
+  const step2Done = Boolean(services.length > 0 && projectScope && brief.trim());
   const step3Done = consent;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -127,7 +123,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
       email: !email.trim() || !EMAIL_RE.test(email.trim()),
       genre: !genre,
       services: services.length === 0,
-      budget: !budget,
+      projectScope: !projectScope,
       brief: !brief.trim(),
       consent: !consent,
     };
@@ -152,26 +148,26 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
       <div
         role="status"
         aria-live="polite"
-        className="border border-[#060707]/15 rounded-none p-7 sm:p-11 bg-[#FFFFFF] text-[#060707] shadow-[0_2px_16px_rgba(6,7,7,0.04)]"
+        className="border border-[#25282B]/12 rounded-2xl p-7 sm:p-11 bg-[#FFFFFF] text-[#25282B] shadow-[0_8px_28px_rgba(37,40,43,0.06)]"
       >
-        <div className="w-11 h-11 rounded-none bg-[#e18767]/20 text-[#1c7e81] flex items-center justify-center mb-5">
+        <div className="w-11 h-11 rounded-full bg-[#DCE5E8] text-[#25282B] flex items-center justify-center mb-5">
           <Check className="w-5 h-5" />
         </div>
-        <h3 className="font-serif-disp text-3xl text-[#060707] m-0">Brief received</h3>
-        <p className="text-base leading-relaxed text-[#060707]/80 mt-3 max-w-[54ch]">
+        <h3 className="font-serif-disp text-3xl text-[#25282B] m-0">Brief received</h3>
+        <p className="text-base leading-relaxed text-[#25282B]/78 mt-3 max-w-[54ch]">
           Thank you — your production enquiry is with the STUDIO25 team. We review your material
           and respond within two working days to discuss scope, schedule and approach.
         </p>
-        <div className="border border-[#060707]/15 rounded-none px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#ffffff]">
-          <span className="text-xs uppercase tracking-[0.14em] text-[#063439]">Reference</span>
-          <strong className="font-mono-code text-base tracking-[0.1em] text-[#060707]">
+        <div className="border border-[#25282B]/12 rounded-xl px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#F3F0E9]">
+          <span className="text-xs uppercase tracking-[0.14em] text-[#B69A70] font-medium">
+            Reference
+          </span>
+          <strong className="font-mono-code text-base tracking-[0.1em] text-[#25282B]">
             {submittedRef}
           </strong>
         </div>
-        <p className="text-xs text-[#060707]/80">
-          {validOffer
-            ? `STUDIO25 applied — agreed price ${money(q.list)} − 25% = ${money(q.pay)} (50% advance: ${money(q.adv)})`
-            : 'No introductory code applied — standard rates will be quoted.'}
+        <p className="text-xs text-[#25282B]/70">
+          Scope, deliverables and quotation will be tailored to your project and confirmed in writing.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           <a
@@ -180,7 +176,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
               e.preventDefault();
               onNavigate('/releases');
             }}
-            className="inline-flex items-center gap-1.5 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors"
+            className="inline-flex items-center gap-1.5 bg-[#25282B] text-[#F3F0E9] text-xs font-medium px-6 py-3 rounded-lg hover:bg-[#B69A70] hover:text-[#25282B] transition-colors"
           >
             Explore Our Catalogue <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
@@ -190,7 +186,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
               e.preventDefault();
               onNavigate('/');
             }}
-            className="inline-flex items-center gap-1.5 border border-[#060707]/25 text-[#060707] text-xs font-medium px-6 py-3 rounded-none hover:border-[#060707] transition-colors"
+            className="inline-flex items-center gap-1.5 border border-[#25282B]/25 text-[#25282B] text-xs font-medium px-6 py-3 rounded-lg hover:border-[#25282B] transition-colors"
           >
             Back to Home
           </a>
@@ -203,9 +199,9 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-[#FFFFFF] text-[#060707] rounded-none p-6 sm:p-10 border border-[#060707]/12 shadow-[0_2px_16px_rgba(6,7,7,0.04)]"
+      className="bg-[#FFFFFF] text-[#25282B] rounded-2xl p-6 sm:p-10 border border-[#25282B]/12 shadow-[0_8px_28px_rgba(37,40,43,0.05)]"
     >
-      <div className="grid grid-cols-3 border-b border-[#060707]/12 mb-7" aria-hidden="true">
+      <div className="grid grid-cols-3 border-b border-[#25282B]/12 mb-7" aria-hidden="true">
         {[
           { label: '01. Your details', done: step1Done, active: !step1Done },
           { label: '02. Project scope', done: step2Done, active: step1Done && !step2Done },
@@ -215,10 +211,10 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
             key={step.label}
             className={`pb-3 text-xs font-medium border-b-2 transition-colors ${
               step.active
-                ? 'text-[#060707] border-[#063439]'
+                ? 'text-[#25282B] border-[#B69A70]'
                 : step.done
-                  ? 'text-[#1c7e81] border-transparent'
-                  : 'text-[#063439] border-transparent'
+                  ? 'text-[#B69A70] border-transparent'
+                  : 'text-[#25282B]/45 border-transparent'
             }`}
           >
             {step.label}
@@ -229,7 +225,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         <div>
-          <label htmlFor="p-name" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="p-name" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Name / Artist Name *
           </label>
           <input
@@ -244,7 +240,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
             className={`${inputBase} ${
               errors.name
                 ? 'border-[#9F2E1E] bg-[#9F2E1E]/5'
-                : 'border-[#060707]/22 focus:border-[#063439]'
+                : 'border-[#25282B]/22 focus:border-[#B69A70]'
             }`}
           />
           {errors.name && (
@@ -253,7 +249,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
         </div>
 
         <div>
-          <label htmlFor="p-email" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="p-email" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Email *
           </label>
           <input
@@ -269,7 +265,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
             className={`${inputBase} ${
               errors.email
                 ? 'border-[#9F2E1E] bg-[#9F2E1E]/5'
-                : 'border-[#060707]/22 focus:border-[#063439]'
+                : 'border-[#25282B]/22 focus:border-[#B69A70]'
             }`}
           />
           {errors.email && (
@@ -280,7 +276,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         <div>
-          <label htmlFor="p-country" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="p-country" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Country / Timezone
           </label>
           <input
@@ -288,12 +284,12 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             placeholder="Where are you based?"
-            className={`${inputBase} border-[#060707]/22 focus:border-[#063439]`}
+            className={`${inputBase} border-[#25282B]/22 focus:border-[#B69A70]`}
           />
         </div>
 
         <div>
-          <label htmlFor="p-genre" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="p-genre" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Genre *
           </label>
           <select
@@ -303,8 +299,8 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
               setGenre(e.target.value);
               setErrors((err) => ({ ...err, genre: false }));
             }}
-            className={`w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
-              errors.genre ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+            className={`w-full text-[15px] text-[#25282B] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
+              errors.genre ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'
             }`}
           >
             <option value="">Select a genre…</option>
@@ -321,19 +317,19 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
       </div>
 
       <div className="mb-6">
-        <span className="block text-xs font-medium text-[#060707]/80 mb-2.5">
+        <span className="block text-xs font-medium text-[#25282B]/80 mb-2.5">
           Where is the track right now?
         </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
           {STAGE_OPTIONS.map((opt) => {
             const checked = stage === opt.value;
             return (
               <label
                 key={opt.value}
-                className={`flex items-start gap-3 cursor-pointer p-3.5 border rounded-none transition-colors ${
+                className={`flex items-start gap-3 cursor-pointer p-4 border rounded-xl transition-colors ${
                   checked
-                    ? 'border-[#063439] bg-[#e18767]/12'
-                    : 'border-[#060707]/14 hover:border-[#060707]/30 bg-[#ffffff]/60'
+                    ? 'border-[#B69A70] bg-[#F3F0E9]'
+                    : 'border-[#25282B]/12 hover:border-[#B69A70]/60 bg-[#F3F0E9]/45'
                 }`}
               >
                 <input
@@ -342,11 +338,13 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
                   value={opt.value}
                   checked={checked}
                   onChange={() => setStage(opt.value)}
-                  className="mt-1 accent-[#063439]"
+                  className="mt-1 accent-[#25282B]"
                 />
-                <span className="text-sm text-[#060707]">
+                <span className="text-sm font-medium text-[#25282B]">
                   {opt.title}
-                  <em className="block not-italic text-xs text-[#063439] mt-0.5">{opt.sub}</em>
+                  <em className="block not-italic font-normal text-xs text-[#25282B]/65 mt-0.5">
+                    {opt.sub}
+                  </em>
                 </span>
               </label>
             );
@@ -355,10 +353,10 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
       </div>
 
       <div className="mb-6">
-        <span className="block text-xs font-medium text-[#060707]/80 mb-2.5">
+        <span className="block text-xs font-medium text-[#25282B]/80 mb-2.5">
           Services required *
         </span>
-        <div className={`flex flex-wrap gap-2 ${errors.services ? 'ring-1 ring-[#9F2E1E] p-1' : ''}`}>
+        <div className={`flex flex-wrap gap-2 ${errors.services ? 'ring-1 ring-[#9F2E1E] rounded-lg p-1' : ''}`}>
           {SERVICE_CHIPS.map((svc) => {
             const checked = services.includes(svc);
             return (
@@ -367,10 +365,10 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
                 type="button"
                 onClick={() => toggleService(svc)}
                 aria-pressed={checked}
-                className={`px-3.5 py-2 text-xs font-medium border rounded-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   checked
-                    ? 'bg-[#063439] text-[#ffffff] border-[#060707]'
-                    : 'border-[#060707]/18 text-[#060707]/80 hover:border-[#060707] bg-[#ffffff]/60'
+                    ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
+                    : 'border-[#25282B]/18 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/50'
                 }`}
               >
                 {svc}
@@ -385,42 +383,41 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         <div>
-          <label htmlFor="p-budget" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-            Project budget *
+          <label htmlFor="p-scope" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
+            Project scope *
           </label>
           <select
-            id="p-budget"
-            value={budget}
+            id="p-scope"
+            value={projectScope}
             onChange={(e) => {
-              setBudget(e.target.value);
-              setErrors((err) => ({ ...err, budget: false }));
+              setProjectScope(e.target.value);
+              setErrors((err) => ({ ...err, projectScope: false }));
             }}
-            className={`w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
-              errors.budget ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+            className={`w-full text-[15px] text-[#25282B] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
+              errors.projectScope ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'
             }`}
           >
-            <option value="">Select a budget…</option>
-            <option value="499">€499 — Standard package</option>
-            <option value="800">€800</option>
-            <option value="1200">€1,200</option>
-            <option value="2000">€2,000</option>
-            <option value="3000">€3,000+</option>
-            <option value="0">Discuss scope first</option>
+            <option value="">Select project scope…</option>
+            {PROJECT_SCOPES.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
           </select>
-          {errors.budget && (
-            <span className="block text-xs text-[#9F2E1E] mt-1.5">Select the closest budget</span>
+          {errors.projectScope && (
+            <span className="block text-xs text-[#9F2E1E] mt-1.5">Select a project scope</span>
           )}
         </div>
 
         <div>
-          <label htmlFor="p-window" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="p-window" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Target release timeline
           </label>
           <select
             id="p-window"
             value={windowTarget}
             onChange={(e) => setWindowTarget(e.target.value)}
-            className="w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b border-[#060707]/22 py-2.5 focus:outline-none focus:border-[#063439]"
+            className="w-full text-[15px] text-[#25282B] bg-[#FFFFFF] border-0 border-b border-[#25282B]/22 py-2.5 focus:outline-none focus:border-[#B69A70]"
           >
             <option value="">Select a timeframe…</option>
             <option>As soon as possible</option>
@@ -433,7 +430,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
       </div>
 
       <div className="mb-6">
-        <label htmlFor="p-links" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+        <label htmlFor="p-links" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
           Private demo or reference links
         </label>
         <input
@@ -441,15 +438,15 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
           value={links}
           onChange={(e) => setLinks(e.target.value)}
           placeholder="SoundCloud / Dropbox private link"
-          className={`${inputBase} border-[#060707]/22 focus:border-[#063439]`}
+          className={`${inputBase} border-[#25282B]/22 focus:border-[#B69A70]`}
         />
-        <span className="block text-xs text-[#063439] mt-1.5">
+        <span className="block text-xs text-[#25282B]/55 mt-1.5">
           Private streaming links help us review your current sound before our call.
         </span>
       </div>
 
       <div className="mb-6">
-        <label htmlFor="p-brief" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+        <label htmlFor="p-brief" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
           Project vision &amp; notes *
         </label>
         <textarea
@@ -461,8 +458,8 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
           }}
           rows={3}
           placeholder="Tell us about your sound, references and creative goals."
-          className={`w-full text-[15px] text-[#060707] placeholder-[#1c7e81] bg-transparent border-0 border-b py-2.5 resize-y focus:outline-none ${
-            errors.brief ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+          className={`w-full text-[15px] text-[#25282B] placeholder-[#25282B]/40 bg-transparent border-0 border-b py-2.5 resize-y focus:outline-none ${
+            errors.brief ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'
           }`}
         />
         {errors.brief && (
@@ -472,48 +469,10 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
         )}
       </div>
 
-      <div className="mb-6">
-        <label htmlFor="p-code" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-          STUDIO25 discount code
-        </label>
-        <input
-          id="p-code"
-          value={offerCode}
-          onChange={(e) => setOfferCode(e.target.value)}
-          placeholder="STUDIO25"
-          autoComplete="off"
-          className={`${inputBase} font-mono-code uppercase tracking-[0.12em] border-[#060707]/22 focus:border-[#063439]`}
-        />
-        <span className="block text-xs text-[#063439] mt-1.5">
-          25% off all approved projects — because we are STUDIO25.
-        </span>
-      </div>
-
-      <dl className="grid grid-cols-3 gap-px bg-[#063439]/12 border border-[#060707]/12 rounded-none overflow-hidden mb-6">
-        <div className="bg-[#ffffff] p-3.5">
-          <dt className="text-[11px] uppercase tracking-[0.1em] text-[#063439] mb-1">Agreed rate</dt>
-          <dd className="font-serif-disp font-semibold text-lg m-0 tabular-nums text-[#060707]">
-            {money(q.list)}
-          </dd>
-        </div>
-        <div className="bg-[#ffffff] p-3.5">
-          <dt className="text-[11px] uppercase tracking-[0.1em] text-[#063439] mb-1">25% offer</dt>
-          <dd className="font-serif-disp font-semibold text-lg text-[#1c7e81] m-0 tabular-nums">
-            {validOffer ? `−${money(q.disc)}` : '€0'}
-          </dd>
-        </div>
-        <div className="bg-[#ffffff] p-3.5">
-          <dt className="text-[11px] uppercase tracking-[0.1em] text-[#063439] mb-1">You pay</dt>
-          <dd className="font-serif-disp font-semibold text-lg m-0 tabular-nums text-[#060707]">
-            {validOffer ? money(q.pay) : money(q.list)}
-          </dd>
-        </div>
-      </dl>
-
       <label
         htmlFor="p-consent"
         className={`flex items-start gap-3 text-xs leading-relaxed mb-6 cursor-pointer ${
-          errors.consent ? 'text-[#9F2E1E]' : 'text-[#060707]/80'
+          errors.consent ? 'text-[#9F2E1E]' : 'text-[#25282B]/78'
         }`}
       >
         <input
@@ -524,7 +483,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
             setConsent(e.target.checked);
             setErrors((err) => ({ ...err, consent: false }));
           }}
-          className="mt-0.5 accent-[#063439]"
+          className="mt-0.5 accent-[#25282B]"
         />
         <span>
           I agree that STUDIO25 may contact me regarding this production enquiry and keep my project
@@ -532,16 +491,16 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
         </span>
       </label>
 
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <p className="text-xs text-[#063439] max-w-[38ch] m-0">
-          Scope and pricing are agreed in writing before production begins.
+      <div className="flex items-center justify-between gap-4 flex-wrap pt-2 border-t border-[#25282B]/10">
+        <p className="text-xs text-[#25282B]/65 max-w-[38ch] m-0">
+          Scope, deliverables and quotation are agreed in writing before production begins.
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-7 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-2 bg-[#25282B] text-[#F3F0E9] text-sm font-medium px-7 py-3.5 rounded-lg hover:bg-[#B69A70] hover:text-[#25282B] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
-          {submitting ? 'Sending…' : 'Get Started'} <ArrowUpRight className="w-4 h-4" />
+          {submitting ? 'Sending…' : 'Send Project Brief'} <ArrowUpRight className="w-4 h-4" />
         </button>
       </div>
     </form>
@@ -606,21 +565,21 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
       <div
         role="status"
         aria-live="polite"
-        className="border border-[#060707]/15 rounded-none p-7 sm:p-11 bg-[#FFFFFF] text-[#060707] shadow-[0_2px_16px_rgba(6,7,7,0.04)]"
+        className="border border-[#25282B]/12 rounded-2xl p-7 sm:p-11 bg-[#FFFFFF] text-[#25282B] shadow-[0_8px_28px_rgba(37,40,43,0.06)]"
       >
-        <div className="w-11 h-11 rounded-none bg-[#e18767]/20 text-[#1c7e81] flex items-center justify-center mb-5">
+        <div className="w-11 h-11 rounded-full bg-[#DCE5E8] text-[#25282B] flex items-center justify-center mb-5">
           <Check className="w-5 h-5" />
         </div>
-        <h3 className="font-serif-disp text-3xl text-[#060707] m-0">Demo received</h3>
-        <p className="text-base leading-relaxed text-[#060707]/80 mt-3 max-w-[54ch]">
+        <h3 className="font-serif-disp text-3xl text-[#25282B] m-0">Demo received</h3>
+        <p className="text-base leading-relaxed text-[#25282B]/78 mt-3 max-w-[54ch]">
           Our team of professionals will listen to your music and consider whether we can help with
           your next release or production project.
         </p>
-        <div className="border border-[#060707]/15 rounded-none px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#ffffff]">
-          <span className="text-xs uppercase tracking-[0.14em] text-[#063439]">
+        <div className="border border-[#25282B]/12 rounded-xl px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#F3F0E9]">
+          <span className="text-xs uppercase tracking-[0.14em] text-[#B69A70] font-medium">
             Submission reference
           </span>
-          <strong className="font-mono-code text-base tracking-[0.1em] text-[#060707]">
+          <strong className="font-mono-code text-base tracking-[0.1em] text-[#25282B]">
             {submittedRef}
           </strong>
         </div>
@@ -631,7 +590,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
               e.preventDefault();
               onNavigate('/labels');
             }}
-            className="inline-flex items-center gap-1.5 bg-[#063439] text-[#ffffff] text-xs font-medium px-6 py-3 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors"
+            className="inline-flex items-center gap-1.5 bg-[#25282B] text-[#F3F0E9] text-xs font-medium px-6 py-3 rounded-lg hover:bg-[#B69A70] hover:text-[#25282B] transition-colors"
           >
             Explore Our Labels <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
@@ -644,11 +603,11 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-[#FFFFFF] text-[#060707] rounded-none p-6 sm:p-10 border border-[#060707]/12 shadow-[0_2px_16px_rgba(6,7,7,0.04)]"
+      className="bg-[#FFFFFF] text-[#25282B] rounded-2xl p-6 sm:p-10 border border-[#25282B]/12 shadow-[0_8px_28px_rgba(37,40,43,0.05)]"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         <div>
-          <label htmlFor="d-artist" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="d-artist" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Artist / Project Name *
           </label>
           <input
@@ -659,12 +618,12 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
               setErrors((err) => ({ ...err, artist: false }));
             }}
             placeholder="Your artist name"
-            className={`${inputBase} ${errors.artist ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+            className={`${inputBase} ${errors.artist ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'}`}
           />
           {errors.artist && <span className="block text-xs text-[#9F2E1E] mt-1">Required</span>}
         </div>
         <div>
-          <label htmlFor="d-title" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="d-title" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Track Title *
           </label>
           <input
@@ -675,14 +634,14 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
               setErrors((err) => ({ ...err, title: false }));
             }}
             placeholder="Track or working title"
-            className={`${inputBase} ${errors.title ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+            className={`${inputBase} ${errors.title ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'}`}
           />
           {errors.title && <span className="block text-xs text-[#9F2E1E] mt-1">Required</span>}
         </div>
       </div>
 
       <div className="mb-6">
-        <label htmlFor="d-link" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+        <label htmlFor="d-link" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
           Private Streaming Link *
         </label>
         <input
@@ -693,7 +652,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
             setErrors((err) => ({ ...err, link: false }));
           }}
           placeholder="https://soundcloud.com/yourname/private-demo"
-          className={`${inputBase} ${errors.link ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+          className={`${inputBase} ${errors.link ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'}`}
         />
         {errors.link && (
           <span className="block text-xs text-[#9F2E1E] mt-1">
@@ -704,7 +663,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         <div>
-          <label htmlFor="d-genre" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="d-genre" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Genre *
           </label>
           <select
@@ -714,8 +673,8 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
               setGenre(e.target.value);
               setErrors((err) => ({ ...err, genre: false }));
             }}
-            className={`w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
-              errors.genre ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+            className={`w-full text-[15px] text-[#25282B] bg-[#FFFFFF] border-0 border-b py-2.5 focus:outline-none ${
+              errors.genre ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'
             }`}
           >
             <option value="">Select a genre…</option>
@@ -728,14 +687,14 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
         </div>
 
         <div>
-          <label htmlFor="d-label" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="d-label" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Preferred Label
           </label>
           <select
             id="d-label"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            className="w-full text-[15px] text-[#060707] bg-[#FFFFFF] border-0 border-b border-[#060707]/22 py-2.5 focus:outline-none focus:border-[#063439]"
+            className="w-full text-[15px] text-[#25282B] bg-[#FFFFFF] border-0 border-b border-[#25282B]/22 py-2.5 focus:outline-none focus:border-[#B69A70]"
           >
             <option value="">No preference — best fit across STUDIO25</option>
             {LABEL_FAMILY_DISPLAY.map((labelName) => (
@@ -748,7 +707,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
       </div>
 
       <div className="mb-6">
-        <label htmlFor="d-intro" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+        <label htmlFor="d-intro" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
           Short Introduction *
         </label>
         <textarea
@@ -760,8 +719,8 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
           }}
           rows={3}
           placeholder="Tell us about the track and whether you are looking for label release or production collaboration."
-          className={`w-full text-[15px] text-[#060707] placeholder-[#1c7e81] bg-transparent border-0 border-b py-2.5 resize-y focus:outline-none ${
-            errors.intro ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'
+          className={`w-full text-[15px] text-[#25282B] placeholder-[#25282B]/40 bg-transparent border-0 border-b py-2.5 resize-y focus:outline-none ${
+            errors.intro ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'
           }`}
         />
         {errors.intro && (
@@ -773,7 +732,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
         <div>
-          <label htmlFor="d-name" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="d-name" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Your Name *
           </label>
           <input
@@ -784,11 +743,11 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
               setErrors((err) => ({ ...err, name: false }));
             }}
             placeholder="Full name"
-            className={`${inputBase} ${errors.name ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+            className={`${inputBase} ${errors.name ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'}`}
           />
         </div>
         <div>
-          <label htmlFor="d-email" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
+          <label htmlFor="d-email" className="block text-xs font-medium text-[#25282B]/80 mb-1.5">
             Contact Email *
           </label>
           <input
@@ -800,7 +759,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
               setErrors((err) => ({ ...err, email: false }));
             }}
             placeholder="you@email.com"
-            className={`${inputBase} ${errors.email ? 'border-[#9F2E1E]' : 'border-[#060707]/22 focus:border-[#063439]'}`}
+            className={`${inputBase} ${errors.email ? 'border-[#9F2E1E]' : 'border-[#25282B]/22 focus:border-[#B69A70]'}`}
           />
         </div>
       </div>
@@ -808,7 +767,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
       <label
         htmlFor="d-consent"
         className={`flex items-start gap-3 text-xs leading-relaxed mb-6 cursor-pointer ${
-          errors.consent ? 'text-[#9F2E1E]' : 'text-[#060707]/80'
+          errors.consent ? 'text-[#9F2E1E]' : 'text-[#25282B]/78'
         }`}
       >
         <input
@@ -819,7 +778,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
             setConsent(e.target.checked);
             setErrors((err) => ({ ...err, consent: false }));
           }}
-          className="mt-0.5 accent-[#063439]"
+          className="mt-0.5 accent-[#25282B]"
         />
         <span>
           I confirm I hold rights to this demo and allow STUDIO25 to review the submission. *
@@ -830,7 +789,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 bg-[#063439] text-[#ffffff] text-sm font-medium px-7 py-3.5 rounded-none hover:bg-[#e18767] hover:text-[#060707] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-2 bg-[#25282B] text-[#F3F0E9] text-sm font-medium px-7 py-3.5 rounded-lg hover:bg-[#B69A70] hover:text-[#25282B] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
           {submitting ? 'Sending…' : 'Send Demo'} <ArrowUpRight className="w-4 h-4" />
         </button>
@@ -1104,10 +1063,10 @@ export const ContactForm: React.FC<FormProps> = ({
       <div
         role="status"
         aria-live="polite"
-        className="border border-[#25282B]/14 bg-[#FFFFFF] text-[#25282B] p-7 sm:p-10 space-y-6"
+        className="border border-[#25282B]/12 rounded-2xl bg-[#FFFFFF] text-[#25282B] p-7 sm:p-10 space-y-6 shadow-[0_8px_28px_rgba(37,40,43,0.05)]"
       >
         <div className="flex items-start gap-4">
-          <div className="w-10 h-10 bg-[#DCE5E8] text-[#25282B] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#DCE5E8] text-[#25282B] flex items-center justify-center shrink-0">
             <Check className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
@@ -1125,14 +1084,14 @@ export const ContactForm: React.FC<FormProps> = ({
           </div>
         </div>
 
-        <pre className="p-5 border border-[#25282B]/12 bg-[#F3F0E9] font-mono-code text-xs text-[#25282B] whitespace-pre-wrap leading-relaxed m-0 overflow-x-auto">
+        <pre className="p-5 rounded-xl border border-[#25282B]/12 bg-[#F3F0E9] font-mono-code text-xs text-[#25282B] whitespace-pre-wrap leading-relaxed m-0 overflow-x-auto">
           {submission.summary}
         </pre>
 
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
           >
             <span>Open in Email App</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -1140,7 +1099,7 @@ export const ContactForm: React.FC<FormProps> = ({
           <button
             type="button"
             onClick={handleCopySummary}
-            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 border border-[#25282B]/25 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-lg border border-[#25282B]/25 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
           >
             {copied ? (
               <>
@@ -1157,7 +1116,7 @@ export const ContactForm: React.FC<FormProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 border border-[#25282B]/18 hover:border-[#25282B] text-[#25282B]/80 font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-lg border border-[#25282B]/18 hover:border-[#25282B] text-[#25282B]/80 font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>New Enquiry</span>
@@ -1184,7 +1143,7 @@ export const ContactForm: React.FC<FormProps> = ({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-[#FFFFFF] text-[#25282B] p-6 sm:p-10 border border-[#25282B]/14 space-y-6"
+      className="bg-[#FFFFFF] text-[#25282B] rounded-2xl p-6 sm:p-10 border border-[#25282B]/12 space-y-6 shadow-[0_8px_28px_rgba(37,40,43,0.05)]"
     >
       {/* Enquiry Pathway Selector */}
       <div>
@@ -1539,7 +1498,7 @@ export const ContactForm: React.FC<FormProps> = ({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleMulti(item, setCreativeScope)}
-                    className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       selected
                         ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
                         : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/60'
@@ -1631,7 +1590,7 @@ export const ContactForm: React.FC<FormProps> = ({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleMulti(item, setMktFocus)}
-                    className={`px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       selected
                         ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
                         : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/60'
@@ -1897,7 +1856,7 @@ export const ContactForm: React.FC<FormProps> = ({
         </p>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 min-h-[48px] bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-7 py-3 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[48px] rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-7 py-3 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>Prepare Enquiry Brief</span>
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

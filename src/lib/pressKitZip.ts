@@ -182,10 +182,10 @@ async function fetchUrlBytes(url: string): Promise<Uint8Array | null> {
 
 export async function downloadVectorLogosZip(): Promise<void> {
   const enc = new TextEncoder();
-  const s25Ivory = studio25LogoSvg('#ffffff', '#e18767');
-  const s25Charcoal = studio25LogoSvg('#063439', '#063439');
-  const t25Ivory = twnty5LogoSvg('#ffffff', '#e18767');
-  const t25Charcoal = twnty5LogoSvg('#063439', '#063439');
+  const s25Ivory = studio25LogoSvg('#F3F0E9', '#B69A70');
+  const s25Charcoal = studio25LogoSvg('#25282B', '#25282B');
+  const t25Ivory = twnty5LogoSvg('#F3F0E9', '#B69A70');
+  const t25Charcoal = twnty5LogoSvg('#25282B', '#25282B');
 
   const entries: ZipEntryInput[] = [
     { name: 'Studio25_Wordmark_Ivory.svg', data: enc.encode(s25Ivory) },
@@ -206,7 +206,7 @@ export async function downloadVectorLogosZip(): Promise<void> {
     data: enc.encode(
       [
         'STUDIO25 — OFFICIAL BRAND & LABEL ASSETS',
-        'Palette: Ivory (#ffffff) | Charcoal (#063439) | Champagne (#e18767) | Blue-Grey (#6394d0)',
+        'Palette: Ivory (#F3F0E9) | Charcoal (#25282B) | Champagne (#B69A70) | Blue-Grey (#DCE5E8)',
         'Labels: TWNTY5 Records · Funky Gorilla Records · RE-LEX Records · Peppermint Clubbing Records · B8 Records',
         'Email: soundsbystudio25@gmail.com',
       ].join('\n')

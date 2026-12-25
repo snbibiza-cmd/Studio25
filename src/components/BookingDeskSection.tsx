@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Disc3, RotateCcw } from 'lucide-react';
-import { CONFIG, OFFER, makeRef } from '../data/studioData';
+import { CONFIG, makeRef } from '../data/studioData';
 import { ARTIST_BOOKING_OPTIONS, LABEL_FAMILY_DISPLAY } from '../data/servicesData';
 
 interface BookingDeskSectionProps {
-  prefillOfferCode?: string;
   onToast: (msg: string) => void;
 }
 
@@ -19,7 +18,7 @@ const DESK_MODES: { id: DeskMode; label: string; subtitle: string }[] = [
   {
     id: 'production',
     label: 'Production Project',
-    subtitle: 'Commission full production, ghost production, vocal tuning or mixing & mastering.',
+    subtitle: 'Commission full production, demo development, vocal editing or mixing & mastering.',
   },
   {
     id: 'hospitality',
@@ -38,10 +37,7 @@ const VERIFIED_CHANNELS = [
   { name: 'YouTube · @Studio25music', url: CONFIG.youtubeChannel },
 ];
 
-export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
-  prefillOfferCode = '',
-  onToast,
-}) => {
+export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast }) => {
   const [mode, setMode] = useState<DeskMode>('demo');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -49,17 +45,9 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
   const [selectedArtist, setSelectedArtist] = useState(ARTIST_BOOKING_OPTIONS[0]);
   const [linkOrLocation, setLinkOrLocation] = useState('');
   const [notes, setNotes] = useState('');
-  const [offerCode, setOfferCode] = useState(prefillOfferCode);
   const [error, setError] = useState('');
   const [generatedBrief, setGeneratedBrief] = useState<string | null>(null);
   const [briefCopied, setBriefCopied] = useState(false);
-
-  useEffect(() => {
-    if (prefillOfferCode) {
-      setMode('production');
-      setOfferCode(prefillOfferCode);
-    }
-  }, [prefillOfferCode]);
 
   const handleGenerateBrief = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +89,6 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
       mode === 'demo'
         ? `Private Link: ${linkOrLocation.trim()}`
         : `Venue / Reference: ${linkOrLocation.trim()}`,
-      offerCode.trim() ? `Promo Code: ${offerCode.trim().toUpperCase()}` : '',
       `Notes: ${notes.trim()}`,
     ].filter(Boolean);
 
@@ -137,58 +124,58 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-16 sm:py-24 bg-[#063439] text-[#ffffff] border-t border-white/10"
+      className="py-16 sm:py-24 bg-[#25282B] text-[#F3F0E9] border-t border-[#F3F0E9]/10"
     >
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="max-w-2xl mb-9">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#e18767] m-0">
-            04 · Direct A&amp;R, Production &amp; Booking Desk
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#B69A70] m-0">
+            Direct A&amp;R, Production &amp; Booking Desk
           </p>
           <h2
             id="contact-heading"
-            className="font-serif-disp font-semibold text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.03] text-[#ffffff] mt-2.5 mb-3"
+            className="font-serif-disp font-semibold text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.04] text-[#F3F0E9] mt-2.5 mb-3"
           >
             Let’s Create Something Together.
           </h2>
-          <p className="text-[15.5px] leading-relaxed text-[#ffffff]/90 m-0">
+          <p className="text-[15.5px] leading-relaxed text-[#F3F0E9]/80 m-0">
             Submit an unreleased demo to the STUDIO25 label family, scope a custom production
-            commission, or prepare a hospitality and DJ booking brief in seconds.
+            project, or prepare a hospitality and DJ booking brief in seconds.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           {/* Left Column: Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-none border border-white/15 bg-[#060707] p-6 sm:p-7 space-y-5 shadow-lg">
+            <div className="rounded-2xl border border-[#F3F0E9]/12 bg-[#1D2022] p-6 sm:p-7 space-y-5 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e18767] m-0 mb-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69A70] m-0 mb-3.5">
                   Verified Labels &amp; Channels
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {VERIFIED_CHANNELS.map((ch) => (
                     <a
                       key={ch.name}
                       href={ch.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-none border border-white/12 bg-[#063439] hover:border-[#e18767] transition-colors"
+                      className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#F3F0E9]/12 bg-[#25282B] hover:border-[#B69A70] transition-colors"
                     >
-                      <span className="text-xs font-medium text-[#ffffff]/90 group-hover:text-[#ffffff] truncate">
+                      <span className="text-xs font-medium text-[#F3F0E9]/90 group-hover:text-[#F3F0E9] truncate">
                         {ch.name}
                       </span>
                       <ArrowUpRight
-                        className="w-3.5 h-3.5 text-[#e18767] shrink-0"
+                        className="w-3.5 h-3.5 text-[#B69A70] shrink-0"
                         aria-hidden="true"
                       />
                     </a>
                   ))}
                 </div>
                 {CONFIG.emails.general && (
-                  <div className="mt-4 pt-4 border-t border-white/12 flex items-center justify-between gap-3 flex-wrap">
-                    <span className="text-xs text-[#ffffff]/90/80">Direct Desk</span>
+                  <div className="mt-5 pt-4 border-t border-[#F3F0E9]/12 flex items-center justify-between gap-3 flex-wrap">
+                    <span className="text-xs text-[#F3F0E9]/70">Direct Desk</span>
                     <a
                       href={`mailto:${CONFIG.emails.general}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e18767] hover:text-[#ffffff] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B69A70] hover:text-[#F3F0E9] transition-colors"
                     >
                       <span>{CONFIG.emails.general}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -200,12 +187,12 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
           </div>
 
           {/* Right Column: Interactive Validated Brief Builder */}
-          <div className="lg:col-span-7 rounded-none border border-white/15 bg-[#FFFFFF] text-[#060707] p-6 sm:p-8 shadow-lg">
+          <div className="lg:col-span-7 rounded-2xl border border-[#25282B]/10 bg-[#F3F0E9] text-[#25282B] p-6 sm:p-8 shadow-[0_12px_36px_rgba(0,0,0,0.18)]">
             {/* Desk Mode Selector */}
             <div
               role="tablist"
               aria-label="Select enquiry type"
-              className="inline-flex flex-wrap gap-1 p-1 rounded-none bg-[#ffffff] border border-[#060707]/15 mb-5"
+              className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#DCE5E8]/60 border border-[#25282B]/10 mb-5"
             >
               {DESK_MODES.map((m) => (
                 <button
@@ -218,10 +205,10 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                     setError('');
                     setGeneratedBrief(null);
                   }}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-none text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     mode === m.id
-                      ? 'bg-[#063439] text-[#ffffff]'
-                      : 'text-[#060707]/80 hover:text-[#060707]'
+                      ? 'bg-[#25282B] text-[#F3F0E9]'
+                      : 'text-[#25282B]/75 hover:text-[#25282B]'
                   }`}
                 >
                   {m.label}
@@ -229,26 +216,26 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
               ))}
             </div>
 
-            <p className="text-xs text-[#060707]/80 m-0 mb-5">{activeModeMeta.subtitle}</p>
+            <p className="text-xs text-[#25282B]/75 m-0 mb-5">{activeModeMeta.subtitle}</p>
 
             {generatedBrief ? (
               <div className="space-y-5">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#e18767]/20 border border-[#063439] text-[#1c7e81] shrink-0 mt-0.5">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#B69A70]/20 border border-[#B69A70] text-[#25282B] shrink-0 mt-0.5">
                     <Check className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-serif-disp font-semibold text-2xl text-[#060707] m-0">
+                    <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0">
                       Structured Brief Ready
                     </h3>
-                    <p className="text-sm text-[#060707]/80 m-0 mt-1">
+                    <p className="text-sm text-[#25282B]/75 m-0 mt-1">
                       Copy your formatted enquiry summary below to share with the STUDIO25 team or
                       A&amp;R desk.
                     </p>
                   </div>
                 </div>
 
-                <pre className="p-4 rounded-none border border-[#060707]/15 bg-[#ffffff] font-mono-code text-xs sm:text-[13px] text-[#060707] whitespace-pre-wrap leading-relaxed m-0">
+                <pre className="p-4 rounded-xl border border-[#25282B]/12 bg-[#FFFFFF] font-mono-code text-xs sm:text-[13px] text-[#25282B] whitespace-pre-wrap leading-relaxed m-0">
                   {generatedBrief}
                 </pre>
 
@@ -256,7 +243,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-none bg-[#063439] hover:bg-[#e18767] text-[#060707] hover:text-[#060707] text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {briefCopied ? (
                       <>
@@ -275,7 +262,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                       href={`mailto:${CONFIG.emails.general}?subject=${encodeURIComponent(
                         `STUDIO25 Enquiry — ${name.trim() || 'Project Brief'}`
                       )}&body=${encodeURIComponent(generatedBrief)}`}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-none border border-[#060707]/25 hover:border-[#063439] text-xs font-semibold text-[#060707] transition-colors"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg border border-[#25282B]/25 hover:border-[#25282B] text-xs font-semibold text-[#25282B] transition-colors"
                     >
                       <span>Email {CONFIG.emails.general}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -284,7 +271,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-none border border-[#060707]/25 hover:border-[#060707] text-xs font-medium text-[#060707] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-[#25282B]/20 hover:border-[#25282B] text-xs font-medium text-[#25282B] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>New Brief</span>
@@ -297,7 +284,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   <div>
                     <label
                       htmlFor="desk-name"
-                      className="block text-xs font-medium text-[#060707] mb-1.5"
+                      className="block text-xs font-medium text-[#25282B] mb-1.5"
                     >
                       Artist / Contact Name *
                     </label>
@@ -308,13 +295,13 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name or project"
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/18 bg-[#FFFFFF] text-sm text-[#25282B] placeholder:text-[#25282B]/45 focus:outline-none focus:border-[#B69A70]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="desk-email"
-                      className="block text-xs font-medium text-[#060707] mb-1.5"
+                      className="block text-xs font-medium text-[#25282B] mb-1.5"
                     >
                       Contact Email *
                     </label>
@@ -325,7 +312,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="artist@domain.com"
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/18 bg-[#FFFFFF] text-sm text-[#25282B] placeholder:text-[#25282B]/45 focus:outline-none focus:border-[#B69A70]"
                     />
                   </div>
                 </div>
@@ -339,7 +326,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                     <div>
                       <label
                         htmlFor="desk-label"
-                        className="block text-xs font-medium text-[#060707] mb-1.5"
+                        className="block text-xs font-medium text-[#25282B] mb-1.5"
                       >
                         Target Record Label
                       </label>
@@ -347,7 +334,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                         id="desk-label"
                         value={targetLabel}
                         onChange={(e) => setTargetLabel(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/18 bg-[#FFFFFF] text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70]"
                       >
                         {LABEL_FAMILY_DISPLAY.map((labelName) => (
                           <option key={labelName} value={labelName}>
@@ -362,7 +349,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                     <div>
                       <label
                         htmlFor="desk-artist"
-                        className="block text-xs font-medium text-[#060707] mb-1.5"
+                        className="block text-xs font-medium text-[#25282B] mb-1.5"
                       >
                         Artist / Programming
                       </label>
@@ -370,7 +357,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                         id="desk-artist"
                         value={selectedArtist}
                         onChange={(e) => setSelectedArtist(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/18 bg-[#FFFFFF] text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70]"
                       >
                         {ARTIST_BOOKING_OPTIONS.map((option) => (
                           <option key={option} value={option}>
@@ -384,7 +371,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                   <div>
                     <label
                       htmlFor="desk-link"
-                      className="block text-xs font-medium text-[#060707] mb-1.5"
+                      className="block text-xs font-medium text-[#25282B] mb-1.5"
                     >
                       {mode === 'demo'
                         ? 'Private SoundCloud / Dropbox Link *'
@@ -405,34 +392,15 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                             ? 'Ibiza · Beach Club · Summer 2027'
                             : 'Genre, BPM or reference URL'
                       }
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#25282B]/18 bg-[#FFFFFF] text-sm text-[#25282B] placeholder:text-[#25282B]/45 focus:outline-none focus:border-[#B69A70]"
                     />
                   </div>
                 </div>
 
-                {mode === 'production' && (
-                  <div>
-                    <label
-                      htmlFor="desk-promo"
-                      className="block text-xs font-medium text-[#060707] mb-1.5"
-                    >
-                      STUDIO25 Discount Code (Optional)
-                    </label>
-                    <input
-                      id="desk-promo"
-                      type="text"
-                      value={offerCode}
-                      onChange={(e) => setOfferCode(e.target.value)}
-                      placeholder={OFFER.code}
-                      className="w-full min-h-[42px] px-3.5 py-2 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 font-mono-code text-xs uppercase text-[#060707] focus:outline-none focus:border-[#063439]"
-                    />
-                  </div>
-                )}
-
                 <div>
                   <label
                     htmlFor="desk-notes"
-                    className="block text-xs font-medium text-[#060707] mb-1.5"
+                    className="block text-xs font-medium text-[#25282B] mb-1.5"
                   >
                     {mode === 'demo'
                       ? 'Track Details, Genre & Release Status *'
@@ -451,7 +419,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                         ? 'Share track title, BPM, genre, vocal clearance status and release goals...'
                         : 'Share style direction, vocal requirements, target release date or venue details...'
                     }
-                    className="w-full px-3.5 py-2.5 rounded-none border border-[#060707]/20 bg-[#ffffff]/60 text-sm text-[#060707] focus:outline-none focus:border-[#063439]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#25282B]/18 bg-[#FFFFFF] text-sm text-[#25282B] placeholder:text-[#25282B]/45 focus:outline-none focus:border-[#B69A70]"
                   />
                 </div>
 
@@ -464,12 +432,12 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-none bg-[#063439] hover:bg-[#e18767] text-[#060707] hover:text-[#060707] text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <Disc3 className="w-4 h-4" aria-hidden="true" />
                     <span>Prepare {activeModeMeta.label} Brief</span>
                   </button>
-                  <span className="text-[11px] text-[#063439]">
+                  <span className="text-[11px] text-[#25282B]/65">
                     A&amp;R and studio team listen to every submission
                   </span>
                 </div>

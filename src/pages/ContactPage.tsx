@@ -86,9 +86,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         type="button"
                         onClick={() => handleSelectPathway(pathway.label)}
                         aria-pressed={isSelected}
-                        className={`w-full text-left grid grid-cols-[36px_minmax(0,1fr)_auto] gap-3 items-baseline py-4 px-3 transition-colors cursor-pointer ${
+                        className={`w-full text-left rounded-xl grid grid-cols-[36px_minmax(0,1fr)_auto] gap-3 items-baseline py-4 px-3.5 transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#FFFFFF] text-[#25282B]'
+                            ? 'bg-[#FFFFFF] text-[#25282B] shadow-[0_4px_14px_rgba(37,40,43,0.05)]'
                             : 'hover:bg-[#FFFFFF]/65 text-[#25282B]'
                         }`}
                       >
@@ -115,7 +115,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="border border-[#25282B]/14 bg-[#DCE5E8]/60 p-6 space-y-3">
+              <div className="rounded-2xl border border-[#25282B]/12 bg-[#DCE5E8]/60 p-6 space-y-3">
                 <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#25282B]/70 m-0">
                   Direct Contact
                 </p>

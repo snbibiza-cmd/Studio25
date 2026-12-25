@@ -74,13 +74,6 @@ export interface CompanyDivision {
   summary: string;
 }
 
-export interface QuoteBreakdown {
-  list: number;
-  disc: number;
-  pay: number;
-  adv: number;
-}
-
 export type RoutePath =
   | '/'
   | '/music'
@@ -156,41 +149,6 @@ export const COMPANY_DIVISIONS: CompanyDivision[] = [
     summary: 'Live music, venues and community shows.',
   },
 ];
-
-export const OFFER = {
-  code: 'STUDIO25',
-  rate: 0.25,
-  cap: null as number | null,
-  advance: 0.5,
-  standardPackage: 499,
-};
-
-export function money(n: number): string {
-  const hasCents = Math.abs(n % 1) > 0.0001;
-  return (
-    '\u20AC' +
-    Number(n).toLocaleString('en-IE', {
-      minimumFractionDigits: hasCents ? 2 : 0,
-      maximumFractionDigits: hasCents ? 2 : 0,
-    })
-  );
-}
-
-export function quote(price: number): QuoteBreakdown {
-  const p = Math.max(0, Math.round((Number(price) || 0) * 100) / 100);
-  const disc = Math.round(p * OFFER.rate * 100) / 100;
-  const pay = Math.round((p - disc) * 100) / 100;
-  return {
-    list: p,
-    disc,
-    pay,
-    adv: Math.round(pay * 100 * OFFER.advance) / 100,
-  };
-}
-
-export function normCode(v: string): string {
-  return (v || '').trim().toUpperCase().replace(/\s+/g, '');
-}
 
 export const SERVICE_DIVISIONS: ServiceDivision[] = [
   {
@@ -1064,12 +1022,8 @@ export const SERVICES: [string, string][] = [
 
 export const PRODUCTION_FAQ: [string, string][] = [
   [
-    'What does the \u20AC499 package include?',
-    'Production, vocal editing where required, mixing and mastering, artwork, promotional visuals and release preparation. Two revision rounds are included in the standard package.',
-  ],
-  [
-    'How does the 25% STUDIO25 discount work?',
-    'Because we are STUDIO25, everyone gets 25% off all production, mixing, mastering, and artist services — with no maximum discount amount. Apply code STUDIO25 when discussing scope; a 50% advance payment confirms studio booking.',
+    'How are production projects quoted?',
+    'Every project is tailored to your music and goals. After reviewing your demo or idea, we agree on the full scope, deliverables, timeline and quotation in writing before production begins.',
   ],
   [
     'Do I need a finished demo to start?',
@@ -1077,11 +1031,15 @@ export const PRODUCTION_FAQ: [string, string][] = [
   ],
   [
     'Can STUDIO25 handle artwork and distribution too?',
-    'Yes. Our Artist Services division covers release strategy, cover design, Spotify Canvas, social media assets, ISRC and EAN registration and international digital distribution.',
+    'Yes. Our Artist Services and Creative divisions cover release strategy, cover design, music videos, social media assets, ISRC and EAN registration and international digital distribution.',
   ],
   [
     'How long does a production project take?',
-    'Typical turnaround is around two weeks from the advance payment for a single-track project, depending on scope and revision turnaround.',
+    'Typical turnaround is around two weeks for a single-track project, depending on scope, arrangement complexity and revision turnaround.',
+  ],
+  [
+    'Are revisions included in the production process?',
+    'Yes. We collaborate closely through structured review rounds so the finished master meets your creative vision before final delivery.',
   ],
 ];
 
