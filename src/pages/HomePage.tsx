@@ -185,17 +185,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
 
   return (
     <>
-      {/* 1. FULL-WIDTH CURATED SPLIT HERO (#063439) */}
+      {/* 1. FULL-WIDTH CURATED SPLIT HERO (#25282B) */}
       <section
         id="top"
         aria-labelledby="hero-title"
-        className="w-full bg-[#063439] text-[#ffffff] border-b-2 border-[#060707]"
+        className="w-full bg-[#25282B] text-[#ffffff] border-b-2 border-[#25282B]"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
           {/* Special Christmas Offer inside the Hero Banner */}
-          <div className="w-full border-2 border-[#e18767] bg-[#060707] text-[#ffffff] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="w-full border border-[#B69A70] bg-[#25282B] text-[#ffffff] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 border-2 border-[#e18767] bg-[#063439] overflow-hidden">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 border border-[#B69A70] bg-[#25282B] overflow-hidden">
                 <ReleaseCoverSVG
                   title="What Does Christmas Mean To You?"
                   artist="Brendan & Dennis"
@@ -203,11 +203,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                   cat="TWNTY010"
                   artwork="art/TWNTY010.jpg"
                   fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
-                  colors={['#063439', '#e18767']}
+                  colors={['#25282B', '#B69A70']}
                 />
               </div>
               <div className="space-y-1.5 max-w-[62ch]">
-                <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] bg-[#e18767] text-[#060707] px-2.5 py-0.5">
+                <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] bg-[#B69A70] text-[#25282B] px-2.5 py-0.5">
                   Special Christmas Offer
                 </span>
                 <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-[26px] leading-tight text-[#ffffff] m-0">
@@ -223,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
               href="https://payhip.com/b/ZkKl1"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-none bg-[#e18767] hover:bg-[#ffffff] text-[#060707] font-mono-code text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl bg-[#B69A70] hover:bg-[#ffffff] text-[#25282B] font-mono-code text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Get the Offer</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -233,8 +233,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Headline, Subtext & Two Action Buttons */}
             <div className="lg:col-span-5 flex flex-col justify-center gap-5 sm:gap-6">
-              <p className="font-mono-code text-xs font-medium tracking-[0.14em] uppercase text-[#e18767] m-0">
-                Amsterdam · Ibiza · Beyond
+              <p className="font-mono-code text-xs font-medium tracking-[0.14em] uppercase text-[#B69A70] m-0">
+                Independent Music · Creative Culture · Worldwide
               </p>
 
               <h1
@@ -252,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                 <a
                   href="#curated-music"
                   onClick={scrollToShowcase}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[#e18767] hover:bg-[#ffffff] text-[#060707] font-mono-code text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-[#B69A70] hover:bg-[#ffffff] text-[#25282B] font-mono-code text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Hear the music</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -260,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                 <a
                   href="/work-with-us"
                   onClick={(e) => handleNav(e, '/work-with-us')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[#ffffff] hover:bg-[#6394d0] text-[#060707] font-mono-code text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-[#ffffff] hover:bg-[#B69A70] text-[#25282B] font-mono-code text-xs font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Start a project</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -269,25 +269,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
 
               <div className="pt-4 border-t border-[#ffffff]/20 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#ffffff]/75 font-mono-code tracking-[0.06em]">
                 <span>Independent since 2009</span>
-                <span aria-hidden="true" className="text-[#e18767]">·</span>
+                <span aria-hidden="true" className="text-[#B69A70]">·</span>
                 <span>Five labels</span>
-                <span aria-hidden="true" className="text-[#e18767]">·</span>
+                <span aria-hidden="true" className="text-[#B69A70]">·</span>
                 <span>Worldwide distribution</span>
               </div>
             </div>
 
             {/* Right Column: Latest Releases — Music Videos (2) & Singles */}
             <div className="lg:col-span-7">
-              <div className="w-full bg-[#ffffff] text-[#060707] border-2 border-[#060707] rounded-none overflow-hidden">
+              <div className="w-full bg-[#ffffff] text-[#25282B] border border-[#25282B] rounded-xl overflow-hidden">
                 {/* Board Header Bar */}
-                <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-[#060707] text-[#ffffff]">
-                  <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e18767]">
+                <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-[#25282B] text-[#ffffff]">
+                  <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B69A70]">
                     Latest Releases
                   </span>
                   <a
                     href="#curated-music"
                     onClick={scrollToShowcase}
-                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] text-[#ffffff] hover:text-[#e18767] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-medium uppercase tracking-[0.12em] text-[#ffffff] hover:text-[#B69A70] transition-colors whitespace-nowrap"
                   >
                     <span>Browse all</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -297,14 +297,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                 {/* Music Videos (2) */}
                 <div className="p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <h2 className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#063439] m-0">
+                    <h2 className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B] m-0">
                       Music Videos ({heroMusicVideos.length})
                     </h2>
                     {heroActiveVideo ? (
                       <button
                         type="button"
                         onClick={() => setHeroPlayingVideoId(null)}
-                        className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#063439] hover:text-[#e18767] cursor-pointer"
+                        className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#25282B] hover:text-[#B69A70] cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Close player</span>
@@ -317,7 +317,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                           const el = document.getElementById('videos-mixes');
                           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }}
-                        className="font-mono-code text-[11px] font-medium text-[#1c7e81] hover:text-[#060707] underline underline-offset-2 whitespace-nowrap"
+                        className="font-mono-code text-[11px] font-medium text-[#B69A70] hover:text-[#25282B] underline underline-offset-2 whitespace-nowrap"
                       >
                         All videos &amp; mixes
                       </a>
@@ -326,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
 
                   {heroActiveVideo ? (
                     <div className="space-y-2.5">
-                      <div className="relative aspect-video w-full bg-[#060707] border-2 border-[#060707]">
+                      <div className="relative aspect-video w-full bg-[#25282B] border border-[#25282B]">
                         <iframe
                           key={heroActiveVideo.id}
                           src={`https://www.youtube-nocookie.com/embed/${heroActiveVideo.id}?autoplay=1&rel=0&modestbranding=1`}
@@ -337,14 +337,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                         />
                       </div>
                       <div className="flex items-center justify-between gap-3">
-                        <p className="font-display font-bold text-sm sm:text-base leading-snug text-[#060707] m-0 truncate">
+                        <p className="font-display font-bold text-sm sm:text-base leading-snug text-[#25282B] m-0 truncate">
                           {cleanVideoTitle(heroActiveVideo.title)}
                         </p>
                         <a
                           href={heroActiveVideo.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#063439] hover:text-[#e18767] shrink-0 whitespace-nowrap"
+                          className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#25282B] hover:text-[#B69A70] shrink-0 whitespace-nowrap"
                         >
                           <span>YouTube</span>
                           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -363,11 +363,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                               setActiveVideoId(vid.id);
                               setHeroPlayingVideoId(vid.id);
                             }}
-                            className="group text-left border-2 border-[#060707] bg-[#f5f6f7] hover:bg-[#063439] hover:text-[#ffffff] transition-colors rounded-none overflow-hidden cursor-pointer flex flex-col"
+                            className="group text-left border border-[#25282B] bg-[#F3F0E9] hover:bg-[#25282B] hover:text-[#ffffff] transition-colors rounded-xl overflow-hidden cursor-pointer flex flex-col"
                           >
-                            <div className="relative aspect-video w-full bg-[#060707] overflow-hidden">
+                            <div className="relative aspect-video w-full bg-[#25282B] overflow-hidden">
                               {thumbBroken ? (
-                                <div className="w-full h-full flex items-center justify-center bg-[#060707] text-[#e18767]">
+                                <div className="w-full h-full flex items-center justify-center bg-[#25282B] text-[#B69A70]">
                                   <Play className="w-6 h-6 fill-current" aria-hidden="true" />
                                 </div>
                               ) : (
@@ -381,12 +381,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                                   className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.04]"
                                 />
                               )}
-                              <span className="absolute right-0 bottom-0 w-10 h-10 bg-[#e18767] group-hover:bg-[#ffffff] text-[#060707] flex items-center justify-center transition-colors">
+                              <span className="absolute right-0 bottom-0 w-10 h-10 bg-[#B69A70] group-hover:bg-[#ffffff] text-[#25282B] flex items-center justify-center transition-colors">
                                 <Play className="w-4 h-4 fill-current translate-x-[1px]" aria-hidden="true" />
                               </span>
                             </div>
                             <div className="p-3 min-w-0">
-                              <span className="block font-mono-code text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1c7e81] group-hover:text-[#e18767]">
+                              <span className="block font-mono-code text-[10px] font-semibold uppercase tracking-[0.12em] text-[#B69A70] group-hover:text-[#B69A70]">
                                 Official Video · {formatYouTubeDate(vid.publishedAt)}
                               </span>
                               <span className="block font-display font-bold text-sm leading-snug line-clamp-2 mt-1">
@@ -401,15 +401,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                 </div>
 
                 {/* Singles */}
-                <div className="border-t-2 border-[#060707] bg-[#f5f6f7] p-4 sm:p-5">
+                <div className="border-t-2 border-[#25282B] bg-[#F3F0E9] p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <h2 className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#063439] m-0">
+                    <h2 className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B] m-0">
                       Singles
                     </h2>
                     <a
                       href="/music"
                       onClick={(e) => handleNav(e, '/music')}
-                      className="font-mono-code text-[11px] font-medium text-[#1c7e81] hover:text-[#060707] underline underline-offset-2 whitespace-nowrap"
+                      className="font-mono-code text-[11px] font-medium text-[#B69A70] hover:text-[#25282B] underline underline-offset-2 whitespace-nowrap"
                     >
                       Full catalogue
                     </a>
@@ -427,15 +427,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                       return (
                         <article
                           key={item.id}
-                          className={`flex items-center gap-3 p-2 bg-[#ffffff] border-2 rounded-none transition-colors ${
-                            isCurrent ? 'border-[#e18767]' : 'border-[#060707]'
+                          className={`flex items-center gap-3 p-2 bg-[#ffffff] border rounded-xl transition-colors ${
+                            isCurrent ? 'border-[#B69A70]' : 'border-[#25282B]'
                           }`}
                         >
                           <button
                             type="button"
                             onClick={() => onTogglePlay(item.id)}
                             aria-label={`${isPlaying ? 'Pause' : 'Play'} preview of ${item.title}`}
-                            className="relative w-14 h-14 shrink-0 bg-[#060707] overflow-hidden cursor-pointer border-0 p-0 group"
+                            className="relative w-14 h-14 shrink-0 bg-[#25282B] overflow-hidden cursor-pointer border-0 p-0 group"
                           >
                             <ReleaseCoverSVG
                               title={item.title}
@@ -448,11 +448,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                               colors={item.colors}
                             />
                             <span
-                              className={`absolute inset-0 flex items-center justify-center bg-[#060707]/55 transition-opacity ${
+                              className={`absolute inset-0 flex items-center justify-center bg-[#25282B]/55 transition-opacity ${
                                 isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                               }`}
                             >
-                              <span className="w-7 h-7 bg-[#e18767] text-[#060707] flex items-center justify-center">
+                              <span className="w-7 h-7 bg-[#B69A70] text-[#25282B] flex items-center justify-center">
                                 {isPlaying ? (
                                   <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                                 ) : (
@@ -463,13 +463,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                           </button>
 
                           <div className="min-w-0 flex-1">
-                            <h3 className="font-display font-bold text-sm leading-tight text-[#060707] m-0 truncate">
+                            <h3 className="font-display font-bold text-sm leading-tight text-[#25282B] m-0 truncate">
                               {item.title}
                             </h3>
                             <p className="text-xs text-[#2b3438] m-0 mt-0.5 truncate">
                               {item.artist}
                             </p>
-                            <p className="font-mono-code text-[10px] font-medium uppercase tracking-[0.08em] text-[#1c7e81] m-0 mt-0.5 truncate">
+                            <p className="font-mono-code text-[10px] font-medium uppercase tracking-[0.08em] text-[#B69A70] m-0 mt-0.5 truncate">
                               {formatLabelShort(item.label)}
                             </p>
                           </div>
@@ -479,10 +479,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                               type="button"
                               onClick={() => onTogglePlay(item.id)}
                               aria-label={`${isPlaying ? 'Pause' : 'Play'} ${item.title}`}
-                              className={`w-8 h-8 flex items-center justify-center rounded-none border border-[#060707] cursor-pointer transition-colors ${
+                              className={`w-8 h-8 flex items-center justify-center rounded-xl border border-[#25282B] cursor-pointer transition-colors ${
                                 isPlaying
-                                  ? 'bg-[#e18767] text-[#060707]'
-                                  : 'bg-[#063439] text-[#ffffff] hover:bg-[#e18767] hover:text-[#060707]'
+                                  ? 'bg-[#B69A70] text-[#25282B]'
+                                  : 'bg-[#25282B] text-[#ffffff] hover:bg-[#B69A70] hover:text-[#25282B]'
                               }`}
                             >
                               {isPlaying ? (
@@ -496,7 +496,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open ${item.title} on ${storeLabel}`}
-                              className="w-8 h-7 flex items-center justify-center rounded-none bg-[#e18767] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] transition-colors"
+                              className="w-8 h-7 flex items-center justify-center rounded-xl bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#ffffff] transition-colors"
                             >
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </a>
@@ -516,17 +516,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
       <section
         id="curated-music"
         aria-labelledby="curated-music-heading"
-        className="w-full bg-[#ffffff] text-[#060707] py-16 sm:py-24 scroll-mt-20"
+        className="w-full bg-[#ffffff] text-[#25282B] py-16 sm:py-24 scroll-mt-20"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-[#060707] mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-[#25282B] mb-8">
             <div>
-              <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.16em] text-[#1c7e81] m-0">
+              <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.16em] text-[#B69A70] m-0">
                 Curated Highlights
               </p>
               <h2
                 id="curated-music-heading"
-                className="font-display font-bold text-[clamp(2.1rem,3.8vw,3.2rem)] leading-[1.02] tracking-[-0.02em] text-[#060707] mt-1.5 mb-0"
+                className="font-display font-bold text-[clamp(2.1rem,3.8vw,3.2rem)] leading-[1.02] tracking-[-0.02em] text-[#25282B] mt-1.5 mb-0"
               >
                 Listen &amp; Shop Releases
               </h2>
@@ -537,17 +537,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
               <div
                 role="tablist"
                 aria-label="Filter curated releases"
-                className="inline-flex border-2 border-[#060707] bg-[#f5f6f7] rounded-none p-0"
+                className="inline-flex border border-[#25282B] bg-[#F3F0E9] rounded-xl p-0"
               >
                 <button
                   role="tab"
                   type="button"
                   aria-selected={activeTab === 'latest'}
                   onClick={() => setActiveTab('latest')}
-                  className={`min-h-[42px] px-5 py-2 rounded-none font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[42px] px-5 py-2 rounded-xl font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap ${
                     activeTab === 'latest'
-                      ? 'bg-[#063439] text-[#ffffff]'
-                      : 'bg-transparent text-[#063439] hover:text-[#060707]'
+                      ? 'bg-[#25282B] text-[#ffffff]'
+                      : 'bg-transparent text-[#25282B] hover:text-[#25282B]'
                   }`}
                 >
                   Latest Releases
@@ -557,10 +557,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                   type="button"
                   aria-selected={activeTab === 'remixes'}
                   onClick={() => setActiveTab('remixes')}
-                  className={`min-h-[42px] px-5 py-2 rounded-none font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap border-l-2 border-[#060707] ${
+                  className={`min-h-[42px] px-5 py-2 rounded-xl font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap border-l-2 border-[#25282B] ${
                     activeTab === 'remixes'
-                      ? 'bg-[#063439] text-[#ffffff]'
-                      : 'bg-transparent text-[#063439] hover:text-[#060707]'
+                      ? 'bg-[#25282B] text-[#ffffff]'
+                      : 'bg-transparent text-[#25282B] hover:text-[#25282B]'
                   }`}
                 >
                   Special Remixes
@@ -570,7 +570,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
               <a
                 href="/music"
                 onClick={(e) => handleNav(e, '/music')}
-                className="inline-flex items-center gap-1.5 font-mono-code text-xs font-semibold uppercase tracking-[0.12em] text-[#063439] hover:text-[#e18767] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 font-mono-code text-xs font-semibold uppercase tracking-[0.12em] text-[#25282B] hover:text-[#B69A70] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 <span>View Full Catalogue →</span>
               </a>
@@ -593,13 +593,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
               return (
                 <article
                   key={item.id}
-                  className={`border-2 rounded-none bg-[#ffffff] flex flex-col justify-between transition-colors ${
-                    isCurrent ? 'border-[#e18767]' : 'border-[#060707]'
+                  className={`border rounded-xl bg-[#ffffff] flex flex-col justify-between transition-colors ${
+                    isCurrent ? 'border-[#B69A70]' : 'border-[#25282B]'
                   }`}
                 >
                   <div>
                     {/* Square High-Contrast Cover Art + Hover Play Overlay */}
-                    <div className="relative aspect-square w-full bg-[#060707] overflow-hidden group border-b-2 border-[#060707]">
+                    <div className="relative aspect-square w-full bg-[#25282B] overflow-hidden group border-b-2 border-[#25282B]">
                       <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
                         <ReleaseCoverSVG
                           title={item.title}
@@ -617,13 +617,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                         type="button"
                         onClick={() => onTogglePlay(item.id)}
                         aria-label={`${isPlaying ? 'Pause' : 'Play'} preview of ${item.title}`}
-                        className={`absolute inset-0 flex items-center justify-center bg-[#060707]/55 transition-opacity duration-200 cursor-pointer ${
+                        className={`absolute inset-0 flex items-center justify-center bg-[#25282B]/55 transition-opacity duration-200 cursor-pointer ${
                           isPlaying
                             ? 'opacity-100'
                             : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
                         }`}
                       >
-                        <span className="w-14 h-14 rounded-none bg-[#e18767] text-[#060707] flex items-center justify-center">
+                        <span className="w-14 h-14 rounded-xl bg-[#B69A70] text-[#25282B] flex items-center justify-center">
                           {isPlaying ? (
                             <Pause className="w-6 h-6 fill-current" aria-hidden="true" />
                           ) : (
@@ -637,11 +637,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                     </div>
 
                     <div className="p-4 sm:p-5 space-y-2">
-                      <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.1em] text-[#1c7e81] m-0 truncate">
+                      <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.1em] text-[#B69A70] m-0 truncate">
                         {formatLabelShort(item.label)}
                         {item.bpm ? ` · ${item.bpm} BPM` : ''}
                       </p>
-                      <h3 className="font-display font-bold text-lg sm:text-[1.25rem] leading-[1.15] text-[#060707] m-0 line-clamp-2">
+                      <h3 className="font-display font-bold text-lg sm:text-[1.25rem] leading-[1.15] text-[#25282B] m-0 line-clamp-2">
                         {item.title}
                       </h3>
                       <p className="text-sm text-[#2b3438] m-0 truncate">{item.artist}</p>
@@ -654,7 +654,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Listen or buy ${item.title} on ${storeLabel}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-none bg-[#e18767] hover:bg-[#063439] text-[#060707] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-[#B69A70] hover:bg-[#25282B] text-[#25282B] hover:text-[#ffffff] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
                     >
                       <span>Listen / Buy</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -663,7 +663,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                       type="button"
                       onClick={() => onTogglePlay(item.id)}
                       aria-label={`${isPlaying ? 'Pause' : 'Preview'} ${item.title}`}
-                      className="w-[42px] h-[42px] shrink-0 rounded-none border-2 border-[#060707] bg-[#ffffff] hover:bg-[#060707] text-[#060707] hover:text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-[42px] h-[42px] shrink-0 rounded-xl border border-[#25282B] bg-[#ffffff] hover:bg-[#25282B] text-[#25282B] hover:text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       {isPlaying ? (
                         <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
@@ -679,17 +679,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
         </div>
       </section>
 
-      {/* 3. FULL-WIDTH YOUTUBE VIDEOS & MIXES BAND (#063439) */}
+      {/* 3. FULL-WIDTH YOUTUBE VIDEOS & MIXES BAND (#25282B) */}
       {activeVideo && (
         <section
           id="videos-mixes"
           aria-labelledby="videos-mixes-heading"
-          className="w-full bg-[#063439] text-[#ffffff] py-16 sm:py-24 border-y-2 border-[#060707]"
+          className="w-full bg-[#25282B] text-[#ffffff] py-16 sm:py-24 border-y-2 border-[#25282B]"
         >
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#ffffff]/25 mb-8">
               <div>
-                <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.16em] text-[#e18767] m-0">
+                <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.16em] text-[#B69A70] m-0">
                   STUDIO25 on YouTube
                 </p>
                 <h2
@@ -703,7 +703,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                 href={YOUTUBE_CHANNEL.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-code text-xs font-semibold uppercase tracking-[0.12em] text-[#e18767] hover:text-[#ffffff] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 font-mono-code text-xs font-semibold uppercase tracking-[0.12em] text-[#B69A70] hover:text-[#ffffff] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Visit {YOUTUBE_CHANNEL.handle}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -713,7 +713,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left: Main Embedded YouTube Player */}
               <div className="lg:col-span-7 flex flex-col justify-between gap-4">
-                <div className="relative aspect-video w-full bg-[#060707] border-2 border-[#060707] rounded-none overflow-hidden">
+                <div className="relative aspect-video w-full bg-[#25282B] border border-[#25282B] rounded-xl overflow-hidden">
                   <iframe
                     key={activeVideo.id}
                     src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0&modestbranding=1`}
@@ -731,7 +731,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                     </h3>
                     <p className="font-mono-code text-xs text-[#ffffff]/75 mt-1.5 mb-0 tabular-nums">
                       {formatYouTubeDate(activeVideo.publishedAt)}
-                      <span className="mx-2 text-[#e18767]" aria-hidden="true">·</span>
+                      <span className="mx-2 text-[#B69A70]" aria-hidden="true">·</span>
                       {formatYouTubeViews(activeVideo.views)}
                     </p>
                   </div>
@@ -739,7 +739,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                     href={activeVideo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-none border border-[#ffffff]/40 hover:bg-[#e18767] hover:border-[#e18767] text-[#ffffff] hover:text-[#060707] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl border border-[#ffffff]/40 hover:bg-[#B69A70] hover:border-[#B69A70] text-[#ffffff] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Watch on YouTube</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -749,7 +749,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
 
               {/* Right: Clickable Playlist of 4 Recent Videos & Mixes */}
               <div className="lg:col-span-5 flex flex-col gap-3">
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6394d0] m-0">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B69A70] m-0">
                   Select to play
                 </p>
                 <div className="flex flex-col gap-3 flex-1">
@@ -764,15 +764,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                         type="button"
                         onClick={() => setActiveVideoId(vid.id)}
                         aria-pressed={isSelected}
-                        className={`w-full text-left grid grid-cols-[120px_minmax(0,1fr)] sm:grid-cols-[140px_minmax(0,1fr)] gap-4 p-2.5 rounded-none border-2 transition-colors cursor-pointer ${
+                        className={`w-full text-left grid grid-cols-[120px_minmax(0,1fr)] sm:grid-cols-[140px_minmax(0,1fr)] gap-4 p-2.5 rounded-xl border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#e18767] border-[#e18767] text-[#060707]'
-                            : 'bg-[#060707]/35 border-[#ffffff]/20 hover:border-[#e18767] text-[#ffffff]'
+                            ? 'bg-[#B69A70] border-[#B69A70] text-[#25282B]'
+                            : 'bg-[#25282B]/35 border-[#ffffff]/20 hover:border-[#B69A70] text-[#ffffff]'
                         }`}
                       >
-                        <div className="relative aspect-video w-full bg-[#060707] overflow-hidden shrink-0">
+                        <div className="relative aspect-video w-full bg-[#25282B] overflow-hidden shrink-0">
                           {thumbBroken ? (
-                            <div className="w-full h-full flex items-center justify-center bg-[#060707] text-[#e18767]">
+                            <div className="w-full h-full flex items-center justify-center bg-[#25282B] text-[#B69A70]">
                               <Play className="w-5 h-5 fill-current" aria-hidden="true" />
                             </div>
                           ) : (
@@ -790,8 +790,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                           <span
                             className={`absolute right-0 bottom-0 w-7 h-7 flex items-center justify-center ${
                               isSelected
-                                ? 'bg-[#060707] text-[#ffffff]'
-                                : 'bg-[#e18767] text-[#060707]'
+                                ? 'bg-[#25282B] text-[#ffffff]'
+                                : 'bg-[#B69A70] text-[#25282B]'
                             }`}
                           >
                             <Play className="w-3 h-3 fill-current translate-x-[0.5px]" aria-hidden="true" />
@@ -801,7 +801,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                         <div className="flex flex-col justify-center min-w-0 pr-1">
                           <span
                             className={`font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.12em] ${
-                              isSelected ? 'text-[#063439]' : 'text-[#6394d0]'
+                              isSelected ? 'text-[#25282B]' : 'text-[#B69A70]'
                             }`}
                           >
                             {isSelected ? 'Now playing' : isMix ? 'Full DJ mix' : 'Music video'}
@@ -811,7 +811,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                           </span>
                           <span
                             className={`font-mono-code text-[11px] mt-1 tabular-nums ${
-                              isSelected ? 'text-[#060707]/80' : 'text-[#ffffff]/65'
+                              isSelected ? 'text-[#25282B]/80' : 'text-[#ffffff]/65'
                             }`}
                           >
                             {formatYouTubeDate(vid.publishedAt)}
