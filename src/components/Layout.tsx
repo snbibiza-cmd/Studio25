@@ -134,7 +134,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#ffffff] text-[#25282B] ${
+      className={`min-h-screen flex flex-col bg-[#F3F0E9] text-[#25282B] ${
         dockVisible ? 'pb-[72px]' : ''
       }`}
     >
