@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Disc3, RotateCcw } from 'lucide-react';
 import { CONFIG, makeRef } from '../data/studioData';
 import { ARTIST_BOOKING_OPTIONS, LABEL_FAMILY_DISPLAY } from '../data/servicesData';
