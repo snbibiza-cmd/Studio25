@@ -250,8 +250,6 @@ export default function App() {
             <WorkWithUsPage
               onNavigate={navigate}
               onToast={showToast}
-              onCopyOffer={setCopiedOfferCode}
-              copiedOfferCode={copiedOfferCode}
               legalSection={query.get('legal') || null}
             />
           }
@@ -263,7 +261,6 @@ export default function App() {
             <ProductionPage
               onNavigate={navigate}
               onToast={showToast}
-              prefillCode={copiedOfferCode}
               initialStage={query.get('stage') || ''}
             />
           }
