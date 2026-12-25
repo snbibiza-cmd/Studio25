@@ -157,13 +157,7 @@ export const COMPANY_DIVISIONS: CompanyDivision[] = [
   },
 ];
 
-export const OFFER = {
-  code: 'STUDIO25',
-  rate: 0.30,
-  cap: null as number | null,
-  advance: 0.5,
-  standardPackage: 499,
-};
+export const STANDARD_PRODUCTION_PACKAGE = 499;
 
 export function money(n: number): string {
   const hasCents = Math.abs(n % 1) > 0.0001;
@@ -174,22 +168,6 @@ export function money(n: number): string {
       maximumFractionDigits: hasCents ? 2 : 0,
     })
   );
-}
-
-export function quote(price: number): QuoteBreakdown {
-  const p = Math.max(0, Math.round((Number(price) || 0) * 100) / 100);
-  const disc = Math.round(p * OFFER.rate * 100) / 100;
-  const pay = Math.round((p - disc) * 100) / 100;
-  return {
-    list: p,
-    disc,
-    pay,
-    adv: Math.round(pay * 100 * OFFER.advance) / 100,
-  };
-}
-
-export function normCode(v: string): string {
-  return (v || '').trim().toUpperCase().replace(/\s+/g, '');
 }
 
 export const SERVICE_DIVISIONS: ServiceDivision[] = [
@@ -1066,10 +1044,6 @@ export const PRODUCTION_FAQ: [string, string][] = [
   [
     'What does the \u20AC499 package include?',
     'Production, vocal editing where required, mixing and mastering, artwork, promotional visuals and release preparation. Two revision rounds are included in the standard package.',
-  ],
-  [
-    'How does the 30% first-project discount work?',
-    'New clients receive 30% off their first project with STUDIO25. There is no €150 discount cap. Mention the STUDIO25 offer when discussing your project; a 50% advance payment confirms the booking.',
   ],
   [
     'Do I need a finished demo to start?',
