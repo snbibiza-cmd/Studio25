@@ -12,15 +12,12 @@ import { PressKitSection } from '../components/PressKitSection';
 interface WorkWithUsPageProps {
   onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
-  onCopyOffer?: (code: string) => void;
-  copiedOfferCode?: string;
   legalSection?: string | null;
 }
 
 export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
   onNavigate,
   onToast,
-  copiedOfferCode = '',
   legalSection = null,
 }) => {
   useEffect(() => {
@@ -215,14 +212,14 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
       <PressKitSection onToast={onToast} />
 
       {/* 5. QUICK A&R / PRODUCTION / BOOKING DESK */}
-      <BookingDeskSection prefillOfferCode={copiedOfferCode} onToast={onToast} />
+      <BookingDeskSection onToast={onToast} />
 
       {/* 6. DIRECT CONTACT SUMMARY */}
       <section className="py-12 sm:py-16 bg-[#F3F0E9] text-[#25282B] border-t border-[#25282B]/14">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.18em] text-[#B69A70] m-0">
-              Direct Contact · Amsterdam · Ibiza · Worldwide
+              Direct Contact · International · Worldwide
             </p>
             <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] m-0">
               {CONFIG.emails.general}
