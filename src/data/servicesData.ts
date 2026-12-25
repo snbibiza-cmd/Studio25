@@ -514,7 +514,7 @@ export const WHY_STUDIO25_FACTS: WhyStudio25Item[] = [
   {
     num: '06',
     title: 'International artist & industry network',
-    detail: 'Connecting artists, producers, labels, venues and partners across Amsterdam, Ibiza and worldwide.',
+    detail: 'Connecting artists, producers, labels, venues and partners across the world.',
   },
   {
     num: '07',
