@@ -37,7 +37,6 @@ export default function App() {
 
   const [preview, setPreview] = useState<PreviewState>(() => previewEngine.getState());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [copiedOfferCode, setCopiedOfferCode] = useState<string>('');
   const toastTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((msg: string) => {
