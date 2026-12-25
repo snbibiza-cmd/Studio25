@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
-import { CONFIG, LABELS, OFFER, makeRef, money, normCode, quote } from '../data/studioData';
+import { CONFIG, LABELS, makeRef } from '../data/studioData';
 import {
   ARTIST_BOOKING_OPTIONS,
   ENQUIRY_PATHWAYS,
@@ -63,7 +63,6 @@ const GENRE_OPTIONS = [
 interface FormProps {
   onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
-  prefillCode?: string;
   initialStage?: string;
   initialEnquiryType?: string;
 }
@@ -74,7 +73,6 @@ const inputBase =
 export const ProductionBriefForm: React.FC<FormProps> = ({
   onNavigate,
   onToast,
-  prefillCode = '',
   initialStage = '',
 }) => {
   const [name, setName] = useState('');
@@ -89,27 +87,16 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
   const [windowTarget, setWindowTarget] = useState('');
   const [links, setLinks] = useState('');
   const [brief, setBrief] = useState('');
-  const [offerCode, setOfferCode] = useState(prefillCode);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   useEffect(() => {
-    if (prefillCode && !offerCode) {
-      setOfferCode(prefillCode);
-    }
-  }, [prefillCode, offerCode]);
-
-  useEffect(() => {
     if (initialStage && STAGE_OPTIONS.some((o) => o.value === initialStage)) {
       setStage(initialStage);
     }
   }, [initialStage]);
-
-  const validOffer = normCode(offerCode) === OFFER.code;
-  const activePrice = Number(budget) || OFFER.standardPackage;
-  const q = quote(activePrice);
 
   const toggleService = (val: string) => {
     setServices((prev) => (prev.includes(val) ? prev.filter((s) => s !== val) : [...prev, val]));
@@ -168,11 +155,6 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
             {submittedRef}
           </strong>
         </div>
-        <p className="text-xs text-[#060707]/80">
-          {validOffer
-            ? `STUDIO25 applied — agreed price ${money(q.list)} − 25% = ${money(q.pay)} (50% advance: ${money(q.adv)})`
-            : 'No introductory code applied — standard rates will be quoted.'}
-        </p>
         <div className="flex flex-wrap gap-3 mt-6">
           <a
             href="/releases"
@@ -471,44 +453,6 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
           </span>
         )}
       </div>
-
-      <div className="mb-6">
-        <label htmlFor="p-code" className="block text-xs font-medium text-[#060707]/80 mb-1.5">
-          STUDIO25 discount code
-        </label>
-        <input
-          id="p-code"
-          value={offerCode}
-          onChange={(e) => setOfferCode(e.target.value)}
-          placeholder="STUDIO25"
-          autoComplete="off"
-          className={`${inputBase} font-mono-code uppercase tracking-[0.12em] border-[#060707]/22 focus:border-[#063439]`}
-        />
-        <span className="block text-xs text-[#063439] mt-1.5">
-          25% off all approved projects — because we are STUDIO25.
-        </span>
-      </div>
-
-      <dl className="grid grid-cols-3 gap-px bg-[#063439]/12 border border-[#060707]/12 rounded-none overflow-hidden mb-6">
-        <div className="bg-[#ffffff] p-3.5">
-          <dt className="text-[11px] uppercase tracking-[0.1em] text-[#063439] mb-1">Agreed rate</dt>
-          <dd className="font-serif-disp font-semibold text-lg m-0 tabular-nums text-[#060707]">
-            {money(q.list)}
-          </dd>
-        </div>
-        <div className="bg-[#ffffff] p-3.5">
-          <dt className="text-[11px] uppercase tracking-[0.1em] text-[#063439] mb-1">25% offer</dt>
-          <dd className="font-serif-disp font-semibold text-lg text-[#1c7e81] m-0 tabular-nums">
-            {validOffer ? `−${money(q.disc)}` : '€0'}
-          </dd>
-        </div>
-        <div className="bg-[#ffffff] p-3.5">
-          <dt className="text-[11px] uppercase tracking-[0.1em] text-[#063439] mb-1">You pay</dt>
-          <dd className="font-serif-disp font-semibold text-lg m-0 tabular-nums text-[#060707]">
-            {validOffer ? money(q.pay) : money(q.list)}
-          </dd>
-        </div>
-      </dl>
 
       <label
         htmlFor="p-consent"

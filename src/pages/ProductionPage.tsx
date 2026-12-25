@@ -1,18 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import {
-  OFFER,
   PRODUCTION_FAQ,
   PRODUCTION_PROCESS,
   SERVICES,
   money,
+  STANDARD_PRODUCTION_PACKAGE,
 } from '../data/studioData';
 import { ProductionBriefForm } from '../components/Forms';
 
 interface ProductionPageProps {
   onNavigate: (to: string) => void;
   onToast: (msg: string) => void;
-  prefillCode?: string;
   initialStage?: string;
 }
 
@@ -46,7 +45,6 @@ const SESSION_STARTERS = [
 export const ProductionPage: React.FC<ProductionPageProps> = ({
   onNavigate,
   onToast,
-  prefillCode = '',
   initialStage = '',
 }) => {
   const [selectedStage, setSelectedStage] = useState(initialStage);
@@ -158,7 +156,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
         </div>
       </section>
 
-      {/* Starters + Introductory Offer Package */}
+      {/* Production package and project starting points */}
       <section className="py-16 sm:py-24 bg-[#6394d0]/15/55 text-[#060707] border-y border-[#060707]/10">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="mb-12">
@@ -245,7 +243,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-[#ffffff]/90 mt-4 mb-0 tabular-nums">
-                  50% advance to confirm studio booking: {money(Math.round(OFFER.standardPackage * 0.5))}
+                  50% advance to confirm studio booking: {money(Math.round(STANDARD_PRODUCTION_PACKAGE * 0.5))}
                 </p>
               </div>
 
@@ -257,21 +255,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
                 >
                   Get Started <ArrowUpRight className="w-4 h-4" />
                 </a>
-                <p className="text-xs leading-relaxed text-[#ffffff]/90/75 mt-4 mb-0">
-                  Agreed project scope and price confirmed in writing before commencing. See our
-                  current offer and calculator on{' '}
-                  <a
-                    href="/work-with-us#introductory-offer"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/work-with-us#introductory-offer');
-                    }}
-                    className="underline text-[#e18767] hover:text-[#ffffff]"
-                  >
-                    Work With Us
-                  </a>
-                  .
-                </p>
+                <p className="text-xs leading-relaxed text-[#ffffff]/75 mt-4 mb-0">Project scope, deliverables and pricing are agreed in writing before work begins.</p>
               </div>
             </div>
           </div>
@@ -298,7 +282,6 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
           <ProductionBriefForm
             onNavigate={onNavigate}
             onToast={onToast}
-            prefillCode={prefillCode}
             initialStage={selectedStage}
           />
         </div>

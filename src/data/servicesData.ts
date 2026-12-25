@@ -65,14 +65,14 @@ export const STUDIO25_BRAND = {
   pillars: 'MUSIC. MEDIA. ENTERTAINMENT.',
   headline: 'Everything Music. From Creation to Connection.',
   subline: 'One creative partner. Everything music.',
-  positioning: 'Amsterdam · Ibiza · Worldwide',
+  positioning: 'Independent · International · Worldwide',
   heroImage: servicesHeroImg,
   heroImageAlt:
     'Interior of an established professional music production and recording studio with mixing console, studio monitors, outboard racks, MIDI keyboard, condenser microphone and warm acoustic treatment',
   intro: [
     'STUDIO25 is an independent international music company bringing together music production, record labels, artist development, creative media, digital services and entertainment.',
     'We work with emerging and established artists, producers, record labels, venues and businesses.',
-    'With more than 25 years of experience working with artists, producers, record labels and the international music industry, we understand what it takes to develop music, build identities, create professional releases and bring projects to life.',
+    'Our work brings together practical music knowledge, creative direction and experience across artists, producers, record labels and the international music industry. We understand what it takes to develop music, build identities, create professional releases and bring projects to life.',
     'From the first musical idea to a finished worldwide release, from developing new artists to building their online presence, we connect every stage of the music journey.',
   ],
 };
@@ -514,7 +514,7 @@ export const WHY_STUDIO25_FACTS: WhyStudio25Item[] = [
   {
     num: '06',
     title: 'International artist & industry network',
-    detail: 'Connecting artists, producers, labels, venues and partners across Amsterdam, Ibiza and worldwide.',
+    detail: 'Connecting artists, producers, labels, venues and partners across the world.',
   },
   {
     num: '07',

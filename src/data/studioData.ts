@@ -123,11 +123,11 @@ export const CONFIG = {
 };
 
 export const STUDIO_STORY = {
-  eyebrow: 'Amsterdam · Ibiza · Worldwide',
+  eyebrow: 'Independent · International · Worldwide',
   headline: 'Everything Music. From Creation to Connection.',
   subheadline:
     'One creative partner. Everything music — production, labels, artist development, media and entertainment.',
-  body: 'STUDIO25 draws on more than 25 years of experience working with artists, producers, record labels and the international music industry. Established in 2008 — 145 releases and counting.',
+  body: 'STUDIO25 brings together music production, record labels, artist development and creative services for artists and businesses worldwide. Established in 2008 — 145 releases and counting.',
 };
 
 export const COMPANY_DIVISIONS: CompanyDivision[] = [
@@ -157,13 +157,7 @@ export const COMPANY_DIVISIONS: CompanyDivision[] = [
   },
 ];
 
-export const OFFER = {
-  code: 'STUDIO25',
-  rate: 0.25,
-  cap: null as number | null,
-  advance: 0.5,
-  standardPackage: 499,
-};
+export const STANDARD_PRODUCTION_PACKAGE = 499;
 
 export function money(n: number): string {
   const hasCents = Math.abs(n % 1) > 0.0001;
@@ -174,22 +168,6 @@ export function money(n: number): string {
       maximumFractionDigits: hasCents ? 2 : 0,
     })
   );
-}
-
-export function quote(price: number): QuoteBreakdown {
-  const p = Math.max(0, Math.round((Number(price) || 0) * 100) / 100);
-  const disc = Math.round(p * OFFER.rate * 100) / 100;
-  const pay = Math.round((p - disc) * 100) / 100;
-  return {
-    list: p,
-    disc,
-    pay,
-    adv: Math.round(pay * 100 * OFFER.advance) / 100,
-  };
-}
-
-export function normCode(v: string): string {
-  return (v || '').trim().toUpperCase().replace(/\s+/g, '');
 }
 
 export const SERVICE_DIVISIONS: ServiceDivision[] = [
@@ -290,7 +268,7 @@ export const PRODUCTION_PROCESS: [string, string, string][] = [
 ];
 
 export const WHY_STUDIO_25: string[] = [
-  'From Amsterdam, through Ibiza, to beyond.',
+  'Independent music, connected worldwide.',
   'Complete Royal Class / STUDIO25 catalog across 5 independent imprints.',
   'Independent record label portfolio.',
   'Professional music production services.',
@@ -1068,10 +1046,6 @@ export const PRODUCTION_FAQ: [string, string][] = [
     'Production, vocal editing where required, mixing and mastering, artwork, promotional visuals and release preparation. Two revision rounds are included in the standard package.',
   ],
   [
-    'How does the 25% STUDIO25 discount work?',
-    'Because we are STUDIO25, everyone gets 25% off all production, mixing, mastering, and artist services — with no maximum discount amount. Apply code STUDIO25 when discussing scope; a 50% advance payment confirms studio booking.',
-  ],
-  [
     'Do I need a finished demo to start?',
     'No. Whether you have a complete track, a vocal stem, a rough demo or just the beginnings of an idea, we can develop it into a finished, release-ready production.',
   ],
@@ -1088,11 +1062,11 @@ export const PRODUCTION_FAQ: [string, string][] = [
 export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   '/': {
     title: 'STUDIO25 — Independent Music & Creative Entertainment Company',
-    desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
+    desc: 'Independent music and creative services for artists, labels and businesses worldwide. Music production, releases, media and entertainment.',
   },
   '/about': {
     title: 'About STUDIO25 — MUSIC. MEDIA. ENTERTAINMENT.',
-    desc: 'Established in 2008 with 25+ years of experience and 145 releases and counting. Amsterdam · Ibiza · Worldwide.',
+    desc: 'Established in 2008, with 145 releases and counting. An independent international music company.',
   },
   '/services': {
     title: 'Services — STUDIO25 | Music. Media. Entertainment.',
