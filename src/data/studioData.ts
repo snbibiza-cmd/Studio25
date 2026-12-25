@@ -290,7 +290,7 @@ export const PRODUCTION_PROCESS: [string, string, string][] = [
 ];
 
 export const WHY_STUDIO_25: string[] = [
-  'From Amsterdam, through Ibiza, to beyond.',
+  'Independent music, connected worldwide.',
   'Complete Royal Class / STUDIO25 catalog across 5 independent imprints.',
   'Independent record label portfolio.',
   'Professional music production services.',
@@ -1068,8 +1068,8 @@ export const PRODUCTION_FAQ: [string, string][] = [
     'Production, vocal editing where required, mixing and mastering, artwork, promotional visuals and release preparation. Two revision rounds are included in the standard package.',
   ],
   [
-    'How does the 25% STUDIO25 discount work?',
-    'Because we are STUDIO25, everyone gets 25% off all production, mixing, mastering, and artist services — with no maximum discount amount. Apply code STUDIO25 when discussing scope; a 50% advance payment confirms studio booking.',
+    'How does the 30% first-project discount work?',
+    'New clients receive 30% off their first project with STUDIO25. There is no €150 discount cap. Mention the STUDIO25 offer when discussing your project; a 50% advance payment confirms the booking.',
   ],
   [
     'Do I need a finished demo to start?',
@@ -1088,11 +1088,11 @@ export const PRODUCTION_FAQ: [string, string][] = [
 export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
   '/': {
     title: 'STUDIO25 — Independent Music & Creative Entertainment Company',
-    desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
+    desc: 'Independent music and creative services for artists, labels and businesses worldwide. Music production, releases, media and entertainment.',
   },
   '/about': {
     title: 'About STUDIO25 — MUSIC. MEDIA. ENTERTAINMENT.',
-    desc: 'Established in 2008 with 25+ years of experience and 145 releases and counting. Amsterdam · Ibiza · Worldwide.',
+    desc: 'Established in 2008, with 145 releases and counting. An independent international music company.',
   },
   '/services': {
     title: 'Services — STUDIO25 | Music. Media. Entertainment.',
