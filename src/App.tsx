@@ -101,7 +101,7 @@ export default function App() {
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', meta.title);
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', meta.desc);
+    if (ogDesc) ogDesc.setAttribute('content', meta.ogDesc ?? meta.desc);
     const canonicalHref = `${window.location.origin}${currentPath === '/' ? '/' : currentPath}`;
     let canonicalEl = document.querySelector('link[rel="canonical"]');
     if (!canonicalEl) {

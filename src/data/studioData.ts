@@ -1043,10 +1043,11 @@ export const PRODUCTION_FAQ: [string, string][] = [
   ],
 ];
 
-export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
+export const PAGES: Record<RoutePath, { title: string; desc: string; ogDesc?: string }> = {
   '/': {
-    title: 'STUDIO25 — Independent Music & Creative Entertainment Company',
-    desc: 'From Amsterdam, through Ibiza, to beyond. Independent record labels since 2009 — five labels, one creative roof.',
+    title: 'STUDIO25 Music | Independent Music for Everyone',
+    desc: 'Studio25 Music: independent music production, record labels, distribution and promotion since 2009. Listen and download house, deep house, EDM and dance tracks from Brendan Kinsella, Just Dennis, Oliver Drift and more.',
+    ogDesc: 'Independent music production, labels, distribution and promotion since 2009. Listen and download our tracks.',
   },
   '/about': {
     title: 'About STUDIO25 — MUSIC. MEDIA. ENTERTAINMENT.',
@@ -1077,8 +1078,8 @@ export const PAGES: Record<RoutePath, { title: string; desc: string }> = {
     desc: 'Share your track with the STUDIO25 A&R and production team for release or production collaboration.',
   },
   '/music': {
-    title: 'Music — STUDIO25 | Complete Release Catalogue',
-    desc: 'Listen to every release across TWNTY5, Funky Gorilla, RE-LEX, Peppermint Clubbing, B8 Records, and the STUDIO25 Spotify roster.',
+    title: 'Music and Downloads | STUDIO25 Music',
+    desc: 'Listen to and download Studio25 releases as WAV and MP3. House, deep house, EDM and dance from TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records and B8 Records.',
   },
   '/artists/just-dennis': {
     title: 'Just Dennis — STUDIO25 Artist Profile',
