@@ -109,7 +109,7 @@ export const CONFIG = {
   spotifyArtist: 'https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst?si=cxlarFYNS7KsL6oeHokTzQ',
   spotifyTrack: 'https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst?si=cxlarFYNS7KsL6oeHokTzQ',
   youtubeChannel: 'https://www.youtube.com/@Studio25music',
-  instagram: 'https://instagram.com/studio25_music',
+  instagram: 'https://www.instagram.com/studio25_music/',
   tiktok: 'https://www.tiktok.com/@studio25music',
   facebook: 'https://www.facebook.com/Studio25Official',
   domain: '',

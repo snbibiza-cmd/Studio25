@@ -638,8 +638,10 @@ export const Layout: React.FC<LayoutProps> = ({
         <div
           role="dialog"
           aria-label="Cookie notice"
-          style={{ bottom: dockVisible ? '70px' : '0px' }}
-          className="fixed left-0 right-0 z-[250] bg-[#FFFFFF] border-t border-[#25282B]/15 px-4 sm:px-6 lg:px-10 py-3.5 shadow-lg"
+          style={dockVisible ? { bottom: '78px' } : undefined}
+          className={`fixed left-0 right-0 z-[250] bg-[#FFFFFF] border-t border-[#25282B]/15 px-4 sm:px-6 lg:px-10 py-3.5 sm:pr-[220px] shadow-lg ${
+            dockVisible ? '' : 'bottom-[68px] sm:bottom-0'
+          }`}
         >
           <div className="max-w-[1440px] mx-auto flex items-center justify-start gap-x-6 gap-y-3 flex-wrap">
             <p className="text-xs leading-relaxed text-[#25282B] max-w-[60ch] m-0">

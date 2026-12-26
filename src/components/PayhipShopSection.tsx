@@ -11,6 +11,10 @@ interface ShopProductCardProps {
   label: string;
   colors?: [string, string];
   payhipUrl: string;
+  description?: string;
+  formatLabel?: string;
+  priceLabel?: string;
+  buttonLabel?: string;
 }
 
 const ShopProductCard: React.FC<ShopProductCardProps> = ({
@@ -22,6 +26,10 @@ const ShopProductCard: React.FC<ShopProductCardProps> = ({
   label,
   colors,
   payhipUrl,
+  description,
+  formatLabel = 'WAV + MP3 download',
+  priceLabel = '€2.50+',
+  buttonLabel = 'Download WAV + MP3',
 }) => (
   <article className="border border-[#25282B]/12 bg-[#FFFFFF] rounded-2xl flex flex-col justify-between overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(37,40,43,0.07)]">
     <div>
@@ -42,10 +50,13 @@ const ShopProductCard: React.FC<ShopProductCardProps> = ({
           {title}
         </h3>
         <p className="text-sm text-[#25282B]/70 m-0 leading-snug">{artist}</p>
+        {description && (
+          <p className="text-xs text-[#25282B]/70 m-0 leading-relaxed pt-1">{description}</p>
+        )}
         <div className="pt-2.5 border-t border-[#25282B]/10 flex items-baseline justify-between gap-2">
-          <span className="text-xs text-[#25282B]/60">WAV + MP3 download</span>
+          <span className="text-xs text-[#25282B]/60">{formatLabel}</span>
           <span className="font-display font-semibold text-lg text-[#25282B] tabular-nums shrink-0">
-            €2.50+
+            {priceLabel}
           </span>
         </div>
       </div>
@@ -58,7 +69,7 @@ const ShopProductCard: React.FC<ShopProductCardProps> = ({
         rel="noopener noreferrer"
         className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
       >
-        <span>Download WAV + MP3</span>
+        <span>{buttonLabel}</span>
         <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       </a>
     </div>
@@ -80,10 +91,13 @@ export const PayhipShopSection: React.FC = () => {
             </p>
             <h2
               id="shop-heading"
-              className="font-display font-semibold text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-0.02em] text-[#25282B] mt-1.5 mb-3"
+              className="font-display font-semibold text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-0.02em] text-[#25282B] mt-1.5 mb-2"
             >
               Music Store
             </h2>
+            <p className="text-sm font-medium text-[#25282B]/75 mt-0 mb-3">
+              €2.50+ means pay what you want, €2.50 is the minimum.
+            </p>
             <p className="text-[15.5px] leading-relaxed text-[#25282B]/78 max-w-[60ch] m-0">
               Discover and purchase music directly from STUDIO25 and our artists. High-quality
               downloads, exclusive releases and special bonus tracks you won&apos;t find on streaming
@@ -126,6 +140,9 @@ export const PayhipShopSection: React.FC = () => {
                 Limited-time Christmas offer available directly from STUDIO25 in our webshop with
                 instant download access.
               </p>
+              <p className="font-display font-semibold text-base sm:text-lg text-[#B69A70] tabular-nums m-0 pt-1">
+                €4.95+ <span className="font-sans text-xs sm:text-sm font-normal text-[#F3F0E9]/75">pay what you want</span>
+              </p>
             </div>
           </div>
           <a
@@ -140,6 +157,21 @@ export const PayhipShopSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <ShopProductCard
+            title="Happy Christmas Music Package"
+            artist="Brendan & Dennis"
+            label="TWNTY5 Records"
+            cat="TWNTY010"
+            artwork="art/TWNTY010.jpg"
+            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
+            colors={['#25282B', '#B69A70']}
+            description="What Does Christmas Mean To You?, the Christmas Party Mix (over one hour of Christmas music) and the Christmas House Remix. The mix and the remix are only available in this package."
+            formatLabel="pay what you want"
+            priceLabel="€4.95+"
+            buttonLabel="DOWNLOAD"
+            payhipUrl="https://payhip.com/b/ZkKl1"
+          />
+
           <ShopProductCard
             title="New Beginnings"
             artist="Oliver Drift"
@@ -221,6 +253,19 @@ export const PayhipShopSection: React.FC = () => {
             artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/32/08/6e3208d6-7e37-d36c-0747-16a2292c6180/cover.jpg/600x600bb.jpg"
             colors={['#25282B', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/IMV30"
+          />
+
+          <ShopProductCard
+            title="Slowly"
+            artist="Oliver Drift ft Lola Brown"
+            label="TWNTY5 Records"
+            cat="TWNTY003"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/32/08/6e3208d6-7e37-d36c-0747-16a2292c6180/cover.jpg/600x600bb.jpg"
+            colors={['#f5a623', '#f26b3a']}
+            formatLabel="pay what you want · MP3 download"
+            priceLabel="€2.50+"
+            buttonLabel="DOWNLOAD"
+            payhipUrl="https://payhip.com/b/dsQ0u"
           />
 
           <ShopProductCard
