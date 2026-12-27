@@ -194,44 +194,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
         className="w-full bg-[#F3F0E9] text-[#25282B] border-b border-[#25282B]/12"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
-          {/* Special Christmas Offer inside the Hero Banner (preserved Payhip link + TWNTY010 cover) */}
-          <div className="w-full rounded-2xl border border-[#B69A70]/45 bg-[#25282B] text-[#F3F0E9] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-[0_10px_30px_rgba(37,40,43,0.12)]">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl border border-[#B69A70]/60 bg-[#1D2022] overflow-hidden">
-                <ReleaseCoverSVG
-                  title="What Does Christmas Mean To You?"
-                  artist="Brendan & Dennis"
-                  label="TWNTY5 Records"
-                  cat="TWNTY010"
-                  artwork="art/TWNTY010.jpg"
-                  fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
-                  colors={['#25282B', '#B69A70']}
-                />
-              </div>
-              <div className="space-y-1.5 max-w-[62ch]">
-                <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#B69A70]">
-                  Special Christmas Offer
-                </span>
-                <h2 className="font-display font-semibold text-xl sm:text-2xl lg:text-[26px] leading-tight text-[#F3F0E9] m-0">
-                  Happy Christmas Music Package
-                </h2>
-                <p className="text-sm sm:text-[15px] text-[#F3F0E9]/80 m-0 leading-relaxed">
-                  Limited-time Christmas offer available directly from STUDIO25 in our webshop with
-                  instant download access.
-                </p>
-              </div>
-            </div>
-            <a
-              href="https://payhip.com/b/ZkKl1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Get the Offer</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Headline, Subtext & Two Action Buttons */}
             <div className="lg:col-span-5 flex flex-col justify-center gap-5 sm:gap-6">

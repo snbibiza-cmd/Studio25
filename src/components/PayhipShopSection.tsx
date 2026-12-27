@@ -115,63 +115,7 @@ export const PayhipShopSection: React.FC = () => {
           </a>
         </div>
 
-        {/* Featured Special Christmas Offer (preserved Payhip link + TWNTY010 cover) */}
-        <div className="rounded-2xl border border-[#B69A70]/45 bg-[#25282B] text-[#F3F0E9] p-6 sm:p-7 mb-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_12px_32px_rgba(37,40,43,0.1)]">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl border border-[#B69A70]/60 bg-[#1D2022] overflow-hidden">
-              <ReleaseCoverSVG
-                title="What Does Christmas Mean To You?"
-                artist="Brendan & Dennis"
-                label="TWNTY5 Records"
-                cat="TWNTY010"
-                artwork="art/TWNTY010.jpg"
-                fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
-                colors={['#25282B', '#B69A70']}
-              />
-            </div>
-            <div className="space-y-1.5 max-w-[58ch]">
-              <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#B69A70]">
-                Special Christmas Offer
-              </span>
-              <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#F3F0E9] m-0 leading-tight">
-                Happy Christmas Music Package
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#F3F0E9]/80 m-0 leading-relaxed">
-                Limited-time Christmas offer available directly from STUDIO25 in our webshop with
-                instant download access.
-              </p>
-              <p className="font-display font-semibold text-base sm:text-lg text-[#B69A70] tabular-nums m-0 pt-1">
-                €4.95+ <span className="font-sans text-xs sm:text-sm font-normal text-[#F3F0E9]/75">pay what you want</span>
-              </p>
-            </div>
-          </div>
-          <a
-            href="https://payhip.com/b/ZkKl1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-6 py-3 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap shrink-0"
-          >
-            <span>View Christmas Offer</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <ShopProductCard
-            title="Happy Christmas Music Package"
-            artist="Brendan & Dennis"
-            label="TWNTY5 Records"
-            cat="TWNTY010"
-            artwork="art/TWNTY010.jpg"
-            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
-            colors={['#25282B', '#B69A70']}
-            description="What Does Christmas Mean To You?, the Christmas Party Mix (over one hour of Christmas music) and the Christmas House Remix. The mix and the remix are only available in this package."
-            formatLabel="pay what you want"
-            priceLabel="€4.95+"
-            buttonLabel="DOWNLOAD"
-            payhipUrl="https://payhip.com/b/ZkKl1"
-          />
-
           <ShopProductCard
             title="New Beginnings"
             artist="Oliver Drift"
@@ -235,17 +179,6 @@ export const PayhipShopSection: React.FC = () => {
           />
 
           <ShopProductCard
-            title="What Does Christmas Mean To You?"
-            artist="Brendan & Dennis"
-            label="TWNTY5 Records"
-            cat="TWNTY010"
-            artwork="art/TWNTY010.jpg"
-            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
-            colors={['#25282B', '#B69A70']}
-            payhipUrl="https://payhip.com/b/lCPK8"
-          />
-
-          <ShopProductCard
             title="Slowly (James Blu Remix)"
             artist="Oliver Drift ft Lola Brown"
             label="TWNTY5 Records"
@@ -296,6 +229,32 @@ export const PayhipShopSection: React.FC = () => {
             artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/2f/40/4c2f407a-ba50-2a61-ef7f-7cb069b28482/cover.jpg/600x600bb.jpg"
             colors={['#B69A70', '#25282B']}
             payhipUrl="https://payhip.com/b/Y6ElG"
+          />
+
+          <ShopProductCard
+            title="What Does Christmas Mean To You?"
+            artist="Brendan & Dennis"
+            label="TWNTY5 Records"
+            cat="TWNTY010"
+            artwork="art/TWNTY010.jpg"
+            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
+            colors={['#25282B', '#B69A70']}
+            payhipUrl="https://payhip.com/b/lCPK8"
+          />
+
+          <ShopProductCard
+            title="Happy Christmas Music Package"
+            artist="Brendan & Dennis"
+            label="TWNTY5 Records"
+            cat="TWNTY010"
+            artwork="art/TWNTY010.jpg"
+            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/What-Does-Christmas-Mean-To-You.jpg"
+            colors={['#25282B', '#B69A70']}
+            description="What Does Christmas Mean To You?, the Christmas Party Mix (over one hour of Christmas music) and the Christmas House Remix. The mix and the remix are only available in this package."
+            formatLabel="pay what you want"
+            priceLabel="€4.95+"
+            buttonLabel="DOWNLOAD"
+            payhipUrl="https://payhip.com/b/ZkKl1"
           />
         </div>
 
