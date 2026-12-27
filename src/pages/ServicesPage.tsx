@@ -328,7 +328,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
       </div>
 
       {/* 4. OUR APPROACH — 6-STAGE COMPLETE MUSIC JOURNEY */}
-      <MusicJourneySection />
+      <MusicJourneySection onNavigate={onNavigate} />
 
       {/* 5. WHY STUDIO25? — 8 VERIFIED FACTS */}
       <WhyStudio25Section />

@@ -52,6 +52,7 @@ export interface JourneyStage {
   num: string;
   title: string;
   description: string;
+  href: string;
 }
 
 export interface WhyStudio25Item {
@@ -457,31 +458,37 @@ export const MUSIC_JOURNEY_STAGES: JourneyStage[] = [
     num: '01',
     title: 'CREATE',
     description: 'Develop ideas, write, record and produce music.',
+    href: '/services#music-production',
   },
   {
     num: '02',
     title: 'DEVELOP',
     description: 'Build artists, identities, brands and musical direction.',
+    href: '/services#artist-development',
   },
   {
     num: '03',
     title: 'DESIGN',
     description: 'Create artwork, websites, visuals and video content.',
+    href: '/services#creative-media',
   },
   {
     num: '04',
     title: 'RELEASE',
     description: 'Prepare, manage and distribute music worldwide.',
+    href: '/services#record-labels',
   },
   {
     num: '05',
     title: 'PROMOTE',
     description: 'Build visibility and connect music with audiences.',
+    href: '/services#music-marketing',
   },
   {
     num: '06',
     title: 'CONNECT',
     description: 'Bring artists, venues, businesses and opportunities together.',
+    href: '/services#entertainment-bookings',
   },
 ];
 
