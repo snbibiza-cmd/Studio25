@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, Check, RotateCcw } from 'lucide-react';
 import { CONFIG, LABELS, makeRef } from '../data/studioData';
 import {
   ARTIST_BOOKING_OPTIONS,
@@ -966,7 +966,6 @@ export const ContactForm: React.FC<FormProps> = ({
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [copied, setCopied] = useState(false);
   const [submission, setSubmission] = useState<{
     ref: string;
     recipient: string;
@@ -1102,6 +1101,34 @@ export const ContactForm: React.FC<FormProps> = ({
     const subject = `STUDIO25 — ${activePathway?.label || 'Enquiry'} (${ref})`;
     const summary = buildSummary(ref);
 
+    const artistProject =
+      pathwayId === 'demo'
+        ? demoArtist
+        : pathwayId === 'development'
+          ? devArtist
+          : pathwayId === 'marketing'
+            ? mktProject
+            : pathwayId === 'business'
+              ? bizCompany
+              : pathwayId === 'bookings'
+                ? bookingArtist
+                : '';
+
+    const careerStage = pathwayId === 'development' ? devStage : pathwayId === 'production' ? prodStage : '';
+
+    const linksField =
+      pathwayId === 'production'
+        ? prodLink
+        : pathwayId === 'demo'
+          ? demoLink
+          : pathwayId === 'development'
+            ? devLinks
+            : pathwayId === 'creative'
+              ? creativeLink
+              : pathwayId === 'marketing'
+                ? mktDateOrLink
+                : '';
+
     setSubmitting(true);
     const result = await submitWeb3Form({
       subject,
@@ -1110,8 +1137,30 @@ export const ContactForm: React.FC<FormProps> = ({
       message: summary,
       fields: {
         reference: ref,
+        selected_service: activePathway?.label || 'General Enquiry',
         enquiry_pathway: activePathway?.label || 'General Enquiry',
         location: country,
+        artist_project: artistProject,
+        career_stage: careerStage,
+        links: linksField,
+        details: message,
+        genre: pathwayId === 'production' ? prodGenre : pathwayId === 'demo' ? demoGenre : undefined,
+        track_title: pathwayId === 'demo' ? demoTitle : undefined,
+        preferred_label: pathwayId === 'demo' ? demoLabel || 'Best fit across STUDIO25 label family' : undefined,
+        services_needed: pathwayId === 'creative' ? creativeScope.join(', ') : undefined,
+        marketing_focus: pathwayId === 'marketing' ? mktFocus.join(', ') : undefined,
+        project_scope: pathwayId === 'business' ? bizScope : undefined,
+        timeline:
+          pathwayId === 'production'
+            ? prodTimeline
+            : pathwayId === 'creative'
+              ? creativeTimeline
+              : pathwayId === 'business'
+                ? bizTimeline
+                : undefined,
+        event_type: pathwayId === 'bookings' ? bookingEventType : undefined,
+        venue_city: pathwayId === 'bookings' ? bookingVenue : undefined,
+        event_date: pathwayId === 'bookings' ? bookingDate : undefined,
       },
     });
     setSubmitting(false);
@@ -1123,34 +1172,17 @@ export const ContactForm: React.FC<FormProps> = ({
     }
 
     setSubmission({ ref, recipient, subject, summary });
-    onToast(`Enquiry sent · ${ref}`);
-  };
-
-  const handleCopySummary = async () => {
-    if (!submission) return;
-    try {
-      await navigator.clipboard.writeText(submission.summary);
-      setCopied(true);
-      onToast('Enquiry summary copied');
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      onToast('Clipboard unavailable — please select text manually');
-    }
+    onToast('Enquiry sent! We will get back to you shortly.');
   };
 
   const handleReset = () => {
     setSubmission(null);
-    setCopied(false);
     setErrors({});
     setMessage('');
     setConsent(false);
   };
 
   if (submission) {
-    const mailtoHref = `mailto:${submission.recipient}?subject=${encodeURIComponent(
-      submission.subject
-    )}&body=${encodeURIComponent(submission.summary)}`;
-
     return (
       <div
         role="status"
@@ -1163,69 +1195,31 @@ export const ContactForm: React.FC<FormProps> = ({
           </div>
           <div>
             <p className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#B69A70] m-0">
-              Enquiry Sent · {submission.ref}
+              Reference · {submission.ref}
             </p>
-            <h3 className="font-serif-disp font-semibold text-3xl text-[#25282B] m-0 mt-1">
-              Message received
+            <h3 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] m-0 mt-1 leading-snug">
+              Enquiry sent! We will get back to you shortly.
             </h3>
-            <p className="text-sm leading-relaxed text-[#25282B]/78 mt-2 mb-0 max-w-[56ch]">
-              Thank you — your enquiry has been sent directly to{' '}
-              <strong className="text-[#25282B] font-medium">{submission.recipient}</strong>. You
-              can also keep a copy or open the summary in your email app below.
-            </p>
           </div>
         </div>
 
-        <pre className="p-5 rounded-xl border border-[#25282B]/12 bg-[#F3F0E9] font-mono-code text-xs text-[#25282B] whitespace-pre-wrap leading-relaxed m-0 overflow-x-auto">
-          {submission.summary}
-        </pre>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={mailtoHref}
-            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
-          >
-            <span>Open in Email App</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            onClick={handleCopySummary}
-            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-lg border border-[#25282B]/25 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {copied ? (
-              <>
-                <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Copy Summary</span>
-              </>
-            )}
-          </button>
+        <div className="flex flex-wrap items-center gap-3 pt-2">
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-lg border border-[#25282B]/18 hover:border-[#25282B] text-[#25282B]/80 font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>New Enquiry</span>
           </button>
-        </div>
-
-        <p className="text-xs text-[#25282B]/60 m-0 pt-2 border-t border-[#25282B]/10">
-          Your enquiry was delivered directly to STUDIO25. Need to browse services again?{' '}
           <button
             type="button"
             onClick={() => onNavigate('/services')}
-            className="underline underline-offset-2 text-[#25282B] hover:text-[#B69A70] cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-lg border border-[#25282B]/25 hover:border-[#25282B] text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
           >
-            Return to Services
+            <span>Return to Services</span>
           </button>
-          .
-        </p>
+        </div>
       </div>
     );
   }
@@ -1956,7 +1950,7 @@ export const ContactForm: React.FC<FormProps> = ({
           disabled={submitting}
           className="inline-flex items-center gap-2 min-h-[48px] rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-7 py-3 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
-          <span>{submitting ? 'Sending…' : 'Send Enquiry'}</span>
+          <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
