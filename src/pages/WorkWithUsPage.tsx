@@ -8,6 +8,7 @@ import {
 } from '../data/servicesData';
 import { BookingDeskSection } from '../components/BookingDeskSection';
 import { PressKitSection } from '../components/PressKitSection';
+import { LegalSection } from '../components/LegalSection';
 
 interface WorkWithUsPageProps {
   onNavigate: (to: string) => void;
@@ -251,53 +252,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
         </div>
       </section>
 
-      {legalSection && (
-        <section
-          id="legal"
-          className="py-16 bg-[#FFFFFF] text-[#25282B] border-t border-[#25282B]/14"
-        >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0">
-              Legal Information
-            </p>
-            {legalSection === 'privacy' && (
-              <>
-                <h2 className="font-serif-disp font-semibold text-3xl text-[#25282B] mt-2 mb-4">
-                  Privacy Policy
-                </h2>
-                <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#25282B]/80 space-y-4">
-                  <p>
-                    STUDIO25 collects contact details and private project links strictly to respond
-                    to production enquiries, evaluate demo submissions and coordinate hospitality or
-                    label collaborations.
-                  </p>
-                  <p>
-                    Submitted contact details are never sold or shared with unauthorised third
-                    parties.
-                  </p>
-                </div>
-              </>
-            )}
-            {legalSection === 'terms' && (
-              <>
-                <h2 className="font-serif-disp font-semibold text-3xl text-[#25282B] mt-2 mb-4">
-                  Terms &amp; Conditions
-                </h2>
-                <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#25282B]/80 space-y-4">
-                  <p>
-                    This website outlines STUDIO25’s music production services, record labels,
-                    artist services and entertainment offerings.
-                  </p>
-                  <p>
-                    Commercial production agreements — including scope, deliverables, timelines and
-                    rights — are confirmed in writing before project work begins.
-                  </p>
-                </div>
-              </>
-            )}
-          </div>
-        </section>
-      )}
+      <LegalSection legalSection={legalSection} />
     </div>
   );
 };

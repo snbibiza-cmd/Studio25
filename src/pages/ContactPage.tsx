@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { CONFIG } from '../data/studioData';
 import { ENQUIRY_PATHWAYS, STUDIO25_BRAND, resolveEnquiryPathway } from '../data/servicesData';
 import { ContactForm } from '../components/Forms';
+import { LegalSection } from '../components/LegalSection';
 
 interface ContactPageProps {
   onNavigate: (to: string) => void;
@@ -153,59 +154,28 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 onToast={onToast}
                 initialEnquiryType={selectedEnquiryType}
               />
+              <p className="mt-4 text-xs text-[#25282B]/70 m-0">
+                <a
+                  href="/contact?legal=privacy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/contact?legal=privacy');
+                    const el = document.getElementById('legal');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
+                  className="text-[#25282B] hover:text-[#B69A70] underline underline-offset-2 transition-colors"
+                >
+                  Read our Privacy policy
+                </a>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {legalSection && (
-        <section
-          id="legal"
-          className="py-16 bg-[#FFFFFF] text-[#25282B] border-t border-[#25282B]/12"
-        >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0">
-              Legal Information
-            </p>
-            {legalSection === 'privacy' && (
-              <>
-                <h2 className="font-serif-disp font-semibold text-3xl text-[#25282B] mt-2 mb-4">
-                  Privacy Policy
-                </h2>
-                <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#25282B]/80 space-y-4">
-                  <p>
-                    STUDIO25 collects contact details and private project links strictly to respond
-                    to production enquiries, evaluate demo submissions and coordinate artist
-                    bookings, creative projects or label collaborations.
-                  </p>
-                  <p>
-                    Submitted contact details are never sold or shared with unauthorised third
-                    parties.
-                  </p>
-                </div>
-              </>
-            )}
-            {legalSection === 'terms' && (
-              <>
-                <h2 className="font-serif-disp font-semibold text-3xl text-[#25282B] mt-2 mb-4">
-                  Terms &amp; Conditions
-                </h2>
-                <div className="max-w-[74ch] text-[15px] leading-relaxed text-[#25282B]/80 space-y-4">
-                  <p>
-                    This website outlines STUDIO25’s music production services, record labels,
-                    artist development, creative design, websites, media, marketing, business and
-                    entertainment offerings.
-                  </p>
-                  <p>
-                    Commercial agreements — including scope, deliverables, timelines and rights —
-                    are confirmed in writing before project work begins.
-                  </p>
-                </div>
-              </>
-            )}
-          </div>
-        </section>
-      )}
+      <LegalSection legalSection={legalSection} />
     </div>
   );
 };
