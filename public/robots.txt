@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studio25music.netlify.app/sitemap.xml
+Sitemap: https://studio25music.com/sitemap.xml

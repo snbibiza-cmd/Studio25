@@ -117,6 +117,17 @@ export const PayhipShopSection: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           <ShopProductCard
+            title="Regenerate"
+            artist="Brendan Kinsella | Just Dennis"
+            label="TWNTY5 Records"
+            cat="TWNTY011"
+            artwork="art/TWNTY011.jpg"
+            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/Regenerate.jpg"
+            colors={['#25282B', '#DCE5E8']}
+            payhipUrl="https://payhip.com/b/B7epH"
+          />
+
+          <ShopProductCard
             title="New Beginnings"
             artist="Oliver Drift"
             label="TWNTY5 Records"
@@ -124,16 +135,6 @@ export const PayhipShopSection: React.FC = () => {
             artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/03/c5/c403c536-5f7b-f826-5e92-46848865a1ad/cover.jpg/600x600bb.jpg"
             colors={['#25282B', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/VoyMv"
-          />
-
-          <ShopProductCard
-            title="Carousel"
-            artist="Oliver Drift"
-            label="TWNTY5 Records"
-            cat="TWNTY007"
-            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/79/fb/9279fb05-33dc-0db8-1ea0-09dcf63ea7fa/cover.jpg/600x600bb.jpg"
-            colors={['#25282B', '#B69A70']}
-            payhipUrl="https://payhip.com/b/XCs5I"
           />
 
           <ShopProductCard
@@ -158,17 +159,6 @@ export const PayhipShopSection: React.FC = () => {
           />
 
           <ShopProductCard
-            title="Regenerate"
-            artist="Brendan Kinsella | Just Dennis"
-            label="TWNTY5 Records"
-            cat="TWNTY011"
-            artwork="art/TWNTY011.jpg"
-            fallbackArtwork="/STUDIO25-ARTWORK/TWNTY5/Regenerate.jpg"
-            colors={['#25282B', '#DCE5E8']}
-            payhipUrl="https://payhip.com/b/B7epH"
-          />
-
-          <ShopProductCard
             title="I Need Your Love"
             artist="Brendan & Dennis"
             label="Funky Gorilla Records"
@@ -176,16 +166,6 @@ export const PayhipShopSection: React.FC = () => {
             artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/c3/f4/cac3f4a5-8df6-ff83-9d4e-3aaedb817320/cover.jpg/600x600bb.jpg"
             colors={['#B69A70', '#25282B']}
             payhipUrl="https://payhip.com/b/ep05K"
-          />
-
-          <ShopProductCard
-            title="Slowly (James Blu Remix)"
-            artist="Oliver Drift ft Lola Brown"
-            label="TWNTY5 Records"
-            cat="TWNTY004"
-            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/32/08/6e3208d6-7e37-d36c-0747-16a2292c6180/cover.jpg/600x600bb.jpg"
-            colors={['#25282B', '#DCE5E8']}
-            payhipUrl="https://payhip.com/b/IMV30"
           />
 
           <ShopProductCard
@@ -202,13 +182,23 @@ export const PayhipShopSection: React.FC = () => {
           />
 
           <ShopProductCard
-            title="That Summer Feeling"
-            artist="James Blu ft Steve Lowe"
+            title="Slowly (James Blu Remix)"
+            artist="Oliver Drift ft Lola Brown"
             label="TWNTY5 Records"
-            cat="TWNTY002"
-            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/dd/a5/14dda572-888a-54ba-a25a-58c4a54dea96/cover.jpg/600x600bb.jpg"
-            colors={['#B69A70', '#DCE5E8']}
-            payhipUrl="https://payhip.com/b/TpIGn"
+            cat="TWNTY004"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/32/08/6e3208d6-7e37-d36c-0747-16a2292c6180/cover.jpg/600x600bb.jpg"
+            colors={['#25282B', '#DCE5E8']}
+            payhipUrl="https://payhip.com/b/IMV30"
+          />
+
+          <ShopProductCard
+            title="Sunset Groove"
+            artist="Chris Peter's"
+            label="TWNTY5 Records"
+            cat="TWNTY009"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/2f/40/4c2f407a-ba50-2a61-ef7f-7cb069b28482/cover.jpg/600x600bb.jpg"
+            colors={['#B69A70', '#25282B']}
+            payhipUrl="https://payhip.com/b/Y6ElG"
           />
 
           <ShopProductCard
@@ -222,13 +212,23 @@ export const PayhipShopSection: React.FC = () => {
           />
 
           <ShopProductCard
-            title="Sunset Groove"
-            artist="Chris Peter's"
+            title="That Summer Feeling"
+            artist="James Blu ft Steve Lowe"
             label="TWNTY5 Records"
-            cat="TWNTY009"
-            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/2f/40/4c2f407a-ba50-2a61-ef7f-7cb069b28482/cover.jpg/600x600bb.jpg"
-            colors={['#B69A70', '#25282B']}
-            payhipUrl="https://payhip.com/b/Y6ElG"
+            cat="TWNTY002"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/dd/a5/14dda572-888a-54ba-a25a-58c4a54dea96/cover.jpg/600x600bb.jpg"
+            colors={['#B69A70', '#DCE5E8']}
+            payhipUrl="https://payhip.com/b/TpIGn"
+          />
+
+          <ShopProductCard
+            title="Carousel"
+            artist="Oliver Drift"
+            label="TWNTY5 Records"
+            cat="TWNTY007"
+            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/79/fb/9279fb05-33dc-0db8-1ea0-09dcf63ea7fa/cover.jpg/600x600bb.jpg"
+            colors={['#25282B', '#B69A70']}
+            payhipUrl="https://payhip.com/b/XCs5I"
           />
 
           <ShopProductCard
