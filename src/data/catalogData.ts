@@ -178,26 +178,6 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
     ]
   },
   {
-    "title": "Island Hope",
-    "artist": "ST☰VE LOWE",
-    "label": "TWNTY5 Records",
-    "year": 2026,
-    "soon": false,
-    "genre": "House - Funky / Club House",
-    "cat": "TWNTY008",
-    "art": "art/TWNTY008.jpg",
-    "L": {
-      "spotify": "",
-      "apple": "",
-      "beatport": "",
-      "amazon": ""
-    },
-    "c": [
-      "#d9382f",
-      "#1b7f8c"
-    ]
-  },
-  {
     "title": "Carousel",
     "artist": "Oliver Drift",
     "label": "TWNTY5 Records",
@@ -279,7 +259,7 @@ export const CATALOG_EXPORT: CatalogExportEntry[] = [
   },
   {
     "title": "That Summer Feeling",
-    "artist": "James Blu feat. ST☰VE LOWE",
+    "artist": "James Blu",
     "label": "TWNTY5 Records",
     "year": 2026,
     "soon": false,

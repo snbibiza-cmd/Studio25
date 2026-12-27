@@ -30,11 +30,6 @@ export const VERIFIED_CATALOG_MEDIA: Record<string, VerifiedCatalogMedia> = {
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/99/2e/9e992e2e-11b6-2f92-57bd-6e8af3f93cc4/mzaf_1136251253896143907.plus.aac.p.m4a",
     "spotify": "https://open.spotify.com/track/1nX2bPfdTDsRwoEd4ffGSW"
   },
-  "TWNTY008": {
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/78/bd/f578bd8d-2edc-6eb7-0224-ae99aea58b43/cover.jpg/600x600bb.jpg",
-    "apple": "https://music.apple.com/us/album/island-hope/6810776544?i=6810776545&uo=4",
-    "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/9a/d7/b59ad7a0-6fd5-1a0f-6fb0-e6a768dcf176/mzaf_2705293243469663408.plus.aac.p.m4a"
-  },
   "TWNTY007": {
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/79/fb/9279fb05-33dc-0db8-1ea0-09dcf63ea7fa/cover.jpg/600x600bb.jpg",
     "apple": "https://music.apple.com/us/album/carousel/6808640238?i=6808640239&uo=4",
@@ -61,7 +56,6 @@ export const VERIFIED_CATALOG_MEDIA: Record<string, VerifiedCatalogMedia> = {
   },
   "TWNTY002": {
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/dd/a5/14dda572-888a-54ba-a25a-58c4a54dea96/cover.jpg/600x600bb.jpg",
-    "apple": "https://music.apple.com/us/album/that-summer-feeling-feat-st-ve-lowe/6798686434?i=6798686437&uo=4",
     "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/24/ce/da24ce1d-c00b-3e40-56eb-35bd2ba30e7e/mzaf_14937309267655726423.plus.aac.p.m4a",
     "spotify": "https://open.spotify.com/track/4MjgPymIYZwGce1hF3HJ1s"
   },

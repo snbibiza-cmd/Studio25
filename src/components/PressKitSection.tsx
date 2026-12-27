@@ -14,7 +14,7 @@ const FULL_BIO = `Over 25 years of music, from Amsterdam, through Ibiza, to beyo
 
 Across its five independent imprints—TWNTY5 Records, Funky Gorilla Records, RE-LEX Records, Peppermint Clubbing Records, and B8 Records—the company releases House, Progressive House, Tech House, Afro House, Nu Disco, and Trance.
 
-With roster artists including Just Dennis, Oliver Drift, Brendan Kinsella, Dan Z, Axel Doorman, Pete Rose, ST☰VE LOWE, and Chris Peter's, STUDIO25 combines precision studio engineering, visual direction, and global release administration.`;
+With roster artists including Just Dennis, Oliver Drift, Brendan Kinsella, Dan Z, Axel Doorman, Pete Rose, and Chris Peter's, STUDIO25 combines precision studio engineering, visual direction, and global release administration.`;
 
 const RELEASE_ART_FILES = [
   {

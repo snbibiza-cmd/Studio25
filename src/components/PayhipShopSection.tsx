@@ -214,7 +214,7 @@ export const PayhipShopSection: React.FC = () => {
 
           <ShopProductCard
             title="That Summer Feeling"
-            artist="James Blu ft Steve Lowe"
+            artist="James Blu"
             label="TWNTY5 Records"
             cat="TWNTY002"
             artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/dd/a5/14dda572-888a-54ba-a25a-58c4a54dea96/cover.jpg/600x600bb.jpg"
