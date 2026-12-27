@@ -10,6 +10,7 @@ import {
   Play,
   X,
 } from 'lucide-react';
+import { submitWeb3Form } from '../../lib/web3forms';
 import {
   DEAD_AS_DISKO_BEATPORT,
   DEAD_AS_DISKO_BEATSTATS,
@@ -70,8 +71,10 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
   const [eventDate, setEventDate] = useState('');
   const [cityVenue, setCityVenue] = useState('');
   const [budgetTier, setBudgetTier] = useState(JUST_DENNIS_BOOKING_TIERS[0]);
+  const [promoterEmail, setPromoterEmail] = useState('');
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [offerBrief, setOfferBrief] = useState<string | null>(null);
 
   const isGlobalSaharaPlaying = preview.currentId === 'sahara' && preview.playing;
@@ -164,11 +167,15 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
     return JUST_DENNIS_VIDEOS.filter((v) => v.category === videoFilter);
   }, [videoFilter]);
 
-  const handleBookingSubmit = (e: React.FormEvent) => {
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
     if (!eventName.trim()) {
       setFormError('Please enter an event name.');
+      return;
+    }
+    if (!promoterEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(promoterEmail.trim())) {
+      setFormError('Please enter a valid contact email address.');
       return;
     }
     if (!eventDate.trim()) {
@@ -186,6 +193,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
     const brief = [
       'BOOKING OFFER — JUST DENNIS',
       `Event: ${eventName.trim()}`,
+      `Email: ${promoterEmail.trim()}`,
       `Date: ${eventDate.trim()}`,
       `City / Venue: ${cityVenue.trim()}`,
       `Offer / Budget: ${budgetTier}`,
@@ -193,6 +201,27 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
       'Details:',
       message.trim(),
     ].join('\n');
+
+    setSubmitting(true);
+    const result = await submitWeb3Form({
+      subject: `Booking Offer — JUST DENNIS · ${eventName.trim()}`,
+      name: eventName.trim(),
+      email: promoterEmail.trim(),
+      message: brief,
+      fields: {
+        form_type: 'Just Dennis Booking Offer',
+        event_date: eventDate,
+        city_venue: cityVenue,
+        budget_tier: budgetTier,
+      },
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setFormError(result.message || 'Could not send booking offer — please try again.');
+      return;
+    }
+
     setOfferBrief(brief);
   };
 
@@ -1297,11 +1326,11 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
               <div className="space-y-5">
                 <div className="inline-flex items-center gap-2 text-[#8C7046] font-mono-code text-xs font-semibold uppercase">
                   <Check className="w-4 h-4" />
-                  <span>Promoter Offer Brief Ready</span>
+                  <span>Booking Offer Sent</span>
                 </div>
                 <p className="text-sm text-[#25282B]/85 m-0">
-                  Your booking offer summary is structured below. Send it straight via email, copy
-                  it, or reach out via Instagram DM.
+                  Thank you — your booking offer has been sent directly. You can also copy the
+                  summary below, open it in your email app, or reach out via Instagram DM.
                 </p>
                 <pre className="p-4 border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#FFFFFF] text-xs sm:text-sm text-[#25282B] whitespace-pre-wrap leading-relaxed font-mono-code m-0">
                   {offerBrief}
@@ -1424,6 +1453,23 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                 </div>
                 <div>
                   <label
+                    htmlFor="jd-promoter-email"
+                    className="block text-xs font-semibold text-[#25282B] mb-1.5"
+                  >
+                    Contact Email *
+                  </label>
+                  <input
+                    id="jd-promoter-email"
+                    type="email"
+                    required
+                    value={promoterEmail}
+                    onChange={(e) => setPromoterEmail(e.target.value)}
+                    placeholder="promoter@venue.com"
+                    className="w-full min-h-[44px] px-3.5 py-2 border rounded-lg border border-[#25282B]/20 bg-[#F3F0E9]/40 text-sm text-[#25282B] focus:outline-none focus:border-[#B69A70] focus:ring-2 focus:ring-[#B69A70]/25"
+                  />
+                </div>
+                <div>
+                  <label
                     htmlFor="jd-message"
                     className="block text-xs font-semibold text-[#25282B] mb-1.5"
                   >
@@ -1445,9 +1491,10 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                 )}
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  <span>Prepare Booking Offer</span>
+                  <span>{submitting ? 'Sending…' : 'Send Booking Offer'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </form>

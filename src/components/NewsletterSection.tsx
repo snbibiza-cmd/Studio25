@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { CONFIG } from '../data/studioData';
+import { submitWeb3Form } from '../lib/web3forms';
 
 interface NewsletterSectionProps {
   onToast: (msg: string) => void;
@@ -11,15 +12,41 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onToast })
   const [name, setName] = useState('');
   const [location, setLocation] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError('Please enter a valid email address.');
+      return;
+    }
+
+    setSubmitting(true);
+    const result = await submitWeb3Form({
+      subject: 'STUDIO25 Newsletter Subscription',
+      name: name.trim() || 'Subscriber',
+      email: trimmedEmail,
+      message: [
+        'New newsletter subscription from studio25music.com',
+        `Email: ${trimmedEmail}`,
+        name.trim() ? `Name: ${name.trim()}` : '',
+        location.trim() ? `City / Country: ${location.trim()}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      fields: {
+        form_type: 'Newsletter Subscription',
+        location,
+      },
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.message || 'Could not subscribe right now. Please try again.');
       return;
     }
 
@@ -156,9 +183,10 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onToast })
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                   >
-                    <span>Subscribe Now</span>
+                    <span>{submitting ? 'Sending…' : 'Subscribe Now'}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
 

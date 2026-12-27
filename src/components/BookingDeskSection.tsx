@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Disc3, RotateCcw } from 'lucide-react';
 import { CONFIG, makeRef } from '../data/studioData';
 import { ARTIST_BOOKING_OPTIONS, LABEL_FAMILY_DISPLAY } from '../data/servicesData';
+import { submitWeb3Form } from '../lib/web3forms';
 
 interface BookingDeskSectionProps {
   onToast: (msg: string) => void;
@@ -46,10 +47,11 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
   const [linkOrLocation, setLinkOrLocation] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [generatedBrief, setGeneratedBrief] = useState<string | null>(null);
   const [briefCopied, setBriefCopied] = useState(false);
 
-  const handleGenerateBrief = (e: React.FormEvent) => {
+  const handleGenerateBrief = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -92,8 +94,30 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
       `Notes: ${notes.trim()}`,
     ].filter(Boolean);
 
-    setGeneratedBrief(lines.join('\n'));
-    onToast(`Structured brief ${refId} ready`);
+    const summary = lines.join('\n');
+    setSubmitting(true);
+    const result = await submitWeb3Form({
+      subject: `STUDIO25 — ${activeLabel} (${refId})`,
+      name,
+      email,
+      message: summary,
+      fields: {
+        reference: refId,
+        desk_mode: activeLabel,
+        target_label: mode === 'demo' ? targetLabel : undefined,
+        selected_artist: mode === 'hospitality' ? selectedArtist : undefined,
+        link_or_location: linkOrLocation,
+      },
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.message || 'Could not send enquiry — please try again.');
+      return;
+    }
+
+    setGeneratedBrief(summary);
+    onToast(`Enquiry sent · ${refId}`);
   };
 
   const handleCopyBrief = async () => {
@@ -229,8 +253,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
                       Structured Brief Ready
                     </h3>
                     <p className="text-sm text-[#25282B]/75 m-0 mt-1">
-                      Copy your formatted enquiry summary below to share with the STUDIO25 team or
-                      A&amp;R desk.
+                      Sent directly to STUDIO25. You can also copy your formatted summary below.
                     </p>
                   </div>
                 </div>
@@ -432,10 +455,11 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <Disc3 className="w-4 h-4" aria-hidden="true" />
-                    <span>Prepare {activeModeMeta.label} Brief</span>
+                    <span>{submitting ? 'Sending…' : `Send ${activeModeMeta.label}`}</span>
                   </button>
                   <span className="text-[11px] text-[#25282B]/65">
                     A&amp;R and studio team listen to every submission

@@ -6,6 +6,7 @@ import { YOUTUBE_VIDEOS, formatYouTubeDate } from '../../data/youtubeData';
 import { PreviewState } from '../../lib/audioPreview';
 import { ReleaseCoverSVG } from '../../components/Artwork';
 import { ReleaseCard } from '../../components/ReleaseCard';
+import { submitWeb3Form } from '../../lib/web3forms';
 
 export interface ArtistEpkConfig {
   artistId: string;
@@ -75,6 +76,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
   const [venueDate, setVenueDate] = useState('');
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const releases: ReleaseItem[] = useMemo(() => {
@@ -104,7 +106,7 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
 
   const isFeaturedPlaying = preview.currentId === artist.featuredReleaseId && preview.playing;
 
-  const handleBookingSubmit = (e: React.FormEvent) => {
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
     if (!name.trim()) {
@@ -119,6 +121,32 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
       setFormError('Please enter the city, venue and target date.');
       return;
     }
+    setSubmitting(true);
+    const result = await submitWeb3Form({
+      subject: `Booking Request — ${artist.name} (${venueDate.trim()})`,
+      name,
+      email,
+      message: [
+        `Artist: ${artist.name}`,
+        `From: ${name.trim()} (${email.trim()})`,
+        `Venue / Date: ${venueDate.trim()}`,
+        message.trim() ? `\nSet Details & Notes:\n${message.trim()}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      fields: {
+        form_type: 'Artist Booking Inquiry',
+        artist: artist.name,
+        venue_date: venueDate,
+      },
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setFormError(result.message || 'Could not send booking request — please try again.');
+      return;
+    }
+
     setSubmitted(true);
   };
 
@@ -616,11 +644,12 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 text-[#8C7046] font-mono-code text-xs font-semibold uppercase">
                   <Check className="w-4 h-4" />
-                  <span>Booking brief ready</span>
+                  <span>Booking request sent</span>
                 </div>
                 <p className="text-sm text-[#25282B]/80 m-0">
-                  Send your booking request directly to{' '}
-                  <strong>{config.bookingEmail}</strong> with the details below.
+                  Thank you — your booking request has been sent to{' '}
+                  <strong>{config.bookingEmail}</strong>. You can also open a copy in your email
+                  app below.
                 </p>
                 <a
                   href={`mailto:${config.bookingEmail}?subject=${encodeURIComponent(
@@ -697,9 +726,10 @@ export const ArtistProfileTemplate: React.FC<ArtistProfileTemplateProps> = ({
                 )}
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  <span>Prepare Booking Inquiry</span>
+                  <span>{submitting ? 'Sending…' : 'Send Booking Inquiry'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </form>

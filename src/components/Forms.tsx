@@ -8,6 +8,7 @@ import {
   LABEL_FAMILY_DISPLAY,
   resolveEnquiryPathway,
 } from '../data/servicesData';
+import { submitWeb3Form } from '../lib/web3forms';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 const URL_RE = /^(https?:\/\/|www\.)[^\s]+\.[a-z]{2,}/i;
@@ -116,7 +117,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
   const step2Done = Boolean(services.length > 0 && projectScope && brief.trim());
   const step3Done = consent;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, boolean> = {
       name: !name.trim(),
@@ -136,11 +137,46 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
 
     setSubmitting(true);
     const ref = makeRef('S25');
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmittedRef(ref);
-      onToast(`Project brief sent · ${ref}`);
-    }, 550);
+    const messageLines = [
+      `Reference: ${ref}`,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Genre: ${genre}`,
+      `Stage: ${stage}`,
+      `Services: ${services.join(', ')}`,
+      `Project Scope: ${projectScope}`,
+      windowTarget ? `Target Window: ${windowTarget}` : '',
+      links.trim() ? `Links: ${links.trim()}` : '',
+      '',
+      'Brief:',
+      brief.trim(),
+    ].filter((line, idx, arr) => line !== '' || idx === arr.length - 3);
+
+    const result = await submitWeb3Form({
+      subject: `STUDIO25 Production Brief (${ref})`,
+      name,
+      email,
+      message: messageLines.join('\n'),
+      fields: {
+        reference: ref,
+        form_type: 'Music Production Brief',
+        genre,
+        stage,
+        services: services.join(', '),
+        project_scope: projectScope,
+        target_window: windowTarget,
+        links,
+      },
+    });
+
+    setSubmitting(false);
+    if (!result.ok) {
+      onToast(result.message || 'Could not send brief — please try again');
+      return;
+    }
+
+    setSubmittedRef(ref);
+    onToast(`Project brief sent · ${ref}`);
   };
 
   if (submittedRef) {
@@ -532,7 +568,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, boolean> = {
       artist: !artist.trim(),
@@ -553,11 +589,44 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
 
     setSubmitting(true);
     const ref = makeRef('DEMO');
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmittedRef(ref);
-      onToast(`Demo submitted · ${ref}`);
-    }, 550);
+    const messageLines = [
+      `Reference: ${ref}`,
+      `Artist / Project: ${artist.trim()}`,
+      `Track Title: ${title.trim()}`,
+      `Private Link: ${link.trim()}`,
+      `Genre: ${genre}`,
+      `Preferred Label: ${label || 'Best fit across STUDIO25 label family'}`,
+      `Contact Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      '',
+      'Introduction:',
+      intro.trim(),
+    ];
+
+    const result = await submitWeb3Form({
+      subject: `STUDIO25 Demo Submission — ${artist.trim()} · ${title.trim()} (${ref})`,
+      name,
+      email,
+      message: messageLines.join('\n'),
+      fields: {
+        reference: ref,
+        form_type: 'Demo Submission',
+        artist,
+        track_title: title,
+        demo_link: link,
+        genre,
+        preferred_label: label || 'Best fit across STUDIO25 label family',
+      },
+    });
+
+    setSubmitting(false);
+    if (!result.ok) {
+      onToast(result.message || 'Could not send demo — please try again');
+      return;
+    }
+
+    setSubmittedRef(ref);
+    onToast(`Demo submitted · ${ref}`);
   };
 
   if (submittedRef) {
@@ -895,6 +964,8 @@ export const ContactForm: React.FC<FormProps> = ({
   const [bookingEventType, setBookingEventType] = useState('');
 
   const [errors, setErrors] = useState<Record<string, boolean>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [copied, setCopied] = useState(false);
   const [submission, setSubmission] = useState<{
     ref: string;
@@ -988,8 +1059,9 @@ export const ContactForm: React.FC<FormProps> = ({
     return lines.filter((line, idx) => line !== '' || idx === lines.length - 3).join('\n');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     const nextErrors: Record<string, boolean> = {
       pathway: !pathwayId,
       name: !name.trim(),
@@ -1030,8 +1102,28 @@ export const ContactForm: React.FC<FormProps> = ({
     const subject = `STUDIO25 — ${activePathway?.label || 'Enquiry'} (${ref})`;
     const summary = buildSummary(ref);
 
+    setSubmitting(true);
+    const result = await submitWeb3Form({
+      subject,
+      name,
+      email,
+      message: summary,
+      fields: {
+        reference: ref,
+        enquiry_pathway: activePathway?.label || 'General Enquiry',
+        location: country,
+      },
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.message || 'Could not send enquiry — please try again.');
+      onToast('Could not send enquiry');
+      return;
+    }
+
     setSubmission({ ref, recipient, subject, summary });
-    onToast(`Enquiry brief ready · ${ref}`);
+    onToast(`Enquiry sent · ${ref}`);
   };
 
   const handleCopySummary = async () => {
@@ -1071,15 +1163,15 @@ export const ContactForm: React.FC<FormProps> = ({
           </div>
           <div>
             <p className="font-mono-code text-[11px] uppercase tracking-[0.16em] text-[#B69A70] m-0">
-              Enquiry Prepared · {submission.ref}
+              Enquiry Sent · {submission.ref}
             </p>
             <h3 className="font-serif-disp font-semibold text-3xl text-[#25282B] m-0 mt-1">
-              Your brief is ready to send
+              Message received
             </h3>
             <p className="text-sm leading-relaxed text-[#25282B]/78 mt-2 mb-0 max-w-[56ch]">
-              Send this structured enquiry directly to{' '}
-              <strong className="text-[#25282B] font-medium">{submission.recipient}</strong> using
-              your email app, or copy the brief summary below.
+              Thank you — your enquiry has been sent directly to{' '}
+              <strong className="text-[#25282B] font-medium">{submission.recipient}</strong>. You
+              can also keep a copy or open the summary in your email app below.
             </p>
           </div>
         </div>
@@ -1124,8 +1216,7 @@ export const ContactForm: React.FC<FormProps> = ({
         </div>
 
         <p className="text-xs text-[#25282B]/60 m-0 pt-2 border-t border-[#25282B]/10">
-          Note: Sending happens through your email client to {submission.recipient} — nothing is
-          stored on an external server. Need to browse services again?{' '}
+          Your enquiry was delivered directly to STUDIO25. Need to browse services again?{' '}
           <button
             type="button"
             onClick={() => onNavigate('/services')}
@@ -1848,17 +1939,24 @@ export const ContactForm: React.FC<FormProps> = ({
         <span>I agree that STUDIO25 may respond to me regarding this enquiry. *</span>
       </label>
 
+      {submitError && (
+        <p role="alert" className="text-xs font-medium text-[#9B2C2C] m-0">
+          {submitError}
+        </p>
+      )}
+
       {/* Submit */}
       <div className="flex items-center justify-between gap-4 flex-wrap pt-2 border-t border-[#25282B]/12">
         <p className="text-xs text-[#25282B]/65 max-w-[38ch] m-0">
-          Prepares a structured enquiry brief for{' '}
+          Sends your structured enquiry directly to{' '}
           {CONFIG.emails.general || 'soundsbystudio25@gmail.com'}.
         </p>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 min-h-[48px] rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-7 py-3 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          disabled={submitting}
+          className="inline-flex items-center gap-2 min-h-[48px] rounded-lg bg-[#25282B] hover:bg-[#B69A70] text-[#F3F0E9] hover:text-[#25282B] font-mono-code text-[11px] font-medium uppercase tracking-[0.14em] px-7 py-3 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
-          <span>Prepare Enquiry Brief</span>
+          <span>{submitting ? 'Sending…' : 'Send Enquiry'}</span>
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
