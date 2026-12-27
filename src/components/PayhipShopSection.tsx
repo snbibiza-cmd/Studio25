@@ -186,7 +186,8 @@ export const PayhipShopSection: React.FC = () => {
             artist="Oliver Drift ft Lola Brown"
             label="TWNTY5 Records"
             cat="TWNTY004"
-            artwork="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/32/08/6e3208d6-7e37-d36c-0747-16a2292c6180/cover.jpg/600x600bb.jpg"
+            artwork="art/TWNTY004.jpg"
+            fallbackArtwork="https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2731b2fb908ad1fb9988563b2b3"
             colors={['#25282B', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/IMV30"
           />
