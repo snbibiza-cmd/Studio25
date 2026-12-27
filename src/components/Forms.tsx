@@ -1175,7 +1175,7 @@ export const ContactForm: React.FC<FormProps> = ({
     }
 
     setSubmission({ ref, recipient, subject, summary });
-    onToast('Thanks for your interest in Studio25, we will contact you as soon as possible, within 24 hours.');
+    onToast('Thank you, we received your enquiry.');
   };
 
   const handleReset = () => {
@@ -1201,8 +1201,18 @@ export const ContactForm: React.FC<FormProps> = ({
               Reference · {submission.ref}
             </p>
             <h3 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] m-0 mt-1 leading-snug">
-              Thanks for your interest in Studio25, we will contact you as soon as possible, within 24 hours.
+              Thank you, we received your enquiry.
             </h3>
+            <p className="text-[15px] leading-relaxed text-[#25282B]/80 m-0 mt-3 max-w-[60ch]">
+              We will get back to you as soon as we can. If your message is urgent, you can also email us directly at{' '}
+              <a
+                href="mailto:soundsbystudio25@gmail.com"
+                className="text-[#25282B] hover:text-[#B69A70] underline underline-offset-2 transition-colors"
+              >
+                soundsbystudio25@gmail.com
+              </a>
+              .
+            </p>
           </div>
         </div>
 
