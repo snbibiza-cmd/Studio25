@@ -19,6 +19,7 @@ import { PreviewState } from '../lib/audioPreview';
 import { ReleaseCoverSVG } from '../components/Artwork';
 import { ServicesOverviewSection } from '../components/ServicesOverviewSection';
 import { MusicJourneySection } from '../components/MusicJourneySection';
+import { PlatformsRow } from '../components/PlatformsRow';
 
 interface HomePageProps {
   onNavigate: (to: string) => void;
@@ -493,6 +494,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
           </div>
         </div>
       </section>
+
+      <PlatformsRow />
 
       {/* 2. CURATED MUSIC & STORE GRID (Latest Releases & Special Remixes) */}
       <section

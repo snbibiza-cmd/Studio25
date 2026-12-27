@@ -16,6 +16,7 @@ import { YOUTUBE_VIDEOS, formatYouTubeDate } from '../data/youtubeData';
 import { PreviewState } from '../lib/audioPreview';
 import { ArtistsSection } from '../components/ArtistsSection';
 import { PayhipShopSection } from '../components/PayhipShopSection';
+import { PlatformsRow } from '../components/PlatformsRow';
 import { LabelMarkSVG, ReleaseCoverSVG } from '../components/Artwork';
 import { ReleaseCard } from '../components/ReleaseCard';
 import { YouTubeSection } from '../components/YouTubeSection';
@@ -578,6 +579,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
 
       {/* SHOP (DIRECT FROM STUDIO25) */}
       <PayhipShopSection />
+      <PlatformsRow />
 
       {/* 3. ARTISTS */}
       <ArtistsSection preview={preview} onTogglePlay={onTogglePlay} onNavigate={onNavigate} />
