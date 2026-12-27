@@ -2,11 +2,12 @@ export const WEB3FORMS_ACCESS_KEY = 'c99e5bc4-c3a4-482d-b08b-b6254280833e';
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export interface Web3FormPayload {
-  subject: string;
+  subject?: string;
   name: string;
   email: string;
   message: string;
   fromName?: string;
+  botcheck?: boolean;
   fields?: Record<string, string | undefined>;
 }
 
@@ -15,14 +16,27 @@ export interface Web3FormResult {
   message?: string;
 }
 
+const DEFAULT_ERROR_MESSAGE =
+  'Something went wrong. Please try again or contact Studio25 directly.';
+
 export async function submitWeb3Form(payload: Web3FormPayload): Promise<Web3FormResult> {
+  if (payload.botcheck) {
+    return {
+      ok: false,
+      message: DEFAULT_ERROR_MESSAGE,
+    };
+  }
+
+  const trimmedEmail = payload.email.trim();
+
   try {
     const body: Record<string, string> = {
       access_key: WEB3FORMS_ACCESS_KEY,
-      from_name: payload.fromName || 'STUDIO25 Website',
-      subject: payload.subject,
+      from_name: payload.fromName || 'Studio25',
+      subject: payload.subject || 'New Studio25 Enquiry',
       name: payload.name.trim(),
-      email: payload.email.trim(),
+      email: trimmedEmail,
+      replyto: trimmedEmail,
       message: payload.message.trim(),
       botcheck: '',
     };
@@ -49,18 +63,18 @@ export async function submitWeb3Form(payload: Web3FormPayload): Promise<Web3Form
       message?: string;
     } | null;
 
-    if (res.ok && data?.success) {
+    if (res.ok && data?.success === true) {
       return { ok: true, message: data.message };
     }
 
     return {
       ok: false,
-      message: data?.message || 'Could not send your message right now. Please try again.',
+      message: DEFAULT_ERROR_MESSAGE,
     };
   } catch {
     return {
       ok: false,
-      message: 'Network error while sending. Please check your connection and try again.',
+      message: DEFAULT_ERROR_MESSAGE,
     };
   }
 }

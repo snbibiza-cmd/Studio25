@@ -966,6 +966,7 @@ export const ContactForm: React.FC<FormProps> = ({
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [submission, setSubmission] = useState<{
     ref: string;
     recipient: string;
@@ -1060,6 +1061,7 @@ export const ContactForm: React.FC<FormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setSubmitError('');
     const nextErrors: Record<string, boolean> = {
       pathway: !pathwayId,
@@ -1098,7 +1100,7 @@ export const ContactForm: React.FC<FormProps> = ({
     };
     const ref = makeRef(pathwayId ? prefixMap[pathwayId] : 'MSG');
     const recipient = CONFIG.emails.general || 'soundsbystudio25@gmail.com';
-    const subject = `STUDIO25 — ${activePathway?.label || 'Enquiry'} (${ref})`;
+    const subject = 'New Studio25 Enquiry';
     const summary = buildSummary(ref);
 
     const artistProject =
@@ -1131,19 +1133,20 @@ export const ContactForm: React.FC<FormProps> = ({
 
     setSubmitting(true);
     const result = await submitWeb3Form({
+      fromName: 'Studio25',
       subject,
       name,
       email,
       message: summary,
+      botcheck,
       fields: {
-        reference: ref,
         selected_service: activePathway?.label || 'General Enquiry',
-        enquiry_pathway: activePathway?.label || 'General Enquiry',
+        reference_id: ref,
         location: country,
         artist_project: artistProject,
         career_stage: careerStage,
         links: linksField,
-        details: message,
+        additional_details: message,
         genre: pathwayId === 'production' ? prodGenre : pathwayId === 'demo' ? demoGenre : undefined,
         track_title: pathwayId === 'demo' ? demoTitle : undefined,
         preferred_label: pathwayId === 'demo' ? demoLabel || 'Best fit across STUDIO25 label family' : undefined,
@@ -1166,13 +1169,13 @@ export const ContactForm: React.FC<FormProps> = ({
     setSubmitting(false);
 
     if (!result.ok) {
-      setSubmitError(result.message || 'Could not send enquiry — please try again.');
-      onToast('Could not send enquiry');
+      setSubmitError('Something went wrong. Please try again or contact Studio25 directly.');
+      onToast('Something went wrong. Please try again or contact Studio25 directly.');
       return;
     }
 
     setSubmission({ ref, recipient, subject, summary });
-    onToast('Enquiry sent! We will get back to you shortly.');
+    onToast('Thanks for your interest in Studio25, we will contact you as soon as possible, within 24 hours.');
   };
 
   const handleReset = () => {
@@ -1198,7 +1201,7 @@ export const ContactForm: React.FC<FormProps> = ({
               Reference · {submission.ref}
             </p>
             <h3 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] m-0 mt-1 leading-snug">
-              Enquiry sent! We will get back to you shortly.
+              Thanks for your interest in Studio25, we will contact you as soon as possible, within 24 hours.
             </h3>
           </div>
         </div>
@@ -1230,6 +1233,18 @@ export const ContactForm: React.FC<FormProps> = ({
       noValidate
       className="bg-[#FFFFFF] text-[#25282B] rounded-2xl p-6 sm:p-10 border border-[#25282B]/12 space-y-6 shadow-[0_8px_28px_rgba(37,40,43,0.05)]"
     >
+      {/* Honeypot spam protection */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        checked={botcheck}
+        onChange={(e) => setBotcheck(e.target.checked)}
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
       {/* Enquiry Pathway Selector */}
       <div>
         <label
