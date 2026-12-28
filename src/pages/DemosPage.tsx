@@ -17,7 +17,7 @@ export const DemosPage: React.FC<DemosPageProps> = ({
     <section className="bg-[#F3F0E9] text-[#25282B] pt-28 sm:pt-36 pb-16 sm:pb-24">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-5">
-          <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C7046] m-0">
+          <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#25282B] m-0">
             Send Us Your Demo
           </p>
           <h1 className="font-serif-disp font-semibold text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.02] text-[#25282B] mt-3 mb-5">
@@ -29,7 +29,7 @@ export const DemosPage: React.FC<DemosPageProps> = ({
           </p>
 
           <div className="bg-[#FFFFFF] border border-[#25282B]/10 rounded-2xl p-6 shadow-[0_6px_24px_rgba(37,40,43,0.05)] space-y-3.5">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] m-0">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B] m-0">
               Our Five Labels
             </p>
             {LABELS.map((l) => (

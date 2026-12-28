@@ -67,7 +67,7 @@ function formatLabelShort(label: string): string {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onTogglePlay }) => {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('latest');
 
-  // Curated Latest Releases (8 rounded square cards)
+  // Curated Latest Releases (8 tracks)
   const latestReleases = useMemo(() => {
     const preferredIds = [
       'waiting-for-you',
@@ -93,7 +93,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
     return picked.slice(0, 8);
   }, []);
 
-  // Curated Special Remixes (4 rounded square cards with distinct artwork & real audio previews)
+  // Curated Special Remixes (4 tracks)
   const specialRemixes = useMemo(() => {
     const preferredIds = [
       'sp-dad-show-me-love',
@@ -110,7 +110,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
     return picked.slice(0, 4);
   }, []);
 
-  // Curated YouTube Videos & Mixes Playlist (4 real non-Short videos & mixes)
+  // Curated YouTube Videos & Mixes Playlist
   const playlistVideos = useMemo<YouTubeVideoItem[]>(() => {
     const longForm = YOUTUBE_VIDEOS.filter((v) => !v.isShort && v.id !== 'LM3P0WWI658');
     const preferredOrder = ['x1iq2---5zA', 'j0vRtXr6WRg', 'FCaoFcSF4OI', 'wgVzhHKC7M0'];
@@ -126,29 +126,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
     return ordered.slice(0, 4);
   }, []);
 
-  // Hero Latest Releases: 2 newest official music videos
-  const heroMusicVideos = useMemo<YouTubeVideoItem[]>(() => {
-    const preferredIds = ['x1iq2---5zA', 'j0vRtXr6WRg'];
-    const longForm = YOUTUBE_VIDEOS.filter(
+  // Hero Music Videos (2)
+  const heroVideos = useMemo<YouTubeVideoItem[]>(() => {
+    const preferred = ['x1iq2---5zA', 'j0vRtXr6WRg'];
+    const pool = YOUTUBE_VIDEOS.filter(
       (v) => !v.isShort && !/mix/i.test(v.title) && v.id !== 'LM3P0WWI658'
     );
     const picked: YouTubeVideoItem[] = [];
-    for (const id of preferredIds) {
-      const match = longForm.find((v) => v.id === id) || YOUTUBE_VIDEOS.find((v) => v.id === id);
+    for (const id of preferred) {
+      const match = pool.find((v) => v.id === id) || YOUTUBE_VIDEOS.find((v) => v.id === id);
       if (match) picked.push(match);
     }
-    for (const v of longForm) {
+    for (const v of pool) {
       if (picked.length >= 2) break;
       if (!picked.some((p) => p.id === v.id)) picked.push(v);
     }
     return picked.slice(0, 2);
   }, []);
 
-  // Hero Latest Releases: 4 newest singles
+  // Hero Singles (4)
   const heroSingles = useMemo(() => {
-    const preferredIds = ['waiting-for-you', 'new-beginnings', 'regenerate', 'christmas'];
+    const preferred = ['waiting-for-you', 'new-beginnings', 'regenerate', 'christmas'];
     const picked: ReleaseItem[] = [];
-    for (const id of preferredIds) {
+    for (const id of preferred) {
       const match = ALL_RELEASES.find((r) => r.id === id);
       if (match) picked.push(match);
     }
@@ -162,8 +162,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
   }, []);
 
   const [heroPlayingVideoId, setHeroPlayingVideoId] = useState<string | null>(null);
-  const heroActiveVideo = heroMusicVideos.find((v) => v.id === heroPlayingVideoId) || null;
-
+  const heroPlayingVideo = heroVideos.find((v) => v.id === heroPlayingVideoId) || null;
   const [activeVideoId, setActiveVideoId] = useState<string>(
     () => playlistVideos[0]?.id || 'x1iq2---5zA'
   );
@@ -188,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
 
   return (
     <>
-      {/* 1. FULL-WIDTH WARM IVORY SPLIT HERO */}
+      {/* 1. ORIGINAL WARM IVORY HERO */}
       <section
         id="top"
         aria-labelledby="hero-title"
@@ -196,23 +195,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Headline, Subtext & Two Action Buttons */}
+            {/* Left Copy Column */}
             <div className="lg:col-span-5 flex flex-col justify-center gap-5 sm:gap-6">
               <p className="font-mono-code text-xs font-medium tracking-[0.18em] uppercase text-[#B69A70] m-0">
                 Amsterdam · Ibiza · Worldwide
               </p>
-
               <h1
                 id="hero-title"
                 className="font-display font-semibold text-[clamp(2.55rem,4.6vw,4.1rem)] leading-[1.02] tracking-[-0.025em] text-[#25282B] m-0 max-w-[14ch]"
               >
                 Independent music for everyone.
               </h1>
-
               <p className="text-base sm:text-[17px] leading-[1.65] text-[#25282B]/78 max-w-[46ch] m-0">
                 Music Production · Record Labels · Digital Distribution · Creative Studio
               </p>
-
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#curated-music"
@@ -231,7 +227,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
-
               <div className="pt-4 border-t border-[#25282B]/12 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#25282B]/65 font-mono-code tracking-[0.06em]">
                 <span>Independent since 2008</span>
                 <span aria-hidden="true" className="text-[#B69A70]">
@@ -245,10 +240,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
               </div>
             </div>
 
-            {/* Right Column: Latest Releases — Music Videos (2) & Singles */}
+            {/* Right Latest Releases Showcase Panel */}
             <div className="lg:col-span-7">
               <div className="w-full bg-[#FFFFFF] text-[#25282B] border border-[#25282B]/12 rounded-2xl overflow-hidden shadow-[0_14px_40px_rgba(37,40,43,0.07)]">
-                {/* Board Header Bar */}
                 <div className="flex items-center justify-between gap-3 px-5 py-3.5 bg-[#25282B] text-[#F3F0E9]">
                   <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B69A70]">
                     Latest Releases
@@ -263,13 +257,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                   </a>
                 </div>
 
-                {/* Music Videos (2) */}
+                {/* Music Videos Sub-panel */}
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2 mb-3.5">
                     <h2 className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B]/70 m-0">
-                      Music Videos ({heroMusicVideos.length})
+                      Music Videos ({heroVideos.length})
                     </h2>
-                    {heroActiveVideo ? (
+                    {heroPlayingVideo ? (
                       <button
                         type="button"
                         onClick={() => setHeroPlayingVideoId(null)}
@@ -293,13 +287,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                     )}
                   </div>
 
-                  {heroActiveVideo ? (
+                  {heroPlayingVideo ? (
                     <div className="space-y-2.5">
                       <div className="relative aspect-video w-full bg-[#25282B] rounded-xl overflow-hidden border border-[#25282B]/12">
                         <iframe
-                          key={heroActiveVideo.id}
-                          src={`https://www.youtube-nocookie.com/embed/${heroActiveVideo.id}?autoplay=1&rel=0&modestbranding=1`}
-                          title={heroActiveVideo.title}
+                          key={heroPlayingVideo.id}
+                          src={`https://www.youtube-nocookie.com/embed/${heroPlayingVideo.id}?autoplay=1&rel=0&modestbranding=1`}
+                          title={heroPlayingVideo.title}
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowFullScreen
                           className="w-full h-full border-0 block"
@@ -307,10 +301,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <p className="font-display font-semibold text-sm sm:text-base leading-snug text-[#25282B] m-0 truncate">
-                          {cleanVideoTitle(heroActiveVideo.title)}
+                          {cleanVideoTitle(heroPlayingVideo.title)}
                         </p>
                         <a
-                          href={heroActiveVideo.url}
+                          href={heroPlayingVideo.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#25282B] hover:text-[#B69A70] shrink-0 whitespace-nowrap"
@@ -322,8 +316,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {heroMusicVideos.map((vid) => {
-                        const thumbBroken = Boolean(failedThumbs[`hero-${vid.id}`]);
+                      {heroVideos.map((vid) => {
+                        const broken = Boolean(failedThumbs[`hero-${vid.id}`]);
                         return (
                           <button
                             key={vid.id}
@@ -335,7 +329,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                             className="group text-left border border-[#25282B]/12 bg-[#F3F0E9]/65 hover:bg-[#25282B] hover:text-[#F3F0E9] transition-colors rounded-xl overflow-hidden cursor-pointer flex flex-col"
                           >
                             <div className="relative aspect-video w-full bg-[#25282B] overflow-hidden">
-                              {thumbBroken ? (
+                              {broken ? (
                                 <div className="w-full h-full flex items-center justify-center bg-[#25282B] text-[#B69A70]">
                                   <Play className="w-6 h-6 fill-current" aria-hidden="true" />
                                 </div>
@@ -375,7 +369,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                   )}
                 </div>
 
-                {/* Singles */}
+                {/* Singles Sub-panel */}
                 <div className="border-t border-[#25282B]/10 bg-[#DCE5E8]/45 p-5">
                   <div className="flex items-center justify-between gap-2 mb-3.5">
                     <h2 className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B]/70 m-0">
@@ -400,7 +394,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                           : item.fallbackArtwork;
                       const storeUrl = getStoreHref(item);
                       const storeLabel = getStoreName(item);
-
                       return (
                         <article
                           key={item.id}
@@ -497,7 +490,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
 
       <PlatformsRow />
 
-      {/* 2. CURATED MUSIC & STORE GRID (Latest Releases & Special Remixes) */}
+      {/* 2. LISTEN & SHOP RELEASES */}
       <section
         id="curated-music"
         aria-labelledby="curated-music-heading"
@@ -518,7 +511,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
             </div>
 
             <div className="flex flex-wrap items-center justify-between md:justify-end gap-4">
-              {/* Toggle Tabs: Latest Releases & Special Remixes */}
               <div
                 role="tablist"
                 aria-label="Filter curated releases"
@@ -672,7 +664,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
         </div>
       </section>
 
-      {/* 3. FULL-WIDTH YOUTUBE VIDEOS & MIXES BAND */}
+      {/* 3. FULL-WIDTH CHARCOAL YOUTUBE VIDEOS & MIXES BAND */}
       {activeVideo && (
         <section
           id="videos-mixes"
@@ -704,7 +696,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-              {/* Left: Main Embedded YouTube Player */}
               <div className="lg:col-span-7 flex flex-col justify-between gap-4">
                 <div className="relative aspect-video w-full bg-[#1D2022] border border-[#F3F0E9]/12 rounded-2xl overflow-hidden shadow-[0_14px_40px_rgba(0,0,0,0.28)]">
                   <iframe
@@ -742,7 +733,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
                 </div>
               </div>
 
-              {/* Right: Clickable Playlist of 4 Recent Videos & Mixes */}
               <div className="lg:col-span-5 flex flex-col gap-3">
                 <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DCE5E8] m-0">
                   Select to play
@@ -825,7 +815,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, preview, onToggl
         </section>
       )}
 
-      {/* 4. EXPANDED SERVICES OVERVIEW (7 BUSINESS DIVISIONS) & 6-STAGE JOURNEY */}
+      {/* 4. SERVICES OVERVIEW & 6-STAGE JOURNEY */}
       <ServicesOverviewSection onNavigate={onNavigate} />
       <MusicJourneySection onNavigate={onNavigate} showHeaderLink />
     </>

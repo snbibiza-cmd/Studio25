@@ -38,7 +38,7 @@ const TIMELINE = [
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="bg-[#F3F0E9] text-[#25282B]">
+    <div className="bg-[#FFFFFF] text-[#25282B]">
       <section className="pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-[68ch] space-y-5">
@@ -66,7 +66,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
       <MusicJourneySection onNavigate={onNavigate} showHeaderLink />
 
-      <section className="py-16 sm:py-24 bg-[#FFFFFF] text-[#25282B] border-t border-[#25282B]/12">
+      <section className="py-16 sm:py-24 bg-[#F3F0E9] text-[#25282B] border-t border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.18em] text-[#B69A70] m-0">
@@ -121,7 +121,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate('/services');
               }}
-              className="inline-flex items-center gap-2 min-h-[46px] rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[46px] rounded-lg bg-[#B69A70] hover:bg-[#FFFFFF] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] px-6 py-3 transition-colors whitespace-nowrap"
             >
               <span>Explore Services</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

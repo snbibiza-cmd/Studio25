@@ -126,7 +126,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#25282B', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/B7epH"
           />
-
           <ShopProductCard
             title="New Beginnings"
             artist="Oliver Drift"
@@ -136,7 +135,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#25282B', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/VoyMv"
           />
-
           <ShopProductCard
             title="Waiting for You"
             artist="Brendan Kinsella | Just Dennis"
@@ -147,7 +145,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#B69A70', '#25282B']}
             payhipUrl="https://payhip.com/b/GxqBm"
           />
-
           <ShopProductCard
             title="Waiting for You (Dubstep Version)"
             artist="Brendan Kinsella | Just Dennis"
@@ -157,7 +154,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#B69A70', '#25282B']}
             payhipUrl="https://payhip.com/b/HAamD"
           />
-
           <ShopProductCard
             title="I Need Your Love"
             artist="Brendan & Dennis"
@@ -167,7 +163,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#B69A70', '#25282B']}
             payhipUrl="https://payhip.com/b/ep05K"
           />
-
           <ShopProductCard
             title="Slowly"
             artist="Oliver Drift ft Lola Brown"
@@ -180,7 +175,6 @@ export const PayhipShopSection: React.FC = () => {
             buttonLabel="DOWNLOAD"
             payhipUrl="https://payhip.com/b/dsQ0u"
           />
-
           <ShopProductCard
             title="Slowly (James Blu Remix)"
             artist="Oliver Drift ft Lola Brown"
@@ -191,7 +185,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#25282B', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/IMV30"
           />
-
           <ShopProductCard
             title="Sunset Groove"
             artist="Chris Peter's"
@@ -201,7 +194,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#B69A70', '#25282B']}
             payhipUrl="https://payhip.com/b/Y6ElG"
           />
-
           <ShopProductCard
             title="Unwind"
             artist="Island Kings"
@@ -211,7 +203,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#DCE5E8', '#25282B']}
             payhipUrl="https://payhip.com/b/NmV2M"
           />
-
           <ShopProductCard
             title="That Summer Feeling"
             artist="James Blu"
@@ -221,7 +212,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#B69A70', '#DCE5E8']}
             payhipUrl="https://payhip.com/b/TpIGn"
           />
-
           <ShopProductCard
             title="Carousel"
             artist="Oliver Drift"
@@ -231,7 +221,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#25282B', '#B69A70']}
             payhipUrl="https://payhip.com/b/XCs5I"
           />
-
           <ShopProductCard
             title="What Does Christmas Mean To You?"
             artist="Brendan & Dennis"
@@ -242,7 +231,6 @@ export const PayhipShopSection: React.FC = () => {
             colors={['#25282B', '#B69A70']}
             payhipUrl="https://payhip.com/b/lCPK8"
           />
-
           <ShopProductCard
             title="Happy Christmas Music Package"
             artist="Brendan & Dennis"

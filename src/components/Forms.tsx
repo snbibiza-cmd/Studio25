@@ -194,7 +194,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
           Thank you — your production enquiry is with the STUDIO25 team. We review your material
           and respond within two working days to discuss scope, schedule and approach.
         </p>
-        <div className="border border-[#25282B]/12 rounded-xl px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#F3F0E9]">
+        <div className="border border-[#25282B]/12 rounded-xl px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#FFFFFF]">
           <span className="text-xs uppercase tracking-[0.14em] text-[#B69A70] font-medium">
             Reference
           </span>
@@ -364,8 +364,8 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
                 key={opt.value}
                 className={`flex items-start gap-3 cursor-pointer p-4 border rounded-xl transition-colors ${
                   checked
-                    ? 'border-[#B69A70] bg-[#F3F0E9]'
-                    : 'border-[#25282B]/12 hover:border-[#B69A70]/60 bg-[#F3F0E9]/45'
+                    ? 'border-[#B69A70] bg-[#FFFFFF]'
+                    : 'border-[#25282B]/12 hover:border-[#B69A70]/60 bg-[#FFFFFF]/45'
                 }`}
               >
                 <input
@@ -378,7 +378,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
                 />
                 <span className="text-sm font-medium text-[#25282B]">
                   {opt.title}
-                  <em className="block not-italic font-normal text-xs text-[#25282B]/65 mt-0.5">
+                  <em className="block not-italic font-normal text-xs text-[#B69A70] mt-0.5">
                     {opt.sub}
                   </em>
                 </span>
@@ -404,7 +404,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
                 className={`px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   checked
                     ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
-                    : 'border-[#25282B]/18 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/50'
+                    : 'border-[#25282B]/18 text-[#25282B]/80 hover:border-[#25282B] bg-[#FFFFFF]/50'
                 }`}
               >
                 {svc}
@@ -528,7 +528,7 @@ export const ProductionBriefForm: React.FC<FormProps> = ({
       </label>
 
       <div className="flex items-center justify-between gap-4 flex-wrap pt-2 border-t border-[#25282B]/10">
-        <p className="text-xs text-[#25282B]/65 max-w-[38ch] m-0">
+        <p className="text-xs text-[#B69A70] max-w-[38ch] m-0">
           Scope, deliverables and quotation are agreed in writing before production begins.
         </p>
         <button
@@ -644,7 +644,7 @@ export const DemoSubmissionForm: React.FC<DemoFormProps> = ({
           Our team of professionals will listen to your music and consider whether we can help with
           your next release or production project.
         </p>
-        <div className="border border-[#25282B]/12 rounded-xl px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#F3F0E9]">
+        <div className="border border-[#25282B]/12 rounded-xl px-5 py-4 flex justify-between items-center gap-3 flex-wrap my-6 bg-[#FFFFFF]">
           <span className="text-xs uppercase tracking-[0.14em] text-[#B69A70] font-medium">
             Submission reference
           </span>
@@ -1611,7 +1611,7 @@ export const ContactForm: React.FC<FormProps> = ({
                     className={`px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       selected
                         ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
-                        : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/60'
+                        : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#FFFFFF]/60'
                     }`}
                   >
                     {item}
@@ -1703,7 +1703,7 @@ export const ContactForm: React.FC<FormProps> = ({
                     className={`px-3.5 py-2 text-xs font-medium border rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       selected
                         ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
-                        : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#F3F0E9]/60'
+                        : 'border-[#25282B]/20 text-[#25282B]/80 hover:border-[#25282B] bg-[#FFFFFF]/60'
                     }`}
                   >
                     {item}
@@ -1966,7 +1966,7 @@ export const ContactForm: React.FC<FormProps> = ({
 
       {/* Submit */}
       <div className="flex items-center justify-between gap-4 flex-wrap pt-2 border-t border-[#25282B]/12">
-        <p className="text-xs text-[#25282B]/65 max-w-[38ch] m-0">
+        <p className="text-xs text-[#B69A70] max-w-[38ch] m-0">
           Sends your structured enquiry directly to{' '}
           {CONFIG.emails.general || 'soundsbystudio25@gmail.com'}.
         </p>

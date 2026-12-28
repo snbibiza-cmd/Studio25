@@ -48,7 +48,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   return (
-    <div className="bg-[#F3F0E9] text-[#25282B]">
+    <div className="bg-[#FFFFFF] text-[#25282B]">
       <section className="pt-14 sm:pt-20 pb-16 sm:pb-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#25282B]/14 mb-12">
@@ -65,7 +65,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 Select one of our seven enquiry pathways to see tailored questions for your project,
                 release, website or artist booking.
               </p>
-              <p className="font-mono-code text-xs uppercase tracking-[0.14em] text-[#25282B]/65 m-0">
+              <p className="font-mono-code text-xs uppercase tracking-[0.14em] text-[#B69A70] m-0">
                 {STUDIO25_BRAND.positioning}
               </p>
             </div>
@@ -75,7 +75,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             {/* Left: Seven Enquiry Pathways */}
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#25282B]/65 m-0 mb-3">
+                <p className="font-mono-code text-[11px] font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0 mb-3">
                   Choose a Pathway
                 </p>
                 <div className="border-t border-[#25282B]/14 divide-y divide-[#25282B]/12 border-b">

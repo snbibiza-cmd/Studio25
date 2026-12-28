@@ -156,9 +156,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
           {release.title}
         </button>
 
-        <p className={`text-[13px] font-medium m-0 ${theme.meta}`}>
-          {release.artist}
-        </p>
+        <p className={`text-[13px] font-medium m-0 ${theme.meta}`}>{release.artist}</p>
 
         {isCurrent && (
           <div className={`h-[3px] w-full rounded-full mt-2 overflow-hidden ${theme.progressBg}`}>
@@ -172,17 +170,17 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-4 text-[11px] font-mono-code uppercase tracking-[0.08em]">
           {storeLinks.length > 0 ? (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {storeLinks.slice(0, 3).map((store, sIdx) => (
+              {storeLinks.slice(0, 3).map((sl, idx) => (
                 <a
-                  key={store.label}
-                  href={store.url}
+                  key={sl.label}
+                  href={sl.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`font-semibold transition-colors inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 ${
-                    sIdx === 0 ? `underline underline-offset-4 ${theme.link}` : theme.subLink
+                    idx === 0 ? `underline underline-offset-4 ${theme.link}` : theme.subLink
                   }`}
                 >
-                  {store.label} <ArrowUpRight className="w-3 h-3" />
+                  {sl.label} <ArrowUpRight className="w-3 h-3" />
                 </a>
               ))}
             </div>

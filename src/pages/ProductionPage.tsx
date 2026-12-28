@@ -57,7 +57,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
   };
 
   return (
-    <div className="bg-[#F3F0E9] text-[#25282B]">
+    <div className="bg-[#FFFFFF] text-[#25282B]">
       <section className="bg-[#F3F0E9] text-[#25282B] pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-[#25282B]/12">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-[68ch]">
@@ -100,7 +100,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
       </section>
 
       {/* Our Production Process */}
-      <section className="py-16 sm:py-24 bg-[#FFFFFF] text-[#25282B]">
+      <section className="py-16 sm:py-24 bg-[#F3F0E9] text-[#25282B]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
             <div>
@@ -120,7 +120,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
             {PRODUCTION_PROCESS.map(([num, title, desc]) => (
               <div
                 key={num}
-                className="bg-[#F3F0E9] border border-[#25282B]/10 rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(37,40,43,0.04)]"
+                className="bg-[#FFFFFF] border border-[#25282B]/10 rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(37,40,43,0.04)]"
               >
                 <span className="font-mono-code text-xs font-medium text-[#B69A70]">{num}</span>
                 <h3 className="font-serif-disp font-semibold text-xl text-[#25282B] mt-2.5 mb-2">
@@ -248,7 +248,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
                 <a
                   href="#production-enquiry"
                   onClick={(e) => scrollToForm(e)}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#B69A70] text-[#25282B] text-sm font-semibold px-6 py-3.5 rounded-lg hover:bg-[#F3F0E9] transition-colors whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#B69A70] text-[#25282B] text-sm font-semibold px-6 py-3.5 rounded-lg hover:bg-[#FFFFFF] transition-colors whitespace-nowrap"
                 >
                   Discuss Your Project <ArrowUpRight className="w-4 h-4" />
                 </a>
@@ -287,7 +287,7 @@ export const ProductionPage: React.FC<ProductionPageProps> = ({
       </section>
 
       {/* FAQ */}
-      <section className="py-16 sm:py-20 bg-[#FFFFFF] text-[#25282B] border-t border-[#25282B]/12">
+      <section className="py-16 sm:py-20 bg-[#F3F0E9] text-[#25282B] border-t border-[#25282B]/12">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B69A70] m-0">
             Questions

@@ -21,7 +21,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   return (
     <section className="bg-[#F3F0E9] text-[#25282B] pt-28 sm:pt-36 pb-16 sm:pb-24">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C7046] m-0">
+        <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#25282B] m-0">
           Catalogue &amp; Store
         </p>
         <h1 className="font-serif-disp font-semibold text-[clamp(2.4rem,4.8vw,4rem)] leading-[1.02] text-[#25282B] mt-3 mb-4">
@@ -35,7 +35,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl p-8 flex flex-col justify-between gap-6 shadow-[0_6px_24px_rgba(37,40,43,0.05)]">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] m-0 mb-2">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B] m-0 mb-2">
                 Beatport Storefronts
               </p>
               <h2 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0 mb-3">
@@ -112,7 +112,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   e.preventDefault();
                   onNavigate('/releases');
                 }}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#25282B] hover:text-[#8C7046] px-2 py-3"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#25282B] hover:text-[#25282B] px-2 py-3"
               >
                 Explore Our Catalogue <ArrowUpRight className="w-4 h-4" />
               </a>
@@ -122,9 +122,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
         {/* Full 10-Song Playable Spotify Tracklist */}
         <div className="border border-[#25282B]/10 bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(37,40,43,0.05)]">
-          <div className="flex items-center justify-between gap-4 flex-wrap px-6 py-5 border-b border-[#25282B]/10 bg-[#F3F0E9]/60">
+          <div className="flex items-center justify-between gap-4 flex-wrap px-6 py-5 border-b border-[#25282B]/10 bg-[#FFFFFF]/60">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B] m-0">
                 Official Spotify Discography
               </p>
               <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] mt-0.5 mb-0">
@@ -148,10 +148,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               <div
                 key={track.id}
                 className={`flex items-center gap-4 px-5 sm:px-6 py-3.5 border-b last:border-b-0 border-[#25282B]/8 transition-colors ${
-                  isCurrent ? 'bg-[#B69A70]/15' : 'hover:bg-[#F3F0E9]/50'
+                  isCurrent ? 'bg-[#B69A70]/15' : 'hover:bg-[#FFFFFF]/50'
                 }`}
               >
-                <span className="font-mono-code text-xs text-[#8C7046] w-6 shrink-0 tabular-nums">
+                <span className="font-mono-code text-xs text-[#25282B] w-6 shrink-0 tabular-nums">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#25282B]/12 shrink-0 bg-[#25282B]">
@@ -167,13 +167,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onTogglePlay(track.id)}
-                    className="text-left font-serif-disp font-semibold text-lg text-[#25282B] hover:text-[#8C7046] truncate cursor-pointer block max-w-full"
+                    className="text-left font-serif-disp font-semibold text-lg text-[#25282B] hover:text-[#25282B] truncate cursor-pointer block max-w-full"
                   >
                     {track.title}
                   </button>
-                  <p className="text-xs text-[#25282B]/65 m-0 truncate">{track.artist}</p>
+                  <p className="text-xs text-[#B69A70] m-0 truncate">{track.artist}</p>
                 </div>
-                <span className="hidden sm:inline font-mono-code text-xs text-[#25282B]/65 tabular-nums">
+                <span className="hidden sm:inline font-mono-code text-xs text-[#B69A70] tabular-nums">
                   {track.duration}
                 </span>
                 <button

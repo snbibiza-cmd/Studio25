@@ -178,7 +178,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
           <div
             role="tablist"
             aria-label="Artist roster views"
-            className="inline-flex flex-wrap rounded-xl border border-[#25282B]/12 bg-[#F3F0E9] p-1 gap-1 shrink-0"
+            className="inline-flex flex-wrap rounded-xl border border-[#25282B]/12 bg-[#FFFFFF] p-1 gap-1 shrink-0"
           >
             {(
               [
@@ -230,7 +230,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
               return (
                 <article
                   key={artist.id}
-                  className={`group flex flex-col justify-between rounded-2xl overflow-hidden border border-[#25282B]/10 ${t.bg} ${t.text} transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(37,40,43,0.1)] ${
+                  className={`group flex flex-col justify-between rounded-2xl overflow-hidden border border-[#25282B]/10 ${t.bg} ${t.text} transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(0,0,0,0.1)] ${
                     isCurrent ? t.ring : ''
                   }`}
                 >
@@ -332,7 +332,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
         {activeTab === 'artists-releases' && (
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-              <div className="inline-flex flex-wrap rounded-xl border border-[#25282B]/12 bg-[#F3F0E9] p-1 gap-1">
+              <div className="inline-flex flex-wrap rounded-xl border border-[#25282B]/12 bg-[#FFFFFF] p-1 gap-1">
                 <button
                   type="button"
                   onClick={() => setSelectedArtistId('all')}
@@ -389,7 +389,7 @@ export const ArtistsSection: React.FC<ArtistsSectionProps> = ({
                   <div
                     key={rel.id}
                     className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 px-4 sm:px-5 py-3.5 border-b last:border-b-0 border-[#25282B]/10 transition-colors ${
-                      isRowCurrent ? 'bg-[#DCE5E8]/70 text-[#25282B]' : 'hover:bg-[#F3F0E9]/60'
+                      isRowCurrent ? 'bg-[#DCE5E8]/70 text-[#25282B]' : 'hover:bg-[#FFFFFF]/60'
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0 flex-1">

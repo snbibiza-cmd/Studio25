@@ -38,7 +38,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
   };
 
   return (
-    <div className="bg-[#F3F0E9] text-[#25282B]">
+    <div className="bg-[#FFFFFF] text-[#25282B]">
       {/* 1. VISITOR-FOCUSED HERO */}
       <section
         aria-labelledby="work-hero-heading"
@@ -197,7 +197,7 @@ export const WorkWithUsPage: React.FC<WorkWithUsPageProps> = ({
             {WORK_WITH_US_STEPS.map((step) => (
               <li
                 key={step.num}
-                className="bg-[#F3F0E9] border border-[#25282B]/12 rounded-2xl p-6 sm:p-8 space-y-3 shadow-[0_4px_20px_rgba(37,40,43,0.04)]"
+                className="bg-[#FFFFFF] border border-[#25282B]/12 rounded-2xl p-6 sm:p-8 space-y-3 shadow-[0_4px_20px_rgba(37,40,43,0.04)]"
               >
                 <span className="block font-mono-code text-xs font-medium tracking-[0.14em] text-[#B69A70] tabular-nums">
                   {step.num}

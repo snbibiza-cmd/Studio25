@@ -169,7 +169,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
 
   const renderTable = (rows: ReleaseItem[]) => (
     <div className="border border-[#25282B]/10 rounded-2xl overflow-hidden bg-[#FFFFFF] shadow-[0_6px_22px_rgba(37,40,43,0.05)]">
-      <div className="hidden md:grid grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-4 items-center px-5 py-3.5 border-b border-[#25282B]/10 bg-[#F3F0E9]/60 text-[11px] font-mono-code uppercase tracking-[0.12em] text-[#25282B]/70">
+      <div className="hidden md:grid grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-4 items-center px-5 py-3.5 border-b border-[#25282B]/10 bg-[#FFFFFF]/60 text-[11px] font-mono-code uppercase tracking-[0.12em] text-[#25282B]/70">
         <span>#</span>
         <span>Art</span>
         <span>Title</span>
@@ -191,10 +191,10 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
           <div
             key={rel.id}
             className={`grid grid-cols-[36px_48px_minmax(0,1fr)_auto] md:grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_98px_86px_118px] gap-3 sm:gap-4 items-center px-4 sm:px-5 py-3.5 border-b last:border-b-0 border-[#25282B]/8 transition-colors ${
-              isCurrent ? 'bg-[#B69A70]/18' : 'hover:bg-[#F3F0E9]/50'
+              isCurrent ? 'bg-[#B69A70]/18' : 'hover:bg-[#FFFFFF]/50'
             }`}
           >
-            <span className="font-mono-code text-xs text-[#8C7046] tabular-nums">
+            <span className="font-mono-code text-xs text-[#25282B] tabular-nums">
               {String(idx + 1).padStart(2, '0')}
             </span>
             <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#25282B]/12 shrink-0">
@@ -213,7 +213,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
               <button
                 type="button"
                 onClick={() => onTogglePlay(rel.id)}
-                className="text-left font-serif-disp font-semibold text-lg text-[#25282B] hover:text-[#8C7046] truncate cursor-pointer"
+                className="text-left font-serif-disp font-semibold text-lg text-[#25282B] hover:text-[#25282B] truncate cursor-pointer"
               >
                 {rel.title}
               </button>
@@ -226,7 +226,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
             <span className="hidden md:block text-xs text-[#25282B]/70 tabular-nums">
               {rel.soon ? 'Coming soon' : rel.date ? shortDate(rel.date) : rel.year || 'Catalogue'}
             </span>
-            <span className="hidden md:block font-mono-code text-xs text-[#8C7046] tabular-nums truncate">
+            <span className="hidden md:block font-mono-code text-xs text-[#25282B] tabular-nums truncate">
               {rel.cat || `${rel.bpm} BPM`}
             </span>
             <div className="flex items-center justify-end gap-2">
@@ -251,7 +251,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   href={primaryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#25282B] hover:text-[#8C7046] whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#25282B] hover:text-[#25282B] whitespace-nowrap"
                 >
                   {storeLabel} <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
@@ -269,7 +269,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
             <div className="max-w-[36ch]">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 Our Releases · STUDIO25 Label Family
               </p>
               <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#25282B] mt-3 mb-0">
@@ -329,7 +329,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 />
               </div>
               <div>
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] m-0">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[#25282B] m-0">
                   Featured Preorder · TWNTY5 Records · {shortDate(preorderRelease.date)}
                 </p>
                 <h2 className="font-serif-disp font-semibold text-2xl sm:text-3xl text-[#25282B] mt-2 mb-2">
@@ -492,7 +492,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   setSelectedGenre('');
                   setSearchTerm('');
                 }}
-                className="text-xs font-medium text-[#8C7046] hover:text-[#25282B] px-2 py-2 cursor-pointer"
+                className="text-xs font-medium text-[#25282B] hover:text-[#25282B] px-2 py-2 cursor-pointer"
               >
                 Clear filters
               </button>
@@ -575,7 +575,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   )}
 
                   {section.footerNote && (
-                    <p className="text-xs text-[#25282B]/65 mt-4 m-0">{section.footerNote}</p>
+                    <p className="text-xs text-[#B69A70] mt-4 m-0">{section.footerNote}</p>
                   )}
                 </div>
               );
@@ -610,7 +610,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 Forthcoming
               </p>
               <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#25282B] mt-2 mb-0">
@@ -623,7 +623,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                 e.preventDefault();
                 onNavigate('/labels');
               }}
-              className="text-sm font-medium text-[#25282B] hover:text-[#8C7046] inline-flex items-center gap-1"
+              className="text-sm font-medium text-[#25282B] hover:text-[#25282B] inline-flex items-center gap-1"
             >
               Explore Our Labels <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -647,7 +647,7 @@ export const ReleasesPage: React.FC<ReleasesPageProps> = ({
                   />
                 </div>
                 <div className="p-5 flex flex-col gap-2 flex-1">
-                  <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046] m-0">
+                  <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B] m-0">
                     {item.status === 'coming' ? 'Forthcoming' : 'Release TBC'}
                   </p>
                   <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0">

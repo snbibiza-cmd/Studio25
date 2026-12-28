@@ -170,7 +170,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           {/* Left Column: Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-[#F3F0E9]/12 bg-[#1D2022] p-6 sm:p-7 space-y-5 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
+            <div className="rounded-2xl border border-[#F3F0E9]/12 bg-[#25282B] p-6 sm:p-7 space-y-5 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69A70] m-0 mb-3.5">
                   Verified Labels &amp; Channels
@@ -211,7 +211,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
           </div>
 
           {/* Right Column: Interactive Validated Brief Builder */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#25282B]/10 bg-[#F3F0E9] text-[#25282B] p-6 sm:p-8 shadow-[0_12px_36px_rgba(0,0,0,0.18)]">
+          <div className="lg:col-span-7 rounded-2xl border border-[#25282B]/10 bg-[#FFFFFF] text-[#25282B] p-6 sm:p-8 shadow-[0_12px_36px_rgba(0,0,0,0.18)]">
             {/* Desk Mode Selector */}
             <div
               role="tablist"
@@ -461,7 +461,7 @@ export const BookingDeskSection: React.FC<BookingDeskSectionProps> = ({ onToast 
                     <Disc3 className="w-4 h-4" aria-hidden="true" />
                     <span>{submitting ? 'Sending…' : `Send ${activeModeMeta.label}`}</span>
                   </button>
-                  <span className="text-[11px] text-[#25282B]/65">
+                  <span className="text-[11px] text-[#B69A70]">
                     A&amp;R and studio team listen to every submission
                   </span>
                 </div>

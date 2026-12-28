@@ -69,7 +69,7 @@ export const MusicJourneySection: React.FC<MusicJourneySectionProps> = ({
                     window.location.href = stage.href;
                   }
                 }}
-                className="group w-full rounded-2xl border border-[#25282B]/10 bg-[#F3F0E9] p-6 flex flex-col justify-between gap-8 min-h-[210px] transition-all duration-200 hover:bg-[#FFFFFF] hover:border-[#B69A70]/60 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A70] shadow-[0_4px_16px_rgba(37,40,43,0.04)] no-underline text-inherit"
+                className="group w-full rounded-2xl border border-[#25282B]/10 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-8 min-h-[210px] transition-all duration-200 hover:bg-[#FFFFFF] hover:border-[#B69A70]/60 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A70] shadow-[0_4px_16px_rgba(37,40,43,0.04)] no-underline text-inherit"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono-code text-xs font-medium tracking-[0.14em] text-[#B69A70] tabular-nums">
@@ -84,7 +84,7 @@ export const MusicJourneySection: React.FC<MusicJourneySectionProps> = ({
                 </div>
 
                 <div>
-                  <h3 className="font-serif-disp font-semibold text-[1.4rem] tracking-[0.01em] text-[#25282B] group-hover:text-[#8C7046] transition-colors m-0 mb-2">
+                  <h3 className="font-serif-disp font-semibold text-[1.4rem] tracking-[0.01em] text-[#25282B] group-hover:text-[#B69A70] transition-colors m-0 mb-2">
                     {stage.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-[#25282B]/78 m-0">

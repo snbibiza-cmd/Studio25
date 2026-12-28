@@ -19,7 +19,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
 
   return (
     <div
-      className={`group relative overflow-hidden bg-gradient-to-br from-[#DCE5E8] via-[#F3F0E9] to-[#E9E2D4] ${className}`}
+      className={`group relative overflow-hidden bg-gradient-to-br from-[#DCE5E8] via-[#FFFFFF] to-[#DCE5E8] ${className}`}
     >
       {!failed ? (
         <img
@@ -31,7 +31,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
           className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] ${imgClassName}`}
         />
       ) : (
-        <div className="w-full h-full flex flex-col justify-end p-6 bg-gradient-to-br from-[#DCE5E8] via-[#F3F0E9] to-[#B69A70]/30">
+        <div className="w-full h-full flex flex-col justify-end p-6 bg-gradient-to-br from-[#DCE5E8] via-[#FFFFFF] to-[#B69A70]/30">
           <svg
             aria-hidden="true"
             viewBox="0 0 120 40"

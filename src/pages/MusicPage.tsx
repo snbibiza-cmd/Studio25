@@ -94,8 +94,8 @@ export const MusicPage: React.FC<MusicPageProps> = ({
 
   return (
     <div className="bg-[#F3F0E9] text-[#25282B]">
-      {/* 1. FEED */}
-      <section className="pt-8 sm:pt-10 pb-14 sm:pb-18 border-b border-[#25282B]/12">
+      {/* 1. ORIGINAL MUSIC PAGE BENTO HERO */}
+      <section className="pt-8 sm:pt-12 pb-12 sm:pb-16 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 border-b border-[#25282B]/12 mb-8">
             <div>
@@ -130,7 +130,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {/* Highlight Tile: Waiting For You */}
+            {/* Tile 1: Waiting For You (2 cols wide) */}
             <article className="md:col-span-2 bg-[#DCE5E8] text-[#25282B] border border-[#25282B]/10 rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.06)] grid grid-cols-1 sm:grid-cols-5 overflow-hidden group">
               <div className="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
                 <div>
@@ -195,7 +195,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               </div>
             </article>
 
-            {/* Highlight Tile: Regenerate */}
+            {/* Tile 2: Regenerate */}
             <article className="bg-[#25282B] text-[#F3F0E9] rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.08)] flex flex-col justify-between overflow-hidden group">
               <div className="relative aspect-square bg-[#1D2022] overflow-hidden">
                 <div onClick={() => onTogglePlay(regenerateRel.id)} className="w-full h-full cursor-pointer">
@@ -247,7 +247,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               </div>
             </article>
 
-            {/* Highlight Tile: Roster */}
+            {/* Tile 3: Roster Preview */}
             <article className="bg-[#E9E2D4] text-[#25282B] border border-[#25282B]/10 rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.06)] p-5 flex flex-col justify-between gap-4">
               <div>
                 <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C7046] block mb-2.5">
@@ -279,7 +279,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               </button>
             </article>
 
-            {/* Second row compact highlights */}
+            {/* Tile 4: Christmas Release */}
             <article className="bg-[#FFFFFF] text-[#25282B] border border-[#25282B]/10 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] flex flex-col overflow-hidden group">
               <div className="relative aspect-square bg-[#25282B] overflow-hidden">
                 <div onClick={() => onTogglePlay(christmasRel.id)} className="w-full h-full cursor-pointer">
@@ -317,6 +317,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               </div>
             </article>
 
+            {/* Tile 5: Carousel */}
             <article className="bg-[#25282B] text-[#F3F0E9] rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.08)] flex flex-col overflow-hidden group">
               <div className="relative aspect-square bg-[#1D2022] overflow-hidden">
                 <div onClick={() => onTogglePlay(carouselRel.id)} className="w-full h-full cursor-pointer">
@@ -354,6 +355,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
               </div>
             </article>
 
+            {/* Tile 6: Beach Day Lagoon DJ Mix (2 cols wide) */}
             <article className="md:col-span-2 bg-[#1D2022] text-[#F3F0E9] rounded-2xl shadow-[0_8px_24px_rgba(37,40,43,0.1)] flex flex-col justify-between overflow-hidden group">
               <div className="relative aspect-[16/9] bg-[#25282B] overflow-hidden">
                 <img
@@ -508,7 +510,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             <>
               <div
                 className={`grid grid-cols-1 sm:grid-cols-2 ${
-                  filter === 'all' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+                  filter === 'all' ? 'lg:grid-cols-3 xl:grid-cols-4' : 'lg:grid-cols-3'
                 } gap-5`}
               >
                 {displayed.map((rel, idx) => (

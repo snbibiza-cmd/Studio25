@@ -68,7 +68,7 @@ export const ServicesOverviewSection: React.FC<ServicesOverviewSectionProps> = (
                     {div.num}
                   </span>
                   <ArrowUpRight
-                    className="w-4 h-4 text-[#25282B]/40 group-hover:text-[#25282B] transition-colors shrink-0"
+                    className="w-4 h-4 text-[#25282B]/40 group-hover:text-[#B69A70] transition-colors shrink-0"
                     aria-hidden="true"
                   />
                 </div>
@@ -77,41 +77,35 @@ export const ServicesOverviewSection: React.FC<ServicesOverviewSectionProps> = (
                 </h3>
                 <p className="text-sm leading-relaxed text-[#25282B]/72 m-0">{div.headline}</p>
               </div>
-              <span className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[#25282B]/65 group-hover:text-[#B69A70] transition-colors">
-                Explore division →
+              <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#25282B] underline underline-offset-4 decoration-[#B69A70] group-hover:text-[#B69A70] transition-colors">
+                Read More
               </span>
             </a>
           ))}
 
-          {/* Eighth balanced editorial slot linking straight to Contact */}
+          {/* Eighth balanced editorial spotlight card linking straight to Contact */}
           <a
             href="/contact"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/contact');
             }}
-            className="group rounded-2xl border border-[#25282B]/15 bg-[#25282B] hover:bg-[#32363A] text-[#F3F0E9] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(37,40,43,0.1)]"
+            className="group rounded-2xl border border-[#25282B]/12 bg-[#B69A70] hover:bg-[#a98d62] text-[#25282B] p-6 sm:p-7 flex flex-col items-center justify-between text-center gap-6 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(37,40,43,0.08)]"
           >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="font-mono-code text-xs font-medium tracking-[0.14em] text-[#B69A70]">
-                  ENQUIRE
-                </span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-[#B69A70] shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="font-serif-disp font-semibold text-xl leading-snug text-[#F3F0E9] m-0 mb-2">
+            <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#25282B]/80">
+              Enquire
+            </span>
+            <div className="space-y-2.5 my-auto">
+              <h3 className="font-serif-disp font-semibold text-2xl leading-snug text-[#25282B] m-0 [text-wrap:balance]">
                 {STUDIO25_BRAND.subline}
               </h3>
-              <p className="text-sm leading-relaxed text-[#F3F0E9]/78 m-0">
+              <p className="text-sm leading-relaxed text-[#25282B]/85 m-0">
                 Choose from seven tailored enquiry pathways — from demos and production to websites
                 and artist bookings.
               </p>
             </div>
-            <span className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[#B69A70]">
-              Start a conversation →
+            <span className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#25282B] underline underline-offset-4 decoration-[#25282B]/60 group-hover:opacity-75 transition-opacity">
+              Read More
             </span>
           </a>
         </div>

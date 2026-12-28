@@ -102,7 +102,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onToast })
                     <p className="font-display font-semibold text-2xl text-[#F3F0E9] m-0">
                       You&apos;re on the list.
                     </p>
-                    <p className="font-mono-code text-xs text-[#DCE5E8] mt-1 mb-0">
+                    <p className="font-mono-code text-xs text-[#B69A70] mt-1 mb-0">
                       Saved {email.trim()}
                     </p>
                   </div>
@@ -194,7 +194,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onToast })
                     Questions?{' '}
                     <a
                       href={`mailto:${CONFIG.emails.general}`}
-                      className="font-semibold underline underline-offset-4 hover:text-[#8C7046]"
+                      className="font-semibold underline underline-offset-4 hover:text-[#25282B]"
                     >
                       {CONFIG.emails.general}
                     </a>

@@ -149,7 +149,7 @@ export const Layout: React.FC<LayoutProps> = ({
         Skip to releases
       </a>
 
-      {/* Warm Ivory Masthead */}
+      {/* Original Warm Ivory Masthead */}
       <header className="sticky top-0 left-0 right-0 z-[150] bg-[#F3F0E9]/95 backdrop-blur-md border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-8">
           <a

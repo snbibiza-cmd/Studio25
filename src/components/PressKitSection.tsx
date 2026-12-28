@@ -139,7 +139,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             <div
               role="tablist"
               aria-label="Select biography length"
-              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F3F0E9] border border-[#25282B]/10 self-start sm:self-auto"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FFFFFF] border border-[#25282B]/10 self-start sm:self-auto"
             >
               <button
                 role="tab"
@@ -194,7 +194,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             </button>
           </div>
 
-          <div className="mt-5 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9]/60 p-5 sm:p-6">
+          <div className="mt-5 rounded-xl border border-[#25282B]/10 bg-[#FFFFFF]/60 p-5 sm:p-6">
             <div className="space-y-4 text-sm sm:text-[15.5px] text-[#25282B] leading-[1.75]">
               {activeBio.split('\n\n').map((para, idx) => (
                 <p key={idx} className="m-0">
@@ -202,7 +202,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                 </p>
               ))}
             </div>
-            <div className="mt-5 pt-3.5 border-t border-[#25282B]/10 text-xs text-[#25282B]/65 flex flex-wrap items-center justify-between gap-2 tabular-nums">
+            <div className="mt-5 pt-3.5 border-t border-[#25282B]/10 text-xs text-[#B69A70] flex flex-wrap items-center justify-between gap-2 tabular-nums">
               <span>
                 {bioTab === 'short'
                   ? 'Formatted for event listings, ticketing headers & flyer notes'
@@ -219,7 +219,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             <h3 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0">
               STUDIO25 Pillars &amp; Label Roster
             </h3>
-            <span className="text-xs text-[#25282B]/65">
+            <span className="text-xs text-[#B69A70]">
               {LABELS.length} active imprints · Established 2008
             </span>
           </div>
@@ -227,7 +227,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             {WHY_STUDIO_25.map((point, idx) => (
               <li
                 key={point}
-                className="rounded-xl border border-[#25282B]/10 bg-[#F3F0E9]/65 px-4 py-3 flex items-baseline gap-2.5"
+                className="rounded-xl border border-[#25282B]/10 bg-[#FFFFFF]/65 px-4 py-3 flex items-baseline gap-2.5"
               >
                 <span className="font-mono-code text-xs font-medium text-[#B69A70] tabular-nums shrink-0">
                   {String(idx + 1).padStart(2, '0')}
@@ -249,7 +249,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                 Vector Wordmarks &amp; Release Artwork ZIPs
               </h3>
             </div>
-            <span className="text-xs text-[#25282B]/65">
+            <span className="text-xs text-[#B69A70]">
               Direct browser packaging · Ready for flyers, DSPs &amp; press
             </span>
           </div>
@@ -259,10 +259,10 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             <div className="rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9] text-[#B69A70]">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#25282B]/10 bg-[#FFFFFF] text-[#B69A70]">
                     <FileArchive className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-medium text-[#25282B]/65 tabular-nums">
+                  <span className="text-xs font-medium text-[#B69A70] tabular-nums">
                     Press Bio + Cover JPGs
                   </span>
                 </div>
@@ -287,7 +287,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                         })
                       }
                       aria-label={`Inspect cover for ${cover.title}`}
-                      className="group flex items-center gap-3 p-2 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9]/65 hover:border-[#B69A70] text-left transition-colors cursor-pointer"
+                      className="group flex items-center gap-3 p-2 rounded-xl border border-[#25282B]/10 bg-[#FFFFFF]/65 hover:border-[#B69A70] text-left transition-colors cursor-pointer"
                     >
                       <div className="w-12 h-12 rounded-lg overflow-hidden border border-[#25282B]/10 shrink-0 bg-[#25282B]">
                         <img
@@ -333,10 +333,10 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
             <div className="rounded-2xl border border-[#25282B]/12 bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5 shadow-[0_6px_22px_rgba(37,40,43,0.04)]">
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#25282B]/10 bg-[#F3F0E9] text-[#B69A70]">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#25282B]/10 bg-[#FFFFFF] text-[#B69A70]">
                     <Layers className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-medium text-[#25282B]/65">
+                  <span className="text-xs font-medium text-[#B69A70]">
                     Ivory &amp; Charcoal SVG + PNG
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                   <div className="rounded-xl border border-[#25282B]/15 bg-[#25282B] p-3 flex items-center justify-center h-16">
                     <BrandLogo variant="dark" size="header" />
                   </div>
-                  <div className="rounded-xl border border-[#25282B]/12 bg-[#F3F0E9] p-3 flex items-center justify-center h-16">
+                  <div className="rounded-xl border border-[#25282B]/12 bg-[#FFFFFF] p-3 flex items-center justify-center h-16">
                     <BrandLogo variant="light" size="header" />
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export const PressKitSection: React.FC<PressKitSectionProps> = ({ onToast }) => 
                 >
                   {lightbox.title}
                 </h4>
-                <p className="text-xs text-[#25282B]/65 m-0 mt-0.5">{lightbox.subtitle}</p>
+                <p className="text-xs text-[#B69A70] m-0 mt-0.5">{lightbox.subtitle}</p>
               </div>
               <button
                 type="button"

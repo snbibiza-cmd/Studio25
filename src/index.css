@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Studio25 Warm Editorial Palette */
+  /* Studio25 Warm Ivory, Charcoal & Champagne Editorial Palette */
   --s25-ivory: #F3F0E9;
   --s25-charcoal: #25282B;
   --s25-champagne: #B69A70;
@@ -30,6 +30,7 @@
   --text-muted: #5A5F65;
   --accent-champagne: #B69A70;
   --accent-champagne-deep: #967C56;
+
   --line-subtle: rgba(37, 40, 43, 0.12);
   --line-strong: rgba(37, 40, 43, 0.85);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -59,7 +60,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--s25-champagne);
+    outline: 2px solid var(--s25-charcoal);
     outline-offset: 2px;
   }
 }
@@ -81,7 +82,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Soft Editorial Range Slider */
+/* Warm Editorial Range Slider */
 input[type="range"].s25-range {
   -webkit-appearance: none;
   appearance: none;

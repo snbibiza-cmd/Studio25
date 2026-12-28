@@ -232,7 +232,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
     : `mailto:${JUST_DENNIS_BOOKING_EMAIL}?subject=${encodeURIComponent('Booking Inquiry — JUST DENNIS')}`;
 
   return (
-    <div className="bg-[#F3F0E9] text-[#25282B]">
+    <div className="bg-[#FFFFFF] text-[#25282B]">
       {/* 1. HERO */}
       <section className="relative bg-[#25282B] text-[#F3F0E9] border-b border-[#25282B]/15 overflow-hidden">
         <div className="relative min-h-[520px] lg:min-h-[590px] flex items-end">
@@ -243,7 +243,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#25282B] via-[#25282B]/65 to-[#1D2022]/35"
+            className="absolute inset-0 bg-gradient-to-t from-[#25282B] via-[#25282B]/65 to-[#25282B]/35"
           />
           <div
             aria-hidden="true"
@@ -288,7 +288,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                 <button
                   type="button"
                   onClick={handleHeroPlay}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#B69A70] hover:bg-[#FFFFFF] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
                 >
                   {isGlobalSaharaPlaying ? (
                     <>
@@ -334,7 +334,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                   href={JUST_DENNIS_STUDIO25_SHOP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 border border-white/25 rounded-lg hover:border-[#ffffff] text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 border border-white/25 rounded-lg hover:border-[#F3F0E9] text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   <span>STUDIO25 Shop</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -345,7 +345,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
         </div>
 
         {/* Career Stats Strip */}
-        <div className="bg-[#1D2022] border-t border-white/12">
+        <div className="bg-[#25282B] border-t border-white/12">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {JUST_DENNIS_CAREER_STATS.map((stat, idx) => (
               <div
@@ -402,7 +402,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           </div>
 
           <div className="md:col-span-8 lg:col-span-9 space-y-4">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
               INTRODUCTION
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#25282B] m-0 leading-tight">
@@ -430,7 +430,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#25282B]/12 mb-8">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 01. LIVE SETS &amp; PROMO MIXES
               </p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#25282B] mt-1.5 mb-0">
@@ -467,7 +467,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                     </div>
                     <div className="flex flex-col justify-between gap-3">
                       <div>
-                        <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#8C7046]">
+                        <span className="inline-block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#25282B]">
                           {set.tag}
                         </span>
                         <h3 className="font-display font-bold text-xl sm:text-2xl text-[#25282B] mt-1 mb-1 leading-snug">
@@ -504,7 +504,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                     </div>
                   </div>
                   {showEmbed && (
-                    <div className="border-t border-[#25282B]/12 bg-[#1D2022]">
+                    <div className="border-t border-[#25282B]/12 bg-[#25282B]">
                       <iframe
                         title={set.title}
                         width="100%"
@@ -532,7 +532,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           <div>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#25282B]/12 mb-7">
               <div>
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                   02. SOUND &amp; DISCOGRAPHY
                 </p>
                 <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#25282B] mt-1.5 mb-0">
@@ -595,7 +595,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                     }`}
                   >
                     <div>
-                      <div className="relative aspect-square bg-[#1D2022] overflow-hidden border-b border-[#25282B]/12">
+                      <div className="relative aspect-square bg-[#25282B] overflow-hidden border-b border-[#25282B]/12">
                         {thumb && (
                           <img
                             src={thumb}
@@ -636,7 +636,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                         )}
                       </div>
                       <div className="p-4">
-                        <p className="font-mono-code text-[10.5px] uppercase tracking-[0.1em] text-[#8C7046] m-0">
+                        <p className="font-mono-code text-[10.5px] uppercase tracking-[0.1em] text-[#25282B] m-0">
                           {rel.styleLabel}
                           {rel.releaseYear ? ` · ${rel.releaseYear}` : ''}
                         </p>
@@ -663,7 +663,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                           href={`https://www.youtube.com/watch?v=${rel.youtubeId}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#25282B] hover:text-[#8C7046]"
+                          className="inline-flex items-center gap-1 text-[#25282B] hover:text-[#25282B]"
                         >
                           <span>YouTube</span>
                           <ArrowUpRight className="w-3 h-3" />
@@ -673,7 +673,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                           href={rel.spotifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#25282B] hover:text-[#8C7046]"
+                          className="inline-flex items-center gap-1 text-[#25282B] hover:text-[#25282B]"
                         >
                           <span>Spotify</span>
                           <ArrowUpRight className="w-3 h-3" />
@@ -683,7 +683,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                         href={rel.beatportUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#8C7046] hover:text-[#25282B]"
+                        className="inline-flex items-center gap-1 text-[#25282B] hover:text-[#25282B]"
                       >
                         <span>Beatport</span>
                         <ArrowUpRight className="w-3 h-3" />
@@ -696,9 +696,9 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           </div>
 
           {/* Dead As Disko · Beatport Top 10 */}
-          <div className="border border-[#25282B]/12 rounded-2xl overflow-hidden bg-[#25282B] text-[#F3F0E9] shadow-[0_10px_30px_rgba(37,40,43,0.1)]">
+          <div className="border border-[#25282B]/12 rounded-2xl overflow-hidden bg-[#25282B] text-[#F3F0E9] shadow-[0_10px_30px_rgba(0,0,0,0.1)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#25282B]/12">
-              <div className="lg:col-span-5 aspect-[16/9] lg:aspect-auto bg-[#1D2022] overflow-hidden border-b-2 lg:border-b-0 lg:border-r-2 border-[#25282B]/12">
+              <div className="lg:col-span-5 aspect-[16/9] lg:aspect-auto bg-[#25282B] overflow-hidden border-b-2 lg:border-b-0 lg:border-r-2 border-[#25282B]/12">
                 <img
                   src={JUST_DENNIS_MEDIA.deadAsDiskoBanner}
                   alt="Dead As Disko banner"
@@ -743,7 +743,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                       e.preventDefault();
                       onNavigate('/artists/dead-as-disko');
                     }}
-                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#DCE5E8] hover:text-[#F3F0E9] underline underline-offset-4 self-center"
+                    className="inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.1em] text-[#B69A70] hover:text-[#F3F0E9] underline underline-offset-4 self-center"
                   >
                     <span>Full Profile →</span>
                   </a>
@@ -827,7 +827,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           {/* Featured On Compilations */}
           <div>
             <div className="pb-4 border-b border-[#25282B]/12 mb-6">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 CATALOGUE PLACEMENTS
               </p>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#25282B] mt-1 mb-0">
@@ -845,7 +845,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                      <span className="font-mono-code text-xs font-semibold text-[#8C7046] w-6 shrink-0 tabular-nums">
+                      <span className="font-mono-code text-xs font-semibold text-[#25282B] w-6 shrink-0 tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0 flex-1">
@@ -866,7 +866,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                         className={`w-8 h-8 rounded-full border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] flex items-center justify-center cursor-pointer ${
                           isPlaying
                             ? 'bg-[#25282B] text-[#F3F0E9]'
-                            : 'bg-[#F3F0E9] text-[#25282B] hover:bg-[#1D2022] hover:text-[#F3F0E9]'
+                            : 'bg-[#FFFFFF] text-[#25282B] hover:bg-[#25282B] hover:text-[#F3F0E9]'
                         }`}
                       >
                         {isPlaying ? (
@@ -965,9 +965,9 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
               return (
                 <article
                   key={v.id}
-                  className="bg-[#1D2022] rounded-2xl border border-white/12 hover:border-[#B69A70]/70 flex flex-col overflow-hidden transition-colors"
+                  className="bg-[#25282B] rounded-2xl border border-white/12 hover:border-[#B69A70]/70 flex flex-col overflow-hidden transition-colors"
                 >
-                  <div className="relative aspect-video bg-[#1D2022] overflow-hidden">
+                  <div className="relative aspect-video bg-[#25282B] overflow-hidden">
                     {isActive ? (
                       <iframe
                         title={v.title}
@@ -989,7 +989,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                           loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
-                        <span className="absolute inset-0 bg-[#1D2022]/30 group-hover:bg-[#1D2022]/15 flex items-center justify-center transition-colors">
+                        <span className="absolute inset-0 bg-[#25282B]/30 group-hover:bg-[#25282B]/15 flex items-center justify-center transition-colors">
                           <span className="w-12 h-12 rounded-full bg-[#B69A70] text-[#25282B] shadow-md flex items-center justify-center">
                             <Play className="w-5 h-5 fill-current translate-x-[1px]" />
                           </span>
@@ -999,7 +999,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                   </div>
                   <div className="p-4 flex flex-col justify-between gap-2 flex-1">
                     <div>
-                      <span className="font-mono-code text-[10.5px] uppercase tracking-[0.1em] text-[#DCE5E8]">
+                      <span className="font-mono-code text-[10.5px] uppercase tracking-[0.1em] text-[#B69A70]">
                         {v.genre}
                       </span>
                       <h3 className="font-display font-bold text-base text-[#F3F0E9] mt-1 mb-1 leading-snug">
@@ -1029,7 +1029,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#25282B]/12">
             <div>
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 ELECTRONIC PRESS KIT
               </p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#25282B] mt-1.5 mb-2">
@@ -1046,7 +1046,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                 e.preventDefault();
                 onNavigate('/work-with-us#press-kit');
               }}
-              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B] hover:text-[#8C7046] underline underline-offset-4 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B] hover:text-[#25282B] underline underline-offset-4 whitespace-nowrap"
             >
               <span>STUDIO25 Press Kit →</span>
             </a>
@@ -1057,7 +1057,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
             <div className="lg:col-span-5 border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#FFFFFF] p-6 flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046]">
+                  <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B]">
                     Short Bio (50 Words · Flyers)
                   </span>
                   <button
@@ -1091,7 +1091,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
 
             <div className="lg:col-span-7 border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#FFFFFF] p-6">
               <div className="flex items-center justify-between gap-3 mb-3">
-                <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8C7046]">
+                <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#25282B]">
                   Full Bio (180 Words · Press)
                 </span>
                 <button
@@ -1121,7 +1121,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           {/* Notable Venues & Festivals */}
           <div>
             <div className="mb-5">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 NOTABLE VENUES &amp; FESTIVALS
               </p>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#25282B] mt-1 mb-0">
@@ -1137,7 +1137,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                   <p className="font-display font-bold text-base text-[#25282B] m-0">
                     {venue.name}
                   </p>
-                  <p className="font-mono-code text-[10.5px] uppercase tracking-[0.08em] text-[#8C7046] mt-1 mb-0">
+                  <p className="font-mono-code text-[10.5px] uppercase tracking-[0.08em] text-[#25282B] mt-1 mb-0">
                     {venue.location}
                   </p>
                 </div>
@@ -1148,7 +1148,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           {/* Approved Press Photos (8) */}
           <div>
             <div className="mb-5">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 PRESS PHOTOS
               </p>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#25282B] mt-1 mb-0">
@@ -1161,7 +1161,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                   key={photo.filename}
                   type="button"
                   onClick={() => setLightboxPhoto(photo)}
-                  className="group text-left border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#1D2022] overflow-hidden cursor-pointer flex flex-col"
+                  className="group text-left border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#25282B] overflow-hidden cursor-pointer flex flex-col"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden">
                     <img
@@ -1171,8 +1171,8 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                       className="w-full h-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-3 bg-[#F3F0E9] text-[#25282B] w-full flex-1">
-                    <p className="font-display font-bold text-sm m-0 group-hover:text-[#8C7046]">
+                  <div className="p-3 bg-[#FFFFFF] text-[#25282B] w-full flex-1">
+                    <p className="font-display font-bold text-sm m-0 group-hover:text-[#B69A70]">
                       {photo.title}
                     </p>
                     {photo.caption && (
@@ -1189,7 +1189,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           {/* Archive Event Flyers (5) */}
           <div>
             <div className="mb-5">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 IBIZA ARCHIVE
               </p>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#25282B] mt-1 mb-0">
@@ -1202,7 +1202,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                   key={flyer.filename}
                   type="button"
                   onClick={() => setLightboxPhoto(flyer)}
-                  className="group border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#1D2022] overflow-hidden cursor-pointer text-left flex flex-col"
+                  className="group border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#25282B] overflow-hidden cursor-pointer text-left flex flex-col"
                 >
                   <div className="aspect-[3/4] w-full overflow-hidden">
                     <img
@@ -1212,7 +1212,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="block p-2.5 bg-[#FFFFFF] font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#25282B] group-hover:text-[#8C7046]">
+                  <span className="block p-2.5 bg-[#FFFFFF] font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#25282B] group-hover:text-[#B69A70]">
                     {flyer.title}
                   </span>
                 </button>
@@ -1226,7 +1226,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
       <section className="py-12 sm:py-16 bg-[#DCE5E8]/35 border-b border-[#25282B]/12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
               VERIFIED CHANNELS
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#25282B] mt-1 mb-0">
@@ -1248,7 +1248,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
                     {platform.note}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 shrink-0 text-[#8C7046] group-hover:text-[#B69A70]" />
+                <ArrowUpRight className="w-4 h-4 shrink-0 text-[#25282B] group-hover:text-[#B69A70]" />
               </a>
             ))}
           </div>
@@ -1271,13 +1271,13 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
             </p>
 
             <div className="border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#FFFFFF] p-5 space-y-3">
-              <span className="block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C7046]">
+              <span className="block font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#25282B]">
                 Direct Bookings Email
               </span>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <a
                   href={bookingMailto}
-                  className="inline-flex items-center gap-1.5 font-display font-bold text-lg sm:text-xl text-[#25282B] hover:text-[#8C7046] break-all"
+                  className="inline-flex items-center gap-1.5 font-display font-bold text-lg sm:text-xl text-[#25282B] hover:text-[#25282B] break-all"
                 >
                   <Mail className="w-4 h-4 shrink-0" />
                   <span>{JUST_DENNIS_BOOKING_EMAIL}</span>
@@ -1324,7 +1324,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
           <div className="lg:col-span-7 border border-[#25282B]/12 rounded-2xl shadow-[0_6px_22px_rgba(37,40,43,0.05)] bg-[#FFFFFF] p-6 sm:p-8">
             {offerBrief ? (
               <div className="space-y-5">
-                <div className="inline-flex items-center gap-2 text-[#8C7046] font-mono-code text-xs font-semibold uppercase">
+                <div className="inline-flex items-center gap-2 text-[#25282B] font-mono-code text-xs font-semibold uppercase">
                   <Check className="w-4 h-4" />
                   <span>Booking Offer Sent</span>
                 </div>
@@ -1514,7 +1514,7 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-[#1D2022] border border-white/15 rounded-2xl overflow-hidden"
+            className="relative max-w-4xl w-full bg-[#25282B] border border-white/15 rounded-2xl overflow-hidden"
           >
             <button
               type="button"
@@ -1524,14 +1524,14 @@ export const JustDennisPage: React.FC<JustDennisPageProps> = ({
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="max-h-[76vh] flex items-center justify-center bg-[#1D2022]">
+            <div className="max-h-[76vh] flex items-center justify-center bg-[#25282B]">
               <img
                 src={lightboxPhoto.url}
                 alt={lightboxPhoto.title}
                 className="max-h-[76vh] w-auto object-contain"
               />
             </div>
-            <div className="p-4 bg-[#F3F0E9] text-[#25282B] flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 bg-[#FFFFFF] text-[#25282B] flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-display font-bold text-base m-0">{lightboxPhoto.title}</p>
                 {lightboxPhoto.caption && (

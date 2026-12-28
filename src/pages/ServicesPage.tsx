@@ -52,7 +52,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="bg-[#F3F0E9] text-[#25282B]">
+    <div className="bg-[#FFFFFF] text-[#25282B]">
       {/* 1. BRAND POSITIONING HERO */}
       <section
         id="services-top"
@@ -147,7 +147,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
       {/* 2. QUICK DIVISION INDEX */}
       <nav
         aria-label="Service divisions index"
-        className="w-full bg-[#FFFFFF] border-b border-[#25282B]/12"
+        className="w-full bg-[#F3F0E9] border-b border-[#25282B]/12"
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 overflow-x-auto">
           <ul className="flex items-center gap-x-7 gap-y-2 m-0 p-0 list-none min-w-max">
@@ -179,7 +179,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               ? 'bg-[#DCE5E8]/55'
               : isEven
                 ? 'bg-[#FFFFFF]'
-                : 'bg-[#F3F0E9]';
+                : 'bg-[#FFFFFF]';
           const contactUrl = `/contact?type=${encodeURIComponent(division.enquiryQueryParam)}`;
 
           return (
@@ -354,7 +354,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             <a
               href="/contact"
               onClick={(e) => handleLink(e, '/contact')}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-lg bg-[#B69A70] hover:bg-[#FFFFFF] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Get in Touch</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

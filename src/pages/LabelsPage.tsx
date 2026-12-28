@@ -79,7 +79,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-6 flex-wrap mb-12">
             <div className="max-w-[34ch]">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 Our Labels
               </p>
               <h1 className="font-serif-disp font-semibold text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.01] tracking-[-0.02em] text-[#25282B] mt-3 mb-0">
@@ -110,16 +110,16 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                     <span
                       className={`w-14 h-14 rounded-xl border border-[#25282B]/12 flex items-center justify-center overflow-hidden ${
                         lab.mark === 'twnty5'
-                          ? 'bg-[#000000]'
+                          ? 'bg-[#25282B]'
                           : lab.mark === 'funky'
                             ? 'bg-[#2b1f3b]'
-                            : 'bg-[#F3F0E9]'
+                            : 'bg-[#FFFFFF]'
                       }`}
                     >
                       <LabelMarkSVG mark={lab.mark} />
                     </span>
                     {lab.beatportId && (
-                      <span className="font-mono-code text-[11px] text-[#25282B]/65 tabular-nums">
+                      <span className="font-mono-code text-[11px] text-[#B69A70] tabular-nums">
                         #{lab.beatportId}
                       </span>
                     )}
@@ -127,7 +127,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   <h2 className="font-serif-disp font-semibold text-2xl text-[#25282B] m-0">
                     {lab.name}
                   </h2>
-                  <p className="text-xs text-[#8C7046] font-medium m-0 leading-relaxed">{lab.focus}</p>
+                  <p className="text-xs text-[#25282B] font-medium m-0 leading-relaxed">{lab.focus}</p>
                   <p className="text-sm leading-relaxed text-[#25282B]/75 m-0">{lab.sound}</p>
                   <div className="mt-auto pt-3 border-t border-[#25282B]/10 flex items-center justify-between gap-2">
                     {lab.url ? (
@@ -144,7 +144,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                           <button
                             type="button"
                             onClick={() => selectImprint(lab.id as ActiveImprint)}
-                            className="text-xs font-medium text-[#8C7046] hover:text-[#25282B] cursor-pointer"
+                            className="text-xs font-medium text-[#25282B] hover:text-[#25282B] cursor-pointer"
                           >
                             Releases
                           </button>
@@ -181,7 +181,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B69A70] m-0">
               Label Family Catalogues
             </p>
-            <div className="flex flex-wrap border border-white/15 bg-[#1D2022] rounded-xl p-1.5 gap-1">
+            <div className="flex flex-wrap border border-white/15 bg-[#25282B] rounded-xl p-1.5 gap-1">
               {(
                 [
                   ['twnty5', 'TWNTY5'],
@@ -211,7 +211,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             <>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/15">
                 <div className="flex items-start gap-5">
-                  <span className="w-20 h-20 rounded-2xl bg-[#000000] border border-white/20 flex items-center justify-center overflow-hidden shrink-0">
+                  <span className="w-20 h-20 rounded-2xl bg-[#25282B] border border-white/20 flex items-center justify-center overflow-hidden shrink-0">
                     <LabelMarkSVG mark="twnty5" />
                   </span>
                   <div>
@@ -268,7 +268,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   </span>
                 </div>
 
-                <div className="border border-white/12 rounded-2xl overflow-hidden bg-[#1D2022]">
+                <div className="border border-white/12 rounded-2xl overflow-hidden bg-[#25282B]">
                   <div className="hidden md:grid grid-cols-[42px_56px_minmax(0,1.6fr)_minmax(0,1.2fr)_140px_76px_74px_112px] gap-4 items-center px-5 py-3.5 border-b border-white/10 text-[11px] font-mono-code uppercase tracking-[0.12em] text-[#F3F0E9]/60">
                     <span>#</span>
                     <span>Art</span>
@@ -391,7 +391,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   <span
                     className={`w-20 h-20 rounded-2xl border border-white/20 flex items-center justify-center overflow-hidden shrink-0 ${
                       activeLabelMeta.mark === 'twnty5'
-                        ? 'bg-[#000000]'
+                        ? 'bg-[#25282B]'
                         : activeLabelMeta.mark === 'funky'
                           ? 'bg-[#2b1f3b]'
                           : 'bg-[#FFFFFF]'
@@ -479,7 +479,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                         className={`border rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors ${
                           isCurrent
                             ? 'border-[#B69A70] bg-[#B69A70]/12'
-                            : 'border-white/12 bg-[#1D2022] hover:border-white/30'
+                            : 'border-white/12 bg-[#25282B] hover:border-white/30'
                         }`}
                       >
                         <div>
@@ -552,7 +552,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                 </div>
 
                 {imprintReleases.length > 6 && activeLabelMeta.url && (
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl border border-white/15 bg-[#1D2022]">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl border border-white/15 bg-[#25282B]">
                     <p className="text-sm text-[#F3F0E9]/85 m-0">
                       Showing the first 6 releases from {activeLabelMeta.name}.{' '}
                       {imprintReleases.length - 6} more on{' '}
@@ -583,7 +583,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pb-14 border-b border-[#25282B]/12">
             <div className="lg:col-span-6">
-              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+              <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                 Roster Breakdown
               </p>
               <h3 className="font-serif-disp font-semibold text-3xl text-[#25282B] mt-2 mb-3">
@@ -614,7 +614,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       className={`border rounded-lg px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#25282B] text-[#F3F0E9] border-[#25282B]'
-                          : 'border-[#25282B]/15 bg-[#FFFFFF] text-[#25282B] hover:border-[#B69A70] hover:text-[#8C7046]'
+                          : 'border-[#25282B]/15 bg-[#FFFFFF] text-[#25282B] hover:border-[#B69A70] hover:text-[#25282B]'
                       }`}
                     >
                       {name}
@@ -627,7 +627,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
             <div className="lg:col-span-6">
               <div className="flex items-baseline justify-between gap-4 mb-3">
                 <div>
-                  <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+                  <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                     Genres on Beatport
                   </p>
                   <h3 className="font-serif-disp font-semibold text-3xl text-[#25282B] mt-2 mb-0">
@@ -638,7 +638,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedGenre('')}
-                    className="text-xs font-medium text-[#8C7046] hover:text-[#25282B] cursor-pointer"
+                    className="text-xs font-medium text-[#25282B] hover:text-[#25282B] cursor-pointer"
                   >
                     Clear genre
                   </button>
@@ -655,7 +655,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       className={`w-full text-left grid grid-cols-[minmax(140px,1fr)_minmax(0,2fr)] gap-4 items-center py-3.5 px-4 border-b last:border-b-0 border-[#25282B]/8 text-xs transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#B69A70]/18 text-[#25282B] font-semibold'
-                          : 'text-[#25282B]/80 hover:bg-[#F3F0E9]/60'
+                          : 'text-[#25282B]/80 hover:bg-[#FFFFFF]/60'
                       }`}
                     >
                       <span>{genre}</span>
@@ -676,7 +676,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
           <div className="pt-12">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7046] m-0">
+                <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25282B] m-0">
                   Beatport Label Catalogue
                 </p>
                 <h2 className="font-serif-disp font-semibold text-3xl sm:text-4xl text-[#25282B] mt-2 mb-0">
@@ -692,7 +692,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       setSelectedGenre('');
                       setSelectedArtist('');
                     }}
-                    className="text-xs font-medium text-[#8C7046] hover:text-[#25282B] px-3 py-2 cursor-pointer"
+                    className="text-xs font-medium text-[#25282B] hover:text-[#25282B] px-3 py-2 cursor-pointer"
                   >
                     Reset filters
                   </button>
@@ -764,10 +764,10 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                     <div
                       key={rel.id}
                       className={`grid grid-cols-[36px_48px_minmax(0,1fr)_auto] md:grid-cols-[40px_48px_minmax(0,1.5fr)_minmax(0,1.2fr)_140px_110px_76px_74px_110px] gap-3 sm:gap-4 items-center px-4 sm:px-5 py-3.5 border-b last:border-b-0 border-[#25282B]/8 ${
-                        isCurrent ? 'bg-[#B69A70]/18' : 'hover:bg-[#F3F0E9]/50'
+                        isCurrent ? 'bg-[#B69A70]/18' : 'hover:bg-[#FFFFFF]/50'
                       }`}
                     >
-                      <span className="font-mono-code text-xs text-[#8C7046] tabular-nums">
+                      <span className="font-mono-code text-xs text-[#25282B] tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#25282B]/12 shrink-0">
@@ -799,7 +799,7 @@ export const LabelsPage: React.FC<LabelsPageProps> = ({
                       <span className="hidden md:block font-mono-code text-xs text-[#25282B]/75 tabular-nums">
                         {rel.bpm} BPM
                       </span>
-                      <span className="hidden md:block font-mono-code text-xs text-[#8C7046] tabular-nums">
+                      <span className="hidden md:block font-mono-code text-xs text-[#25282B] tabular-nums">
                         {rel.price}
                       </span>
                       <div className="flex items-center justify-end gap-2">

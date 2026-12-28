@@ -31,11 +31,11 @@ function resolveArtworkSrc(
 
 const PALETTES: [string, string, string][] = [
   ['#25282B', '#DCE5E8', '#B69A70'],
-  ['#2B3035', '#F3F0E9', '#B69A70'],
+  ['#2B3035', '#FFFFFF', '#B69A70'],
   ['#1E2226', '#DCE5E8', '#C8AF88'],
-  ['#2C3034', '#F3F0E9', '#B69A70'],
-  ['#33383D', '#DCE5E8', '#E9E2D4'],
-  ['#23272B', '#E9E2D4', '#B69A70'],
+  ['#2C3034', '#FFFFFF', '#B69A70'],
+  ['#33383D', '#DCE5E8', '#DCE5E8'],
+  ['#23272B', '#DCE5E8', '#B69A70'],
 ];
 
 function rngFrom(seed: number) {
@@ -220,7 +220,7 @@ export const ReleaseCoverSVG: React.FC<CoverProps> = ({
       <defs>
         <linearGradient id={gA} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={pal[0]} />
-          <stop offset="55%" stopColor="#1D2022" />
+          <stop offset="55%" stopColor="#25282B" />
           <stop offset="100%" stopColor="#25282B" />
         </linearGradient>
         <radialGradient id={gB} cx="50%" cy="45%" r="58%">
@@ -309,7 +309,7 @@ export const LabelMarkSVG: React.FC<{ mark: 'twnty5' | 'funky' | 'relex' | 'pepp
       <img
         src="/assets/aistudio/Banner_record_label-TWNTY5_b77c6fe2.jpg"
         alt="TWNTY5 Records"
-        className="w-full h-full object-contain bg-[#000000] scale-[1.28]"
+        className="w-full h-full object-contain bg-[#25282B] scale-[1.28]"
       />
     );
   }

@@ -70,7 +70,7 @@ export const YouTubeSection: React.FC = () => {
               width={72}
               height={72}
               loading="lazy"
-              className="w-[72px] h-[72px] rounded-2xl object-cover border border-[#B69A70]/60 bg-[#1D2022] shrink-0"
+              className="w-[72px] h-[72px] rounded-2xl object-cover border border-[#B69A70]/60 bg-[#25282B] shrink-0"
             />
             <div>
               <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B69A70] m-0">
@@ -82,7 +82,7 @@ export const YouTubeSection: React.FC = () => {
               >
                 Videos
               </h2>
-              <p className="font-mono-code text-xs uppercase tracking-[0.08em] text-[#DCE5E8] m-0">
+              <p className="font-mono-code text-xs uppercase tracking-[0.08em] text-[#B69A70] m-0">
                 OFFICIAL VIDEOS &amp; DJ MIXES · {YOUTUBE_CHANNEL.handle}
               </p>
             </div>
@@ -115,7 +115,7 @@ export const YouTubeSection: React.FC = () => {
           id="youtube-cinema-stage"
           className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#1D2022] rounded-2xl overflow-hidden border border-white/12 shadow-[0_18px_48px_rgba(0,0,0,0.28)] mb-10"
         >
-          <div className="lg:col-span-7 relative aspect-video bg-[#1D2022] overflow-hidden">
+          <div className="lg:col-span-7 relative aspect-video bg-[#25282B] overflow-hidden">
             {isPlayingEmbed ? (
               <iframe
                 key={activeVideo.id}
@@ -137,9 +137,9 @@ export const YouTubeSection: React.FC = () => {
                   alt={activeVideo.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1D2022]/85 via-[#1D2022]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#25282B]/85 via-[#25282B]/20 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-16 h-16 rounded-full bg-[#B69A70] group-hover:bg-[#F3F0E9] text-[#25282B] flex items-center justify-center shadow-lg transition-colors duration-200">
+                  <span className="w-16 h-16 rounded-full bg-[#B69A70] group-hover:bg-[#FFFFFF] text-[#25282B] flex items-center justify-center shadow-lg transition-colors duration-200">
                     <Play className="w-6 h-6 fill-current translate-x-[1.5px]" />
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export const YouTubeSection: React.FC = () => {
 
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5 border-t lg:border-t-0 lg:border-l border-white/12">
             <div>
-              <div className="flex flex-wrap items-center gap-2 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#DCE5E8] tabular-nums">
+              <div className="flex flex-wrap items-center gap-2 font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B69A70] tabular-nums">
                 <span>{activeVideo.isShort ? 'SHORT' : 'FULL VIDEO'}</span>
                 <span aria-hidden="true">·</span>
                 <span className="text-[#B69A70]">
@@ -177,7 +177,7 @@ export const YouTubeSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectVideo(activeVideo, true)}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-lg bg-[#B69A70] hover:bg-[#F3F0E9] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-lg bg-[#B69A70] hover:bg-[#FFFFFF] text-[#25282B] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Play Video</span>
@@ -186,7 +186,7 @@ export const YouTubeSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPlayingEmbed(false)}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg border border-white/25 hover:bg-[#F3F0E9] hover:text-[#25282B] text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg border border-white/25 hover:bg-[#FFFFFF] hover:text-[#25282B] text-[#F3F0E9] font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Stop Embed</span>
                 </button>
@@ -207,7 +207,7 @@ export const YouTubeSection: React.FC = () => {
 
         {/* Rounded Filter Controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl border border-white/15 bg-[#1D2022]">
+          <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl border border-white/15 bg-[#25282B]">
             {(
               [
                 ['all', 'All Videos', Tv],
@@ -242,7 +242,7 @@ export const YouTubeSection: React.FC = () => {
             return (
               <article
                 key={video.id}
-                className={`group flex flex-col rounded-2xl overflow-hidden bg-[#1D2022] transition-all duration-200 hover:-translate-y-0.5 ${
+                className={`group flex flex-col rounded-2xl overflow-hidden bg-[#25282B] transition-all duration-200 hover:-translate-y-0.5 ${
                   isSelected
                     ? 'ring-2 ring-[#B69A70] shadow-[0_12px_28px_rgba(0,0,0,0.28)]'
                     : 'border border-white/12 hover:border-[#B69A70]/60'
@@ -252,7 +252,7 @@ export const YouTubeSection: React.FC = () => {
                   type="button"
                   onClick={() => handleSelectVideo(video, true)}
                   aria-label={`Load and play ${video.title}`}
-                  className="relative aspect-video w-full bg-[#1D2022] overflow-hidden block text-left cursor-pointer"
+                  className="relative aspect-video w-full bg-[#25282B] overflow-hidden block text-left cursor-pointer"
                 >
                   <img
                     src={video.thumbnail}
@@ -264,7 +264,7 @@ export const YouTubeSection: React.FC = () => {
                     className={`absolute right-3 bottom-3 w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-colors ${
                       isSelected
                         ? 'bg-[#B69A70] text-[#25282B]'
-                        : 'bg-[#25282B]/90 text-[#F3F0E9] group-hover:bg-[#B69A70] group-hover:text-[#25282B]'
+                        : 'bg-[#25282B]/90 text-[#F3F0E9] group-hover:bg-[#B69A70] group-hover:text-[#B69A70]'
                     }`}
                   >
                     <Play className="w-4 h-4 fill-current translate-x-[1px]" />
@@ -273,8 +273,11 @@ export const YouTubeSection: React.FC = () => {
 
                 <div className="p-4 flex flex-col justify-between gap-2.5 flex-1">
                   <div>
-                    <div className="font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#DCE5E8] tabular-nums mb-1.5">
+                    <div className="flex items-center justify-between gap-2 font-mono-code text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#B69A70] tabular-nums mb-1.5">
                       <span>{video.isShort ? 'SHORT' : 'VIDEO'}</span>
+                      <span className="text-[#F3F0E9]/65 shrink-0">
+                        {formatYouTubeDate(video.publishedAt).toUpperCase()}
+                      </span>
                     </div>
 
                     <button
@@ -286,8 +289,14 @@ export const YouTubeSection: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono-code text-[#F3F0E9]/65 tabular-nums pt-2.5 border-t border-white/10">
-                    <span>{formatYouTubeDate(video.publishedAt).toUpperCase()}</span>
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono-code pt-2.5 border-t border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectVideo(video, true)}
+                      className="font-semibold uppercase tracking-[0.1em] text-[#F3F0E9] hover:text-[#B69A70] underline underline-offset-4 decoration-[#B69A70] transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      Watch Video
+                    </button>
                     <a
                       href={video.url}
                       target="_blank"
